@@ -25,6 +25,7 @@ Prioritize the identified requirements, distinguishing between what must be done
 # **User Stories**
 
 Follow this template: “As a [*role*], I want to [*action*] so that [*benefit*].”
+*Ex.* "As a *video game enthusiast*, I want to play this *AI-driven game*, so that *my experience is unique each time*."
 
 # **Use Case Diagrams**
 
