@@ -22,13 +22,13 @@ Clearly define the different classes of users who will interact with the system.
 
 Prioritize the identified requirements, distinguishing between what must be done, should be done, could be done, and will not be done.
 
-## - **Must Have Requirements**
+- **Must Have Requirements**
 
-## - **Should Have Requirements**
+- **Should Have Requirements**
 
-## - **Could Have Requirements**
+- **Could Have Requirements**
 
-## - **Will Not Have Requirements**
+- **Will Not Have Requirements**
 
 # **User Stories**
 
