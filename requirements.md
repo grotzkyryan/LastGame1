@@ -33,7 +33,7 @@ Prioritize the identified requirements, distinguishing between what must be done
 # **User Stories**
 
 Follow this template: “As a [*role*], I want to [*action*] so that [*benefit*].”
-*Ex.* "As a ==*video game enthusiast*==, I want to play this ==*AI-driven game*==, so that ==*my experience is unique each time*==."
+*Ex.* "As a <mark>*video game enthusiast*</mark>, I want to play this <mark>*AI-driven game*</mark>, so that <mark>*my experience is unique each time*</mark>."
 
 # **Use Case Diagrams**
 
