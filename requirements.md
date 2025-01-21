@@ -1,6 +1,8 @@
-# **Functional Requirements**
-
+# **1. Functional Requirements**
 Describe what the system should do, such as features and functionalities.
+
+## **1.1 Dungeons & Dragons**
+- **AI dungeon master:** The user can interact with a terminal and an AI will create and guide a D&D campaign based on the users input.
 
 # **Nonfunctional Requirements**
 
@@ -18,10 +20,7 @@ Describe how the system will be used by end-users. May capture what the eventual
 
 Clearly define the different classes of users who will interact with the system.
 
- **Will Not Have Requirements**
-
 # **User Stories**
 
 Follow this template: “As a [*role*], I want to [*action*] so that [*benefit*].”
 *Ex.* "As a <mark>*video game enthusiast*</mark>, I want to play this <mark>*AI-driven game*</mark>, so that <mark>*my experience is unique each time*</mark>."
-
