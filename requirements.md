@@ -1,7 +1,7 @@
 # **1. Functional Requirements**
 Describe what the system should do, such as features and functionalities.
 
-## **1.1 Dungeons & Dragons**
+### **1.1 Dungeons & Dragons**
 - **AI dungeon master:** The user can interact with a terminal and an AI will create and guide a D&D campaign based on the users input.
 
 # **Nonfunctional Requirements**
