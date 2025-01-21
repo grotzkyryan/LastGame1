@@ -18,23 +18,10 @@ Describe how the system will be used by end-users. May capture what the eventual
 
 Clearly define the different classes of users who will interact with the system.
 
-# **MoSCoW Analysis**
-
-Prioritize the identified requirements, distinguishing between what must be done, should be done, could be done, and will not be done.
-
-- **Must Have Requirements**
-
-- **Should Have Requirements**
-
-- **Could Have Requirements**
-
-- **Will Not Have Requirements**
+ **Will Not Have Requirements**
 
 # **User Stories**
 
 Follow this template: “As a [*role*], I want to [*action*] so that [*benefit*].”
 *Ex.* "As a <mark>*video game enthusiast*</mark>, I want to play this <mark>*AI-driven game*</mark>, so that <mark>*my experience is unique each time*</mark>."
 
-# **Use Case Diagrams**
-
-Visually represent user interactions with the system.
