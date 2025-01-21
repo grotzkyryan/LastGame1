@@ -17,9 +17,20 @@ Describe what the system should do, such as features and functionalities.
 ### **1.3 User Authentication**
 - **Accounts:** Users can create accounts to save their current campaign and play with other users.
 
-# **Nonfunctional Requirements**
-
+# **2. Nonfunctional Requirements**
 Describe how well the system performs a certain function, like performance, security, and usability.
+
+### **2.1 Performance**
+- **Response Time:** AI responses should be quick and performant to not ruin user experience.
+
+### **2.2 Availability**
+- **Web:** Web browser based game.
+
+### **2.3 Usability**
+- **Accessibility:** Meets WCAG 2 standards.
+
+### **2.4 Maintainability**
+- **Modular:** Code should be designed to allow for easy bug fixing and feature adding.
 
 # **Business Requirements**
 
