@@ -7,6 +7,16 @@ Describe what the system should do, such as features and functionalities.
 - **Data Structures:** Throughout the campaign the AI will come up with NPCs, enemies, locations, and items. When it does this, it will store this data in some concrete way to prevent hallucinating about those things in the future.
 - **Multiplayer:** The user can play the campaign with other users or have AI players to play with.
 
+### **1.2 User Interface**
+- **Background:** The AI will generate backgrounds depending on your current location in the campaign.
+- **Character Sheet:** You can view your current player stats and items.
+- **Sprites:** The AI will generate sprites for the different things it comes up with like NPCs, enemies, and items.
+- **Voice Acting:** The AI will use text-to-speech to narrate the campaign.
+- **Music:** The AI will generate music depending on genre, location, and mood. 
+
+### **1.3 User Authentication**
+- **Accounts:** Users can create accounts to save their current campaign and play with other users.
+
 # **Nonfunctional Requirements**
 
 Describe how well the system performs a certain function, like performance, security, and usability.
