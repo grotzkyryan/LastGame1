@@ -1,6 +1,9 @@
 # **Functional Requirements**
 
-Describe what the system should do, such as features and functionalities.
+<u>Describe what the system should do, such as features and functionalities:</u>
+- The game must have an AI loosely generating the game based on user input.
+- The game's AI must moderate the difficulty of the game based on the user's skill.
+- 
 
 # **Nonfunctional Requirements**
 
