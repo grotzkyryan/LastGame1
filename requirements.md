@@ -32,17 +32,28 @@ Describe how well the system performs a certain function, like performance, secu
 ### **2.4 Maintainability**
 - **Modular:** Code should be designed to allow for easy bug fixing and feature adding.
 
-# **Business Requirements**
-
+# **3. Business Requirements**
 High-level needs that align with the organization's objectives and strategy.
 
-# **User Requirements**
+### **3.1 Analytics**
+- **Features:** Keep track of how often users use different features to see how good they are.
 
+# **4. User Requirements**
 Describe how the system will be used by end-users. May capture what the eventual system will do without getting into how it may be achieved.
 
-# **Identification of User Classes**
+### **4.1 Accounts**
+- **Sign-Up:** Users can easily sign up to play and save their progress.
+- **Sign-In:** Users will remain signed in to easily continue their campaigns.
 
+### **4.2 Playing**
+- **Campaign:** Users can quickly start a new campaign or continue an old one.
+- **AI:** The AI generated content is good enough to get users immersed in the experience.
+- **Multiplayer:** Users can easily get into lobbies with their friends to play together.
+
+# **5. Identification of User Classes**
 Clearly define the different classes of users who will interact with the system.
+- **Player**
+- **Developer**
 
 # **User Stories**
 
