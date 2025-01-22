@@ -52,10 +52,11 @@ Describe how the system will be used by end-users. May capture what the eventual
 
 # **5. Identification of User Classes**
 Clearly define the different classes of users who will interact with the system.
-- **Player**
+- **D&D player**
+- **New player**
 - **Developer**
 
-# **User Stories**
-
-Follow this template: “As a [*role*], I want to [*action*] so that [*benefit*].”
-*Ex.* "As a <mark>*video game enthusiast*</mark>, I want to play this <mark>*AI-driven game*</mark>, so that <mark>*my experience is unique each time*</mark>."
+# **6. User Stories**
+- **As a D&D player,** I want to have the same D&D experience I'm used to.
+- **As a new player,** I want to play this game without needing to know about its mechanics.
+- **As a developer,** I want to be able to easily add new features.
