@@ -17,37 +17,26 @@
 
 # **Nonfunctional Requirements**
 
-<ins>Describe how well the system performs a certain function, like performance, security, and usability.</ins>
+<ins>Describe how well the system performs a certain function, like performance, security, and usability:</ins>
 
 # **Business Requirements**
 
-High-level needs that align with the organization's objectives and strategy.
+<ins>High-level needs that align with the organization's objectives and strategy:</ins>
 
 # **User Requirements**
 
-Describe how the system will be used by end-users. May capture what the eventual system will do without getting into how it may be achieved.
+<ins>Describe how the system will be used by end-users. May capture what the eventual system will do without getting into how it may be achieved:</ins>
 
 # **Identification of User Classes**
 
-Clearly define the different classes of users who will interact with the system.
-
-# **MoSCoW Analysis**
-
-Prioritize the identified requirements, distinguishing between what must be done, should be done, could be done, and will not be done.
-
-- **Must Have Requirements**
-
-- **Should Have Requirements**
-
-- **Could Have Requirements**
-
-- **Will Not Have Requirements**
+<ins>Clearly define the different classes of users who will interact with the system:</ins>
 
 # **User Stories**
 
-Follow this template: “As a [*role*], I want to [*action*] so that [*benefit*].”
+<ins>Follow this template: “As a [*role*], I want to [*action*] so that [*benefit*].”</ins>
 *Ex.* "As a <mark>*video game enthusiast*</mark>, I want to play this <mark>*AI-driven game*</mark>, so that <mark>*my experience is unique each time*</mark>."
 
 # **Use Case Diagrams**
 
-Visually represent user interactions with the system.
+<ins>Visually represent user interactions with the system:</ins>
+We'll go over this portion later as a group.
