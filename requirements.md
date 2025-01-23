@@ -146,24 +146,24 @@ Multiplayer Gamers: Prefer collaborative campaigns with friends or other players
 # **MoSCoW Analysis**
 Prioritize the identified requirements, distinguishing between what must be done, should be done, could be done, and will not be done.
 
-## Must Have Requirements
+### Must Have Requirements
 - Save management
 - An input-output system is the main vehicle of play. The player inputs commands and ideasm and the LLM responds with output.
 - The LLM creates places, characters and objects as the player progresses through the game.
 - An end goal for the player to reach. (Q: should this be defined at the very beginning or variable - depending on the player's progress and actions? How long-term should it be?)
 
-## Should Have Requirements
+### Should Have Requirements
 - The LLM can adjust the rules of play based on the player's actions.
 - The LLM can also adjust difficulty if needed.
 - A large world size (Q: how big is the game? How many areas can we reasonably store?)
 
 
-## Could Have Requirements
+### Could Have Requirements
 - Image generation (based on the LLM's description of the area)
 - Text-to-speech narration
 - multiplayer
 
-## Will Not Have Requirements
+### Will Not Have Requirements
 - 3d or 2d graphics.
 - More I/O opportunities than just text. That is far too much to handle for a version 1.0. Maybe a version 5.0.
 
