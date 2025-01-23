@@ -1,5 +1,4 @@
-# **Functional Requirements**
-
+# **1. Functional Requirements**
 Describe what the system should do, such as features and functionalities.
 
 Open-ended, AI-Driven Text Adventure 
@@ -32,8 +31,23 @@ Multiplayer functionality should allow multiple users to play collaboratively in
 
 The AI Dungeon Master should adapt to player desicisons, making the game experience unqiue for each session.
 
-# **Nonfunctional Requirements**
+### **1.1 Dungeons & Dragons**
+- **AI Dungeon Master:** The user interacts with a terminal and an AI will create and guide a D&D campaign based on the users continuing input.
+- **Dice Roll:** When the user wants to perform a skillful action, a simulated dice roll of 1-20 is performed to determine the success of that action. AI determines when an action requires a dice roll.
+- **Data Structures:** Throughout the campaign the AI will come up with NPCs, enemies, locations, and items. When it does this, it will store this data in some concrete way to prevent hallucinating about those things in the future.
+- **Multiplayer:** The user can play the campaign with other users or have AI players to play with.
 
+### **1.2 User Interface**
+- **Background:** The AI will generate backgrounds depending on your current location in the campaign.
+- **Character Sheet:** You can view your current player stats and items.
+- **Sprites:** The AI will generate sprites for the different things it comes up with like NPCs, enemies, and items.
+- **Voice Acting:** The AI will use text-to-speech to narrate the campaign.
+- **Music:** The AI will generate music depending on genre, location, and mood. 
+
+### **1.3 User Authentication**
+- **Accounts:** Users can create accounts to save their current campaign and play with other users.
+
+# **2. Nonfunctional Requirements**
 Describe how well the system performs a certain function, like performance, security, and usability.
 
 AI Response Time - The LLM used as the core decision-making / content-creation machine needs to be responsive and able to generate content as needed and respond to the user's inputs quickly, in around 2-4 seconds.
@@ -58,8 +72,19 @@ Security: User data, including saved games and accounted details, should be encr
 
 Compatibility: The system should work on desktop and mobile platforms, accessible via a web browser.
 
-# **Business Requirements**
+### **2.1 Performance**
+- **Response Time:** AI responses should be quick and performant to not ruin user experience.
 
+### **2.2 Availability**
+- **Web:** Web browser based game.
+
+### **2.3 Usability**
+- **Accessibility:** Meets WCAG 2 standards.
+
+### **2.4 Maintainability**
+- **Modular:** Code should be designed to allow for easy bug fixing and feature adding.
+
+# **3. Business Requirements**
 High-level needs that align with the organization's objectives and strategy.
 
 AI-centric - At the center of the game's systems is an LLM that creates content for the player that is tailored to their skill and interests. This way, the game is designed to be what the player wants it to be.
@@ -74,8 +99,10 @@ Generate revenue through premium subscriptions, offereing exclusive content or a
 
 Foster a community of players by enabling multiplayer campaigns and forums for sharing experienes.
 
-# **User Requirements**
+### **3.1 Analytics**
+- **Features:** Keep track of how often users use different features to see how good they are.
 
+# **4. User Requirements**
 Describe how the system will be used by end-users. May capture what the eventual system will do without getting into how it may be achieved.
 
 Sign-in/Sign-up - A user can make an account and/or login using an email/username and password.
@@ -94,8 +121,16 @@ Players should have access to an in game help system for understanidng game mech
 
 Multiplayer users should be able to communicate via an in-game chat system.
 
-# **Identification of User Classes**
+### **4.1 Accounts**
+- **Sign-Up:** Users can easily sign up to play and save their progress.
+- **Sign-In:** Users will remain signed in to easily continue their campaigns.
 
+### **4.2 Playing**
+- **Campaign:** Users can quickly start a new campaign or continue an old one.
+- **AI:** The AI generated content is good enough to get users immersed in the experience.
+- **Multiplayer:** Users can easily get into lobbies with their friends to play together.
+
+# **5. Identification of User Classes**
 Clearly define the different classes of users who will interact with the system.
  - Players
  - Developers
@@ -104,9 +139,11 @@ Single-Player Gamers: Enjoy solo adventures with a focus on immersive storytelli
 
 Multiplayer Gamers: Prefer collaborative campaigns with friends or other players.
 
+- **D&D player**
+- **New player**
+- **Developer**
 
 # **MoSCoW Analysis**
-
 Prioritize the identified requirements, distinguishing between what must be done, should be done, could be done, and will not be done.
 
 ## Must Have Requirements
@@ -132,7 +169,6 @@ Prioritize the identified requirements, distinguishing between what must be done
 
 
 # **User Stories**
-
 Follow this template: “As a [*role*], I want to [*action*] so that [*benefit*].”
 *Ex.* "As a <mark>*video game enthusiast*</mark>, I want to play this <mark>*AI-driven game*</mark>, so that <mark>*my experience is unique each time*</mark>."
 
@@ -142,6 +178,10 @@ As a casual gamer, I want to hang out in a new world that is tailored to my inte
 As a single-player gamer, I want to explore an AI-genarted fantasy world so that my experience feels unique every time I play.
 As a multiplayer gamer, I want to join a campaign with friends so that we can collaborate on adventures.
 
-# **Use Case Diagrams**
+- **As a D&D player,** I want to have the same D&D experience I'm used to.
+- **As a new player,** I want to play this game without needing to know about its mechanics.
+- **As a developer,** I want to be able to easily add new features.
 
+# **Use Case Diagrams**
 Visually represent user interactions with the system.
+
