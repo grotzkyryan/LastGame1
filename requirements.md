@@ -2,23 +2,20 @@
 
 Describe what the system should do, such as features and functionalities.
 
-## Open-ended, AI-Driven Text Adventure 
-
+Open-ended, AI-Driven Text Adventure 
 - This app will be a game that makes heavy use of an LLM to design and create game content.
 - It is played primarily through a text interface, similar to a terminal interface.
 - As users play the game, the AI/LLM presents the players with new and exciting locales, characters, and items that are tailored to their interests and how they have interacted with the world up to this point.
 
-## Registration / Users
-
+Registration / Users
 - Users will be able to make their own account.
 - They will also be able to save their progress and resume from where they left off last play session.
 
-## Game Verbs
-
+Game Verbs
 Gameplay will also be tailored by the LLM to the player's interests, but will mainly revolve around Interactivity.
 The player can interact with objects (Using), characters (Talking), and anything that the AI decides can be interactable. (with some bounds on it... not every object is important).
 
-## other
+
 The system should allow users to select a theme (e.g., fantasy, space, post-apocalyptic).
 
 The AI Dungeon Master should dynamically generate the game world, storylines, and challenges based on the chosen theme.
