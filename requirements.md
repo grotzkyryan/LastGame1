@@ -2,34 +2,21 @@
 Describe what the system should do, such as features and functionalities.
 
 ### 1.1 Gameplay
-- AI Dungeon Master capable of running a generated D&D campaign by the user, it will first receive input initially and will guide users through a D&D compaign based on the user's input.
-- AI Dungeon Master: The user interacts with a terminal and an AI will create and guide a D&D campaign based on the users continuing input.
-- AI Dungeon Master capable of generating D&D maps in a unique way based off of fixed game sprites and tools. 
-
-- Ability to auto generate quests, NPCs, enemies, locations, and items, all based on the user's input.
-- A.I has the ability to auto generate NPCs, enemies, locations, and items
-- Data Structures: Throughout the campaign the AI will come up with NPCs, enemies, locations, and items. When it does this, it will store this data in some concrete way to prevent hallucinating about those things in the future.
-
-- Dice rolling mechanism for certain gameplay actions, essentially a simulated dice roll that determines the success of an action, AI will decide when this is necessary.
-- Dice Roll: When the user wants to perform a skillful action, a simulated dice roll of 1-20 is performed to determine the success of that action. AI determines when an action requires a dice roll.
-- Random generated dice role, purley off of random chance 0-20
-
-- Multiplayer functionality on same screen, locally and turned based.
-- Multiplayer functionality for group play, it is required to allow users to choose to play on their own or with others in a multiplayer setting.
-- Multiplayer: The user can play the campaign with other users or have AI players to play with.
+- **Character and World Creation:** When starting a campaign, the user can tell the AI what kind of genre they want the campaign to follow (sci-fi, fantasy, etc). They can also create and describe their own character to the AI. Users will also have the option for the AI to come up with their character and/or genre.
+- **AI Dungeon Master:** The user interacts with a terminal and an AI will create and guide a D&D campaign based on the users continuing input.
+- **Data Structures:** Throughout the campaign the AI will come up with NPCs, enemies, locations, and items. When it does this, it will store this data in some concrete way to prevent hallucinating about those things in the future.
+- **Dice Roll:** When the user wants to perform a skillful action, a simulated dice roll of 1-20 is performed to determine the success of that action. AI determines when an action requires a dice roll.
+- **Multiplayer:** The user can play the campaign by themselves, with AI characters, with friends locally, or with friends online.
 
 ### 1.2 User Interface
-- Background: The AI will generate backgrounds depending on your current location in the campaign.
-- Character Sheet: You can view your current player stats and items.
-- Sprites: The AI will generate sprites for the different things it comes up with like NPCs, enemies, and items.
-- Voice Acting: The AI will use text-to-speech to narrate the campaign.
-- Music: The AI will generate music depending on genre, location, and mood. 
+- **Background:** The AI will generate backgrounds depending on your current location in the campaign.
+- **Character Sheet:** You can view your current player stats and items.
+- **Sprites:** The AI will generate sprites for the different things it comes up with like NPCs, enemies, and items.
+- **Voice Acting:** The AI will use text-to-speech to narrate the campaign.
+- **Music:** The AI will generate music depending on genre, location, and mood. 
 
 ### 1.3 User Authentication
-- Accounts: Users can create accounts to save their current campaign and play with other users.
-- Ability to store game progress, the AI could either save automatically/at certain checkpoints or the AI could teach the user how to save their game before exiting a section.
-- Quick-Saves and load saved games.
-
+- **Accounts:** Users can create accounts to save their current campaign and play with other users. AI automatically saves at certain time intervals or AI determines best times to save.
 
 # Nonfunctional Requirements
 Describe how well the system performs a certain function, like performance, security, and usability.
