@@ -1,7 +1,9 @@
 # Functional Requirements
+
 Describe what the system should do, such as features and functionalities.
 
 ### 1.1 Gameplay
+
 - **Character and World Creation:** When starting a campaign, the user can tell the AI what kind of genre they want the campaign to follow (sci-fi, fantasy, etc). They can also create and describe their own character to the AI. Users will also have the option for the AI to come up with their character and/or genre.
 - **AI Dungeon Master:** The user interacts with a terminal and an AI will create and guide a D&D campaign based on the users continuing input.
 - **Data Structures:** Throughout the campaign the AI will come up with NPCs, enemies, locations, and items. When it does this, it will store this data in some concrete way to prevent hallucinating about those things in the future.
@@ -9,19 +11,23 @@ Describe what the system should do, such as features and functionalities.
 - **Multiplayer:** The user can play the campaign by themselves, with AI characters, with friends locally, or with friends online.
 
 ### 1.2 User Interface
+
 - **Background:** The AI will generate backgrounds depending on your current location in the campaign.
 - **Character Sheet:** You can view your current player stats and items.
 - **Sprites:** The AI will generate sprites for the different things it comes up with like NPCs, enemies, and items.
 - **Voice Acting:** The AI will use text-to-speech to narrate the campaign.
-- **Music:** The AI will generate music depending on genre, location, and mood. 
+- **Music:** The AI will generate music depending on genre, location, and mood.
 
 ### 1.3 User Authentication
+
 - **Accounts:** Users can create accounts to save their current campaign and play with other users. AI automatically saves at certain time intervals or AI determines best times to save.
 
 # Nonfunctional Requirements
+
 Describe how well the system performs a certain function, like performance, security, and usability.
 
 Registration / Users
+
 - Users will be able to make their own account.
 - They will also be able to save their progress and resume from where they left off last play session.
 
@@ -61,6 +67,7 @@ The AI Dungeon Master should adapt to player decisions, making the game experien
 Accessibility - The app must be WCAG compliant to be available to all users.
 
 Usability
+
 - The LLM's must allow users to be able to interact with the game world through natural language.
 - The user interface and user onboarding process must be straightforward to help new players be able to quickly understand the game's mechanics.
 
@@ -80,28 +87,35 @@ Compatibility: The system should work on desktop and mobile platforms, accessibl
 - Data analysis - have community mod testers, adverstisement id's for target markets on email
 
 ### 2.1 Performance
+
 - Response Time: AI responses should be quick and performant to not ruin user experience.
 
 ### 2.2 Availability
+
 - Web: Web browser based game.
 
 ### 2.3 Usability
+
 - Accessibility: Meets WCAG 2 standards.
 
 ### 2.4 Maintainability
+
 - Modular: Code should be designed to allow for easy bug fixing and feature adding.
 
 # 3. Business Requirements
+
 High-level needs that align with the organization's objectives and strategy.
 
 - Provide accessible platform for new players to learn D&D
-- Establish a loving community of players 
+- Establish a loving community of players
 - Data analysis - Keep track of player data for potential use in bug fixes/tweaks in future, allows us to gather user experiences.
 
 ### 3.1 Analytics
+
 - Features: Keep track of how often users use different features to see how good they are.
 
 # 4. User Requirements
+
 Describe how the system will be used by end-users. May capture what the eventual system will do without getting into how it may be achieved.
 
 - Create / Customize D&D characters, they can ask the AI to describe their characters after creation, and change them at any time.
@@ -111,7 +125,6 @@ Describe how the system will be used by end-users. May capture what the eventual
 - Visualize game locations as backgrounds, given by user input, the AI will auto-generate a background.
 - Participate in combat / skill checks, these combat and skill checks will be performed at random by the AI
 - Save and resume game progress, this function will be handled by the AI.
-
 
 Provide a unique, AI driven gaming exerience that differentiates from traditional tabletop games.
 
@@ -126,6 +139,7 @@ Foster a community of players by enabling multiplayer campaigns and forums for s
 Game Start - At the beginning of a new game, the user will be able to select between a few general themes and preferences by asking a few basic questions (think Pokemon game intros).
 
 Gameplay
+
 - As the user plays the game, they will encounter areas and given a description about the area, helping the player know what to do.
 - By writing text input, the player will interact with the world, and the AI/LLM will decide what is allowed by the player.
 
@@ -135,79 +149,92 @@ User should be able to customize their characters and track their progress easil
 
 Players should have access to an in game help system for understanidng game mechanics.
 
-
 ### 4.1 Accounts
+
 - Sign-Up: Users can easily sign up to play and save their progress.
 - Sign-In: Users will remain signed in to easily continue their campaigns.
 
 ### 4.2 Playing
+
 - Campaign: Users can quickly start a new campaign or continue an old one.
 - AI: The AI generated content is good enough to get users immersed in the experience.
 - Multiplayer: Users can easily get into lobbies with their friends to play together.
-Multiplayer users should be able to communicate via an in-game chat system.
+  Multiplayer users should be able to communicate via an in-game chat system.
 
 # 5. Identification of User Classes
-Clearly define the different classes of users who will interact with the system.
- - Players
- - Developers
 
-Single-Player Gamers: Enjoy solo adventures with a focus on immersive storytelling.
+_(AI Generation has been used in this section)_
 
-Multiplayer Gamers: Prefer collaborative campaigns with friends or other players.
+- **New Player:** A new player is just starting their D&D journey, often feeling overwhelmed by the rules. They seek guidance and support, valuing straightforward character creation and easy-to-understand gameplay to explore the game without intimidation.
+- **D&D Player:** A D&D player actively participates in campaigns, enjoying storytelling and role-playing. They have a foundational understanding of the game and invest time in character development, seeking meaningful interactions and memorable experiences within the game world.
+- **Casual Gamer:** A casual gamer enjoys D&D in a relaxed manner, favoring quick, accessible gameplay. They prefer one-shot adventures or shorter sessions that fit their busy schedules, valuing fun and social interaction over competitive play.
+- **Experienced Gamer:** An experienced gamer has a deep understanding of D&D, often playing multiple campaigns. They enjoy complex narratives, character optimization, and advanced strategies, seeking depth in gameplay while mentoring newer players.
+- **Developer:** : A developer is involved in creating and enhancing the game, focusing on coding, design, and testing. They play D&D to understand user experiences and refine game mechanics, ensuring high-quality content that meets diverse player needs.
 
-- D&D player
-- New player
-- Developer
+# 6. MoSCoW Analysis
 
-- Novice Players : Absolutely have no clue about D&D, requiring guidance and simplified rules
-- Easy Mode: Has built in tutorial -- recommended for new users. A.I is very easy in this one
-
-- Experienced Players: Familiar with D&D, seeking a complex campaign and a fun/new way to experience D&D
-- Hard Mode: More challenging PVP and random chance is slightly skewed against you
-- Chungo Hard: Never role 20, A.I is always a step ahead of you. Requires previous learned game paterns
-
-- Solo Players : Users who prefer playing along with the AI
-- Normal Mode: Very Normal DND game
-
-- Group Players : Users who prefer to play in multiplayer sessions
-
-# MoSCoW Analysis
 Prioritize the identified requirements, distinguishing between what must be done, should be done, could be done, and will not be done.
 
 ### Must Have Requirements
+
 - Save management
 - An input-output system is the main vehicle of play. The player inputs commands and ideasm and the LLM responds with output.
 - The LLM creates places, characters and objects as the player progresses through the game.
 - An end goal for the player to reach. (Q: should this be defined at the very beginning or variable - depending on the player's progress and actions? How long-term should it be?)
 
 ### Should Have Requirements
+
 - The LLM can adjust the rules of play based on the player's actions.
 - The LLM can also adjust difficulty if needed.
 - A large world size (Q: how big is the game? How many areas can we reasonably store?)
-
 
 ### Will Not Have Requirements
 
 will discuss later, leave empty for now
 
-# User Stories
-Follow this template: “As a [*role*], I want to [*action*] so that [*benefit*].”
-*Ex.* "As a <mark>*video game enthusiast*</mark>, I want to play this <mark>*AI-driven game*</mark>, so that <mark>*my experience is unique each time*</mark>."
+# 7. User Stories
 
-As a D&D player, I want this game to mirror the same experience I get while playing it in real life.
-As a D&D player, I want to have the same D&D experience I'm used to.
-As a D&D player, I want this game to mirror the same experience I get while playing it in real life.
+_(AI Generation has been used in this section)_
 
-As a casual gamer, I don't want the barrier of entry to be too high, I want to come in and enjoy it.
-As a single-player gamer, I want to explore an AI-genarted fantasy world so that my experience feels unique every time I play.
-As an experienced gamer, I want this game to fully realize the AI element, meaning I want it to be different every time I play a campaign.
-As a new player, I want to play this game without needing to know about its mechanics.
+## New Player Use Case Stories
 
-As a video game player, I want this game to be fun and exciting in both single and multiplayer experiences.
-As a multiplayer gamer, I want to join a campaign with friends so that we can collaborate on adventures.
+- As a new player, I want to receive guided tutorials on gameplay mechanics so that I can learn how to play D&D without feeling overwhelmed.
+- As a new player, I want to have access to pre-made characters and campaigns so that I can jump into the game quickly and enjoy the experience without extensive preparation.
+- As a new player, I want to ask the AI for rules clarifications during gameplay so that I can understand the game better and make informed decisions.
+- As a new player, I want to play this game without needing to know about its mechanics.
 
-As a developer, I want people to experience the fun of D&D online.
-As a developer, I want to be able to easily add new features.
+## D&D Player Use Case Stories
+
+- As a D&D player, I want this game to mirror the same experience I get while playing it in real life.
+- As a D&D player, I want to have the same D&D experience I'm used to.
+- As a D&D player, I want to access AI-generated NPC dialogues so that I can interact with characters in a more immersive and varied way.
+- As a D&D player, I want to receive personalized quest recommendations based on my character's background so that I can engage in storylines that feel relevant and meaningful to my character.
+- As a D&D player, I want to easily access character sheets and stats during gameplay so that I can quickly reference my abilities and make informed decisions in combat.
+- As a D&D player, I want to have the option to customize the difficulty of encounters so that I can tailor the challenge to my skill level and group dynamics.
+- As a D&D player, I want to be able to save and resume my character's progress easily so that I can pick up where I left off without losing track of my journey.
+
+## Casual Gamer Use Case Stories
+
+- As a casual gamer, I don't want the barrier of entry to be too high, I want to come in and enjoy it.
+- As a casual gamer, I want to quickly set up a one-shot adventure so that I can enjoy a fun gaming session without a long commitment.
+- As a casual gamer, I want to have simple character creation options so that I can easily create a character without getting bogged down in complex rules.
+- As a casual gamer, I want to engage in light-hearted, humorous quests so that I can enjoy a relaxed and entertaining gaming experience with friends.
+
+## Experienced Gamer Use Case Stories
+
+- As an experienced gamer, I want this game to fully realize the AI element, meaning I want it to be different every time I play a campaign.
+- As an experienced gamer, I want to customize complex character builds so that I can optimize my character's abilities and strategies for advanced gameplay.
+- As an experienced gamer, I want to utilize AI to play with unique magical items and artifacts so that I can be surpised with creative and unexpected rewards.
+
+## Developer Use Case Stories
+
+- As a developer, I want people to experience the fun of D&D online.
+- As a developer, I want to be able to easily add new features.
+- As a developer, I want to experiment with different AI models for character and story generation so that I can identify the most effective approaches for enhancing gameplay.
+- As a developer, I want to receive real-time analytics on player engagement with AI features so that I can make data-driven decisions to enhance the game’s design and functionality.
+- As a developer, I want to create and modify game mechanics through code so that I can implement new features and ensure they integrate well with existing systems.
+- As a developer, I want to document the AI's decision-making processes so that I can better understand its behavior and make informed adjustments to improve player experience.
 
 # Use Case Diagrams
+
 Visually represent user interactions with the system.
