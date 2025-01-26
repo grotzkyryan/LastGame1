@@ -26,41 +26,47 @@ Describe what the system should do, such as features and functionalities.
 
 Describe how well the system performs a certain function, like performance, security, and usability.
 
-Registration / Users
+### Register / User Accounts
+- Users will be able to create and manage their accounts
+- The system will allow users to save their progress and resume from the last play session.
 
-- Users will be able to make their own account.
-- They will also be able to save their progress and resume from where they left off last play session.
+### Games Verbs and Gameplay Interactions
+- The system will support text-based interactions, enabling players to type commands or responses to progress the story.
+- Gameplay will be tailored by the LLM (Large Language Model) to the player's interests, focusing on interactivity.
+- Users will be able to select a theme (e.g., fantasy, space, post-apocalyptic) to customize their game experience.
+- The AI Dungeon Master will:
+        - Manage game mechanics such as combat, skill checks, and inventory management.
+        - Dynamically generate the game world, storylines, and challenges based on the chosen theme.
+        - Adapt to player decisions, ensuring a unique experience for every session.
+- Players can interact with objects (e.g. using), characters (e.g., talking), and other interactable elements, with logical boundaires to maintian >
+- Users will be able to create custom characters,defining attributes like name, class, skills, and backstory.
+- Multiplayer functionality will enable collaborative campaigns, allowing multiple users to play together.
 
-Game Verbs
-The system should support text based interactions, where players type commands or respsonses to progress the story.
-Gameplay will also be tailored by the LLM to the player's interests, but will mainly revolve around Interactivity.
-The system should allow users to select a theme (e.g., fantasy, space, post-apocalyptic).
-The AI Dungeon Master should manage game mechanics such as combat, skill checks, and inventory management.
-The AI Dungeon Master should dynamically generate the game world, storylines, and challenges based on the chosen theme.
+### Scalability
+- The system will support multiple concurrent game sessions, ensuring single-player and multiplayer users can play simultaneously.
+- For multiplayer games, the system must host multiple servers concurrently to handle different campaigns.
 
-The player can interact with objects (Using), characters (Talking), and anything that the AI decides can be interactable. (with some bounds on it... not every object is important).
-Users should be able to create custom characters with attributes like name, class, skills, and backstory.
+### Usability
+- The UI (User Interface) will be catering to both experienced and new D&D players.
+- The home screen will serve as a starting point, with easy navigation to game sessions, settings, and tutorials.
+- A help page will guide new users on gameplay mechanics and system features.
+- A beginner-friendly tutorial will introduce users to the basics of D&D-inspired gameplay and system functionality.
+- Character customization will include a user-friendly interface for creating and modifying characters.
 
-The system should save game progress and allow users to load previous sessions.
+### Reliability
+- The game server will be always be on, ensuring availability.
+- Servers will be locally hosted on the user's device for single-player games, minimizing dependency on external servers.
 
-Multiplayer functionality should allow multiple users to play collaboratively in the same campaign.
+### Performance
+- AI responses will have low latency, with a target response time of 2-5 seconds.
+- In case of poor internet connectivity, the AI will fall back on offline game code to maintain performance.
 
-The AI Dungeon Master should adapt to player decisions, making the game experience unqiue for each session.
-
-- Scalability : Has ability to support multiple game sessions at once, meaning multiple players can play at the same time, singleplayer or multiplayer
-- Scalability : If multiplayer, has to be able to host multiple servers at once.
-
-- Usability : Intuitive UI for both experienced and new D&D players, starting with a home screen that serves as starting point, as well as a help page that guides new users
-- Usability : Good tutorial -- IDK DND; nice UI and character customization
-
-- Reliability : Game server has persistent uptime, game server will be up close to 100% of the time.
-- Reliability : Servers will be local hosted on device
-
-- Performace : Low latency responses from AI, around the 2-5 second mark
-- Performace : A.I able to fall-back on game-code if internet is bad. ~good performance~
-
-- In-game specifics : A.I can change almost every aspect of the game, environment, characters, mood, music
-- In-game specifics : Should be able to generate background based on user input, and should be auto-narrated by TTS voice, inclusion of music (potentially AI music), user can specify all of these actions.
+### In-Game Features
+- The AI Dungeon Master will dynamically adjust various aspect of the game, including:
+        - Environment, characters, mood, and music.
+        - Generating backgrounds and narrations based on user input.
+- The system will include text-to-speech (TTS) narration and background music (potentially AI-generated).
+- Users will have control over audio and visual settings, allowing them to specify preferences for narration and music.
 
 # Business Requirements
 
