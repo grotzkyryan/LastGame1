@@ -1,6 +1,5 @@
 # 1. Functional Requirements
 
-Describe what the system should do, such as features and functionalities.
 _(AI Generation has been used in this section)_
 
 ### 1.1 Gameplay
