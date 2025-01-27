@@ -255,27 +255,81 @@ As a business, we want to establish a strong brand identity so we can build reco
 
 - Measurement : Brand recognization surveys, social media engagement metrics
 
-
-
 # 4. User Requirements
 
 Describe how the system will be used by end-users. May capture what the eventual system will do without getting into how it may be achieved.
 
-- Create / Customize D&D characters, they can ask the AI to describe their characters after creation, and change them at any time.
-- Join/create multiplayer sessions, this would be within the UI when the game initially boots up.
-- Simplicity - The game is easy to pick up and interact with, thanks to the LLM's natural language processing input and output.
-- Interact with AI that understands natural language inputs, meaning it is able to understand plain English and recognizes it as a prompt.
-- Visualize game locations as backgrounds, given by user input, the AI will auto-generate a background.
-- Participate in combat / skill checks, these combat and skill checks will be performed at random by the AI
-- Save and resume game progress, this function will be handled by the AI.
+**4.1 Game Log In Page**
 
-Provide a unique, AI driven gaming exerience that differentiates from traditional tabletop games.
+As a high-quality video game, we want to have a solid entry page with player data saved to make gameplay more adaptable and a better custom fit for the user. 
 
-Attract users from diverse interest by offering multiple themes and customizable gameplay.
+- As a user, I start by logging into existing account with saved data for the AI to draw on again.
 
-Generate revenue through premium subscriptions, offereing exclusive content or advanced AI features.
+- If I forget my password, then I want to be able to use either my phone number or email to obtain a temporary password or set up a password reset. 
 
-Foster a community of players by enabling multiplayer campaigns and forums for sharing experienes.
+- If it is my first time playing this game, I would start by entering in a username and an associated password. 
+
+**4.2 Loading Screens** 
+As this game continues we want our users to feel engaged and communicated with during the transition periods of the game. 
+
+- With that in mind and as a user, I would say that there needs to be a few different, designated loading pages rather than just one static page. 
+
+- I would need for there to be some sort of familiar background within the loading page. 
+
+- I would enjoy if there was some sort of gameplay advice that is directly suggested by the AI after it has observed and gathered enough data to accurately assess player skill.
+
+**4.3 Home Page** 
+Once the main load up process has finished, there needs to be a main home page for the user to navigate through to provide a cutting-edge gameplay experience. 
+
+- As an avid gamer, I would want the navigation to include my current progress on the game and what achievements/medals I have earned from my gameplay. 
+
+- I would need a way to choose whether I was playing solo or inviting others to my host world.
+
+- I would need an in-game function that allows me to choose the difficulty setting of the game as well.
+
+- I would want an avatar customizer button that takes you to a page that allows you to change your avatar name and appearance.
+
+- I would need a play button to select for when I choose to play game again.
+
+- I would need a start over button for a selection option if I wanted to as well.
+
+**4.4 Pause Menu**
+All great users play amazing games that have pause menus that allow for more advanced customization and nice background music to go with it. 
+
+- I would want a pause menu that I could select at any given time. 
+
+- Within the pause menu, I would want a controller settings option to adjust sensitivity or controller layout for the gameplay itself, so it can be more customizable. 
+
+- There should also be a way for me to change the voice type of the AI text-to-speech, or even to mute it. And there should be an option for me to toggle the game music and normal sound off for more user preferences to be delivered to the game. 
+
+- If any changes in the pause menu are made, there should be a save button that automatically pops up for selection. That way the AI can remember those preferences for subsequent log-ins and gameplay.
+
+- I need a quit or a log out button within the pause menu that ensures my progress is saved, so that I can easily exit the game and not need to backtrack to the main page to save my progress. 
+
+**4.5 In-Game Experience**
+This page is the most complex as it is ever changing in the background and renders the game in real time for the current player.
+
+- As a video game critic, I would like to see how the AI can adapt to the user's desired preferences and specific skills as well. 
+
+- I would want either a voice or typing input handler on for the AI to receive direct user feedback and rerender the game in real time after user confirmation on their command/query to the AI. 
+
+- During the beginning of a new session, there should be prompts inquiring regarding what genre and gameplay type is desired by the user at that given time. And if the previous gameplay type and genre are the ones I would like to keep then I should skip the selection by clicking on a skip button or not providing any answer.
+
+- I need the game to have graphics where my avatar moves 2-dimensionally. My avatar needs to go forward(up), backward(down), left, and right for the bare minimum movement. 
+
+- I would like a health bar over my avatar and over other players whether they are NPCs or real friends joining me in playing. 
+
+- I need there to be options for when I run into most monsters/challenges where I can choose whether to engage or escape from them. There will be some where I am required to fight against them because of using all of my escapes too quickly and not letting them recharge for a cooldown or for monsters with special abilities.
+
+- I would want a copy ability where if I see a generated character's appearance or a friend's avatar's appearance I like, I can have my character's skin be identical to the other player. 
+
+- I would need a way to track my progress in game by either a points system calculated by how difficult the task or by following a linear-path game from start to finish. 
+
+- I would like to add weapon or food trades into the game between either myself and my friends playing or us and the NPCs that are AI-generated.  
+
+- I would like to have the option to sleep in the game to avoid the higher dangers that would come with night in the gameplay. 
+
+- I want there to be certain missions that dictate how many people are recommended in order to pass/complete said objective. By doing this, I have a good estimate of what I need realistically achieve the goal, while also giving me the option to make it more of a challenge by not bringing a party equal to the recommended number generated by the AI in advance. 
 
 # Identification of User Classes
 
