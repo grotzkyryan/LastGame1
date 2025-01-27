@@ -30,14 +30,21 @@ Describe how well the system performs a certain function, like performance, secu
 **2.1.1 Performance:** 
 - The Customer App must respond to user input (e.g. typing commands, selecting options) with a latency of 2-5 seconds under normal conditions.
 
- - The app should provide offline functionality for single-player sessions, allowing users to continue playing without an internet connection, except for accont login and progress saving.
+ - The app should provide offline functionality for single-player sessions, allowing users to continue playing without an internet connection, except for account login and progress saving.
+
+ - Offline play should not degrade app performance, ensuring AI actions and game mechanics remain responsive.
+
 
 **2.1.2 Usability:**
 - The app should have a user interface that guides new players through the game setup, including character creation, theme selection, and tutorial options.
 
-- The app must allow users to customize characters with a variety of options (e.g., class, skills, backstory) and display this information in an easy-to-read format.
+- The app must allow users to customize characters with a variety of options (class, skills, backstory) and display this information in an easy-to-read format.
+
+ - The App should provide functionality for single-player sessions to convert to online session with friends
 
 - The app should include a help page with gameplay instructions and tips for interacting with the AI Dungeon Master.
+
+- The app should provide an onboarding flow that adapts based on the user’s prior gameplay experience 
 
 **2.1.3 Accessibility**
 - The app must support screen readers for visually impaired users and provide options for text-to-speech narration of in-game events.
@@ -82,6 +89,10 @@ Describe how well the system performs a certain function, like performance, secu
 **2.2.4 Security**
 - The server must ensure that user data (e.g., account information, game progress) is stored securely, using encryption and other best practices for data protection.
 
+- The app must ensure secure storage of sensitive user information (passwords, personal preferences) through encryption.
+
+- The app should implement Secure Sockets Layer (SSL) for all online communications to protect data during transmission.
+
 - The server must authenticate users and ensure that only authorized users can access their saved game data.
 
 **2.2.5 Testing and Quality Assurance**
@@ -90,6 +101,8 @@ Describe how well the system performs a certain function, like performance, secu
 - Both the app and server must be thoroughly tested for edge cases, ensuring stability under unexpected conditions.
 
 - Ensure that AI models running on the server can be updated without disrupting acrtive game sessions.
+
+- AI-generated content must undergo testing to ensure it aligns with predefined guidelines and does not produce inappropriate or harmful outputs.
 
 # Business Requirements
 
