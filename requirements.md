@@ -63,10 +63,10 @@ _(AI Generation has been used in this section)_
 **2.1.3 Accessibility**
 - The app must support screen readers for visually impaired users and provide options for text-to-speech narration of in-game events.
 
-- The app should include customizable font sizes, color schemes (including dark mode), and constrast settings for better accessibility.
+- The app should include customizable font sizes, color schemes (including dark mode), and contrast settings for better accessibility.
 
 **2.1.4 Reliability**
-- The app should ensure that saved game progress is presistent and can be loaded at any time from the user's last session.
+- The app should ensure that saved game progress is persistent and can be loaded at any time from the user's last session.
 
 - The app must handle errors gracefully, providing users with clear messages when something goes wrong (e.g., failed login, lost connection).
 
@@ -84,21 +84,21 @@ _(AI Generation has been used in this section)_
 **2.2.1 Scalability**
 - The server must support up to 50 simultaneous single-player game sessions without degradation in performance.
 
-- For multiplyaer sessions, the server must be able to host up to 10 active game servers concurrently, each supporting up to 4 players.
+- For multiplayer sessions, the server must be able to host up to 10 active game servers concurrently, each supporting up to 4 players.
 
 - The server should be able to scale dynamically to handle varying levels of traffic and demand during peak times.
 
 **2.2.2 Reliability**
-- The server must maintain 99.9% uptime, ensuring that game sessions are always available, except for shceduled maintenance.
+- The server must maintain 99.9% uptime, ensuring that game sessions are always available, except for scheduled maintenance.
 
 - The server must have redundancy and failover mechanisms in place to ensure high availability and minimal downtime.
 
 **2.2.3 Performance**
-- The server must handle AI Dungeon Mater requests and rspond to player actions within 2-5 seconds, even during peak load times.
+- The server must handle AI Dungeon Mater requests and respond to player actions within 2-5 seconds, even during peak load times.
 
 - The server should implement load balancing to ensure consistent performance across multiple game sessions.
 
-- The server msut be capable of supporting real time multiplayer interactions with minimal latency.
+- The server must be capable of supporting real time multiplayer interactions with minimal latency.
 
 **2.2.4 Security**
 - The server must ensure that user data (e.g., account information, game progress) is stored securely, using encryption and other best practices for data protection.
@@ -110,11 +110,11 @@ _(AI Generation has been used in this section)_
 - The server must authenticate users and ensure that only authorized users can access their saved game data.
 
 **2.2.5 Testing and Quality Assurance**
-- The server must undergo steress testing to simulate high user loads and indetify potential bottlenecks.
+- The server must undergo stress testing to simulate high user loads and identify potential bottlenecks.
 
 - Both the app and server must be thoroughly tested for edge cases, ensuring stability under unexpected conditions.
 
-- Ensure that AI models running on the server can be updated without disrupting acrtive game sessions.
+- Ensure that AI models running on the server can be updated without disrupting active game sessions.
 
 - AI-generated content must undergo testing to ensure it aligns with predefined guidelines and does not produce inappropriate or harmful outputs.
 
@@ -141,7 +141,7 @@ As a player, I want to have the ability to connect with others as I play; I want
 As an experienced player, I want to mentor new players so that I can help grow the community and improve my own leadership skills.
 
 - Success Criteria : Develop mentor-mentee matching system with reputation rewards.
-- Measurement : Number of successful mentorship relationships, surveying by the mentors discussing their satisfication levels.
+- Measurement : Number of successful mentorship relationships, surveying by the mentors discussing their satisfaction levels.
 
 As a creative player, I want to create/share my custom content with the game's community so I can contribute to its ecosystem
 - Success Criteria : _25%_ of active players create and share at least one piece of custom content within the first six months.
@@ -150,10 +150,10 @@ As a creative player, I want to create/share my custom content with the game's c
 
 **3.3 Accessibility and Inclusivity (High Priority)**
 
-As a player with disabilites, I want to be able to access all the game features so I can enjoy the game to the fullest extent without limitations.
+As a player with disabilities, I want to be able to access all the game features so I can enjoy the game to the fullest extent without limitations.
 
-- Success Criteria: Achieve WCAG 2.2 Level AA compilance across all the platform features
-- Measurement : REgular accessibility audits as well as user testing with diverse ability groups
+- Success Criteria: Achieve WCAG 2.2 Level AA compliance across all the platform features
+- Measurement : Regular accessibility audits as well as user testing with diverse ability groups
 
 **3.4 User Security and Privacy (High Priority)** 
 As a user, I want my personal information to be encrypted so that I can trust the platform with my data.
@@ -173,14 +173,14 @@ As a player, I want the game to be consistently available and perform smoothly s
 - Success Criteria: Achieve a _99.9%_ uptime for game servers (preferably no more than 8.76 hours of downtime per year). We want to resolve any critical server issues 
 within 2 hours of detection.
 
-- Track server uptime and downtime incidents, monitor responsetimes to server issues.
+- Track server uptime and downtime incidents, monitor response times to server issues.
 
-As a business owner, I want to have a robust server maintenance strategy with frequent checks so we can identify/address potential issues as needed, so we can make sure disruptions of players' games are to a minimum and maintain player satisfication.
+As a business owner, I want to have a robust server maintenance strategy with frequent checks so we can identify/address potential issues as needed, so we can make sure disruptions of players' games are to a minimum and maintain player satisfaction.
 
 - Success Criteria: Implement a scheduled maintenance program with minimal impact on the peak playing hours. We should provide clear communication to players 
 about upcoming maintenance, with at least a day of notice.
 
-- Measurement: Track player feedback related to server performance and maintenance, rating their satisfication. Monitor number of player complaints
+- Measurement: Track player feedback related to server performance and maintenance, rating their satisfaction. Monitor number of player complaints
 related to any unexpected downtime that may occur. 
 
 
@@ -189,7 +189,7 @@ related to any unexpected downtime that may occur.
 As a game dev, I want to track how often users engage with different features so we can assess their popularity and effectiveness
 - Success Criteria: Implement system to anonymously collect usage data for all of the game features. 
 - Measurement : Track frequency of user for each game feature, calculate the percentage of active users engaging with each of the features. Monitor 
-changes in feature usage over time to identify growing or decling trends.
+changes in feature usage over time to identify growing or declining trends.
 
 As a product manager, I want to use feature usage data to inform development priorities so that we can focus on improving the most impactful aspects 
 of the game. 
@@ -200,7 +200,7 @@ of the game.
 As a business, we want to expand our user based so that we can increase market share and revenue.
 
 - Success Criteria: Achieve a 20% year-over-year growth in active users for the first three years. 
-- Measurement : Track user acquistion rates, retention rates, and market penetration metrics.
+- Measurement : Track user acquisition rates, retention rates, and market penetration metrics.
 
 **3.8 Data-Driven Decision Making (Low Priority)**
 
@@ -209,14 +209,14 @@ As a business, we want to stay ahead of market trends so that we can maintain a 
 - Success Criteria: Conduct quarterly market analysis and implement features per year based on trends and user feedback
 - Measurement: Feature adoption rates, competitive analysis scores.
 
-As a player, I want my feedback to be heard and impleemnted so that the game evolves to meet player needs.
+As a player, I want my feedback to be heard and implemented so that the game evolves to meet player needs.
 
-- Success Criteria: Establish a trasparent feedback system, allowing users to participate in regular community polls and a public roadmap.
+- Success Criteria: Establish a transparent feedback system, allowing users to participate in regular community polls and a public roadmap.
 - Measurement : Number of implemented suggestions, give out community satisfaction surveys to track if user needs are met.
 
-As a business, we want to collect and analyze user data so we can make informed decisions for the game's developement and the marketing.
+As a business, we want to collect and analyze user data so we can make informed decisions for the game's development and the marketing.
 
-- Success Criteria: Implement a comprehensive analytics system that tracks key performance indicators accross all aspects of the platform.
+- Success Criteria: Implement a comprehensive analytics system that tracks key performance indicators across all aspects of the platform.
 
 - Measurement : Data completeness and accuracy audits, ROI on data-driven decisions.
 
@@ -226,7 +226,7 @@ As a business, we want to establish a strong brand identity so we can build reco
 
 - Success Criteria: Develop a consistent brand voice and visual identity across all platforms and marketing
 
-- Measurement : Brand recognization surveys, social media engagement metrics
+- Measurement : Brand recognition surveys, social media engagement metrics
 
 # 4. User Requirements
 
