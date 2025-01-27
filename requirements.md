@@ -131,17 +131,118 @@ Compatibility: The system should work on desktop and mobile platforms, accessibl
 
 - Modular: Code should be designed to allow for easy bug fixing and feature adding.
 
+
 # 3. Business Requirements
 
-High-level needs that align with the organization's objectives and strategy.
+**3.1 New Player Acquistion / Retention (High Priority)**
 
-- Provide accessible platform for new players to learn D&D
-- Establish a loving community of players
-- Data analysis - Keep track of player data for potential use in bug fixes/tweaks in future, allows us to gather user experiences.
+As a new player, I want to quickly understand and enjoy the game, preferably through a natural onboarding process.
 
-### 3.1 Analytics
+- Success Criteria: _80%_ of new players complete the onboarding process within 15 minutes.
+- Measurement: Track completion rates and time spent in onboarding tutorials, also make tutorials available to users at all times
 
-- Features: Keep track of how often users use different features to see how good they are.
+As a newcomer to D&D, I want access to clear, concise rules explanations so that I can learn the game basics quickly and refer back as I see fit.
+
+- Success Criteria : Create an in-game glossary and rule guide that is accessible at any time from any menu in the game, including during gameplay.
+
+**3.2 Community Building and Engagement(High Priority)**
+
+As a player, I want to have the ability to connect with others as I play; I want to share experiences and build lasting relationships with other users.
+
+- Success Criteria : Implement in-game chat, and a friend system
+- Measurement: Number of friend connections made on average per-player
+
+As an experienced player, I want to mentor new players so that I can help grow the community and improve my own leadership skills.
+
+- Success Criteria : Develop mentor-mentee matching system with reputation rewards.
+- Measurement : Number of successful mentorship relationships, surveying by the mentors discussing their satisfication levels.
+
+As a creative player, I want to create/share my custom content with the game's community so I can contribute to its ecosystem
+- Success Criteria : _25%_ of active players create and share at least one piece of custom content within the first six months.
+
+
+
+**3.3 Accessibility and Inclusivity (High Priority)**
+
+As a player with disabilites, I want to be able to access all the game features so I can enjoy the game to the fullest extent without limitations.
+
+- Success Criteria: Achieve WCAG 2.2 Level AA compilance across all the platform features
+- Measurement : REgular accessibility audits as well as user testing with diverse ability groups
+
+**3.4 User Security and Privacy (High Priority)** 
+As a user, I want my personal information to be encrypted so that I can trust the platform with my data.
+
+- Success Criteria: Implement industry-standard encryption for all user data.
+- Measurement : Conduct quarterly security audits to verify encryption protocols.
+
+As a user, I want my sensitive data and analytics to be only accessed by authorized personnel so my privacy remains protected.
+
+- Success Criteria : Implement role-based access control for sensitive data, locked behind an authorization thoroughly
+- Measurement : Conduct regular access audits, keep logs of all instances of access to sensitive information.
+
+**3.5 Server Maintenance and Reliability (High Priority)**
+
+As a player, I want the game to be consistently available and perform smoothly so that I can play the game uninterrupted at any time I'd like.
+
+- Success Criteria: Achieve a _99.9%_ uptime for game servers (preferably no more than 8.76 hours of downtime per year). We want to resolve any critical server issues 
+within 2 hours of detection.
+
+- Track server uptime and downtime incidents, monitor responsetimes to server issues.
+
+As a business owner, I want to have a robust server maintenance strategy with frequent checks so we can identify/address potential issues as needed, so we can make sure disruptions of players' games are to a minimum and maintain player satisfication.
+
+- Success Criteria: Implement a scheduled maintenance program with minimal impact on the peak playing hours. We should provide clear communication to players 
+about upcoming maintenance, with at least a day of notice.
+
+- Measurement: Track player feedback related to server performance and maintenance, rating their satisfication. Monitor number of player complaints
+related to any unexpected downtime that may occur. 
+
+
+**3.6 Analytics (Medium Priority)**
+
+As a game dev, I want to track how often users engage with different features so we can assess their popularity and effectiveness
+- Success Criteria: Implement system to anonymously collect usage data for all of the game features. 
+- Measurement : Track frequency of user for each game feature, calculate the percentage of active users engaging with each of the features. Monitor 
+changes in feature usage over time to identify growing or decling trends.
+
+As a product manager, I want to use feature usage data to inform development priorities so that we can focus on improving the most impactful aspects 
+of the game. 
+- Success Criteria : Establish a process to review analytics data and incorporate insights. Prioritize feature improvements/developments based on this usage data/feedback.
+
+**3.7 Business Growth**
+
+As a business, we want to expand our user based so that we can increase market share and revenue.
+
+- Success Criteria: Achieve a 20% year-over-year growth in active users for the first three years. 
+- Measurement : Track user acquistion rates, retention rates, and market penetration metrics.
+
+**3.8 Data-Driven Decision Making (Low Priority)**
+
+As a business, we want to stay ahead of market trends so that we can maintain a competitive edge.
+
+- Success Criteria: Conduct quarterly market analysis and implement features per year based on trends and user feedback
+- Measurement: Feature adoption rates, competitive analysis scores.
+
+As a player, I want my feedback to be heard and impleemnted so that the game evolves to meet player needs.
+
+- Success Criteria: Establish a trasparent feedback system, allowing users to participate in regular community polls and a public roadmap.
+- Measurement : Number of implemented suggestions, give out community satisfaction surveys to track if user needs are met.
+
+As a business, we want to collect and analyze user data so we can make informed decisions for the game's developement and the marketing.
+
+- Success Criteria: Implement a comprehensive analytics system that tracks key performance indicators accross all aspects of the platform.
+
+- Measurement : Data completeness and accuracy audits, ROI on data-driven decisions.
+
+**3.9 Brand Development and Marketing (Low Priority)**
+
+As a business, we want to establish a strong brand identity so we can build recognition and establish loyalty within the market.
+
+- Success Criteria: Develop a consistent brand voice and visual identity across all platforms and marketing
+
+- Measurement : Brand recognization surveys, social media engagement metrics
+
+
 
 # 4. User Requirements
 
