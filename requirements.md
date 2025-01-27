@@ -270,6 +270,7 @@ As a high-quality video game, we want to have a solid entry page with player dat
 - If it is my first time playing this game, I would start by entering in a username and an associated password. 
 
 **4.2 Loading Screens** 
+
 As this game continues we want our users to feel engaged and communicated with during the transition periods of the game. 
 
 - With that in mind and as a user, I would say that there needs to be a few different, designated loading pages rather than just one static page. 
@@ -279,6 +280,7 @@ As this game continues we want our users to feel engaged and communicated with d
 - I would enjoy if there was some sort of gameplay advice that is directly suggested by the AI after it has observed and gathered enough data to accurately assess player skill.
 
 **4.3 Home Page** 
+
 Once the main load up process has finished, there needs to be a main home page for the user to navigate through to provide a cutting-edge gameplay experience. 
 
 - As an avid gamer, I would want the navigation to include my current progress on the game and what achievements/medals I have earned from my gameplay. 
@@ -294,6 +296,7 @@ Once the main load up process has finished, there needs to be a main home page f
 - I would need a start over button for a selection option if I wanted to as well.
 
 **4.4 Pause Menu**
+
 All great users play amazing games that have pause menus that allow for more advanced customization and nice background music to go with it. 
 
 - I would want a pause menu that I could select at any given time. 
