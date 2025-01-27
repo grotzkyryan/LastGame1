@@ -24,7 +24,7 @@ Describe what the system should do, such as features and functionalities.
 
 # 2. Nonfunctional Requirements
 
-Describe how well the system performs a certain function, like performance, security, and usability.
+_(AI Generation has been used in this section)_
 
 ### 2.1 Non-Functional Requirements for the Customer app
 **2.1.1 Performance:** 
