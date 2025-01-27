@@ -39,10 +39,25 @@ Describe how well the system performs a certain function, like performance, secu
 
 - The app should include a help page with gameplay instructions and tips for interacting with the AI Dungeon Master.
 
-**2.1.3 Reliability**
+**2.1.3 Accessibility**
+- The app must support screen readers for visually impaired users and provide options for text-to-speech narration of in-game events.
+
+- The app should include customizable font sizes, color schemes (including dark mode), and constrast settings for better accessibility.
+
+**2.1.4 Reliability**
 - The app should ensure that saved game progress is presistent and can be loaded at any time from the user's last session.
 
 - The app must handle errors gracefully, providing users with clear messages when something goes wrong (e.g., failed login, lost connection).
+
+- The app must recover gracefully from crashes, allowing users to resume their session without significant data loss.
+
+**2.1.5 Localization**
+- The app should support multiple languages, with English as the default, and allow users to select their preferred language.
+
+**2.1.6 Updates and maintenance**
+- The app should support automatic updates to ensure users always have the latest features and bug fixes.
+
+- The app must notify users of significant updates and provide an option to delay installation.
 
 ### 2.2 Non-Functional Requirements for the Server
 **2.2.1 Scalability**
@@ -68,6 +83,13 @@ Describe how well the system performs a certain function, like performance, secu
 - The server must ensure that user data (e.g., account information, game progress) is stored securely, using encryption and other best practices for data protection.
 
 - The server must authenticate users and ensure that only authorized users can access their saved game data.
+
+**2.2.5 Testing and Quality Assurance**
+- The server must undergo steress testing to simulate high user loads and indetify potential bottlenecks.
+
+- Both the app and server must be thoroughly tested for edge cases, ensuring stability under unexpected conditions.
+
+- Ensure that AI models running on the server can be updated without disrupting acrtive game sessions.
 
 # Business Requirements
 
