@@ -22,15 +22,16 @@ Describe what the system should do, such as features and functionalities.
 
 - **Accounts:** Users can create accounts to save their current campaign and play with other users. AI automatically saves at certain time intervals or AI determines best times to save.
 
-# Nonfunctional Requirements
+# 2. Nonfunctional Requirements
 
 Describe how well the system performs a certain function, like performance, security, and usability.
 
-### Register / User Accounts
-- Users will be able to create and manage their accounts
-- The system will allow users to save their progress and resume from the last play session.
+### 2.2 Non-Functional Requirements for the Customer app
+- **Performance:** 
+- The Customer App must respond to user input (e.g. typing commands, selecting options) with a latency of 2-5 seconds under normal conditions.
+- The app should provide offline functionality for single-player sessions, allowing users to continue playing without an internet connection, except for accont login and progress saving.
 
-### Games Verbs and Gameplay Interactions
+### 2.2 Games Verbs and Gameplay Interactions
 - The system will support text-based interactions, enabling players to type commands or responses to progress the story.
 - Gameplay will be tailored by the LLM (Large Language Model) to the player's interests, focusing on interactivity.
 - Users will be able to select a theme (e.g., fantasy, space, post-apocalyptic) to customize their game experience.
@@ -42,26 +43,26 @@ Describe how well the system performs a certain function, like performance, secu
 - Users will be able to create custom characters,defining attributes like name, class, skills, and backstory.
 - Multiplayer functionality will enable collaborative campaigns, allowing multiple users to play together.
 
-### Scalability
+### 2.3 Scalability
 - The system will support multiple concurrent game sessions, ensuring single-player and multiplayer users can play simultaneously.
 - For multiplayer games, the system must host multiple servers concurrently to handle different campaigns.
 
-### Usability
+### 2.4 Usability
 - The UI (User Interface) will be catering to both experienced and new D&D players.
 - The home screen will serve as a starting point, with easy navigation to game sessions, settings, and tutorials.
 - A help page will guide new users on gameplay mechanics and system features.
 - A beginner-friendly tutorial will introduce users to the basics of D&D-inspired gameplay and system functionality.
 - Character customization will include a user-friendly interface for creating and modifying characters.
 
-### Reliability
+### 2.5 Reliability
 - The game server will be always be on, ensuring availability.
 - Servers will be locally hosted on the user's device for single-player games, minimizing dependency on external servers.
 
-### Performance
+### 2.6 Performance
 - AI responses will have low latency, with a target response time of 2-5 seconds.
 - In case of poor internet connectivity, the AI will fall back on offline game code to maintain performance.
 
-### In-Game Features
+### 2.7 In-Game Features
 - The AI Dungeon Master will dynamically adjust various aspect of the game, including:
         - Environment, characters, mood, and music.
         - Generating backgrounds and narrations based on user input.
