@@ -28,6 +28,7 @@ Describe how well the system performs a certain function, like performance, secu
 
 ### 2.2 Non-Functional Requirements for the Customer app
 - **Performance:** 
+
         - The Customer App must respond to user input (e.g. typing commands, selecting options) with a latency of 2-5 seconds under normal conditions.
         - The app should provide offline functionality for single-player sessions, allowing users to continue playing without an internet connection, except for accont login and progress saving.
 
