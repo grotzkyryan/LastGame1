@@ -26,49 +26,48 @@ Describe what the system should do, such as features and functionalities.
 
 Describe how well the system performs a certain function, like performance, security, and usability.
 
-### 2.2 Non-Functional Requirements for the Customer app
-- **Performance:** 
+### 2.1 Non-Functional Requirements for the Customer app
+**2.1.1 Performance:** 
+- The Customer App must respond to user input (e.g. typing commands, selecting options) with a latency of 2-5 seconds under normal conditions.
 
-        - The Customer App must respond to user input (e.g. typing commands, selecting options) with a latency of 2-5 seconds under normal conditions.
-        - The app should provide offline functionality for single-player sessions, allowing users to continue playing without an internet connection, except for accont login and progress saving.
+ - The app should provide offline functionality for single-player sessions, allowing users to continue playing without an internet connection, except for accont login and progress saving.
 
-### 2.2 Games Verbs and Gameplay Interactions
-- The system will support text-based interactions, enabling players to type commands or responses to progress the story.
-- Gameplay will be tailored by the LLM (Large Language Model) to the player's interests, focusing on interactivity.
-- Users will be able to select a theme (e.g., fantasy, space, post-apocalyptic) to customize their game experience.
-- The AI Dungeon Master will:
-        - Manage game mechanics such as combat, skill checks, and inventory management.
-        - Dynamically generate the game world, storylines, and challenges based on the chosen theme.
-        - Adapt to player decisions, ensuring a unique experience for every session.
-- Players can interact with objects (e.g. using), characters (e.g., talking), and other interactable elements, with logical boundaires to maintian >
-- Users will be able to create custom characters,defining attributes like name, class, skills, and backstory.
-- Multiplayer functionality will enable collaborative campaigns, allowing multiple users to play together.
+**2.1.2 Usability:**
+- The app should have a user interface that guides new players through the game setup, including character creation, theme selection, and tutorial options.
 
-### 2.3 Scalability
-- The system will support multiple concurrent game sessions, ensuring single-player and multiplayer users can play simultaneously.
-- For multiplayer games, the system must host multiple servers concurrently to handle different campaigns.
+- The app must allow users to customize characters with a variety of options (e.g., class, skills, backstory) and display this information in an easy-to-read format.
 
-### 2.4 Usability
-- The UI (User Interface) will be catering to both experienced and new D&D players.
-- The home screen will serve as a starting point, with easy navigation to game sessions, settings, and tutorials.
-- A help page will guide new users on gameplay mechanics and system features.
-- A beginner-friendly tutorial will introduce users to the basics of D&D-inspired gameplay and system functionality.
-- Character customization will include a user-friendly interface for creating and modifying characters.
+- The app should include a help page with gameplay instructions and tips for interacting with the AI Dungeon Master.
 
-### 2.5 Reliability
-- The game server will be always be on, ensuring availability.
-- Servers will be locally hosted on the user's device for single-player games, minimizing dependency on external servers.
+**2.1.3 Reliability**
+- The app should ensure that saved game progress is presistent and can be loaded at any time from the user's last session.
 
-### 2.6 Performance
-- AI responses will have low latency, with a target response time of 2-5 seconds.
-- In case of poor internet connectivity, the AI will fall back on offline game code to maintain performance.
+- The app must handle errors gracefully, providing users with clear messages when something goes wrong (e.g., failed login, lost connection).
 
-### 2.7 In-Game Features
-- The AI Dungeon Master will dynamically adjust various aspect of the game, including:
-        - Environment, characters, mood, and music.
-        - Generating backgrounds and narrations based on user input.
-- The system will include text-to-speech (TTS) narration and background music (potentially AI-generated).
-- Users will have control over audio and visual settings, allowing them to specify preferences for narration and music.
+### 2.2 Non-Functional Requirements for the Server
+**2.2.1 Scalability**
+- The server must support up to 50 simultaneous single-player game sessions without degradation in performance.
+
+- For multiplyaer sessions, the server must be able to host up to 10 active game servers concurrently, each supporting up to 4 players.
+
+- The server should be able to scale dynamically to handle varying levels of traffic and demand during peak times.
+
+**2.2.2 Reliability**
+- The server must maintain 99.9% uptime, ensuring that game sessions are always available, except for shceduled maintenance.
+
+- The server must have redundancy and failover mechanisms in place to ensure high availability and minimal downtime.
+
+**2.2.3 Performance**
+- The server must handle AI Dungeon Mater requests and rspond to player actions within 2-5 seconds, even during peak load times.
+
+- The server should implement load balancing to ensure consistent performance across multiple game sessions.
+
+- The server msut be capable of supporting real time multiplayer interactions with minimal latency.
+
+**2.2.4 Security**
+- The server must ensure that user data (e.g., account information, game progress) is stored securely, using encryption and other best practices for data protection.
+
+- The server must authenticate users and ensure that only authorized users can access their saved game data.
 
 # Business Requirements
 
