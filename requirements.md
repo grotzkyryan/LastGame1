@@ -1,26 +1,41 @@
 # 1. Functional Requirements
 
 Describe what the system should do, such as features and functionalities.
+_(AI Generation has been used in this section)_
 
 ### 1.1 Gameplay
 
-- **Character and World Creation:** When starting a campaign, the user can tell the AI what kind of genre they want the campaign to follow (sci-fi, fantasy, etc). They can also create and describe their own character to the AI. Users will also have the option for the AI to come up with their character and/or genre.
-- **AI Dungeon Master:** The user interacts with a terminal and an AI will create and guide a D&D campaign based on the users continuing input.
-- **Data Structures:** Throughout the campaign the AI will come up with NPCs, enemies, locations, and items. When it does this, it will store this data in some concrete way to prevent hallucinating about those things in the future.
-- **Dice Roll:** When the user wants to perform a skillful action, a simulated dice roll of 1-20 is performed to determine the success of that action. AI determines when an action requires a dice roll.
-- **Multiplayer:** The user can play the campaign by themselves, with AI characters, with friends locally, or with friends online.
+- **Character and World Creation:** Users can define the campaign's genre (e.g., sci-fi, fantasy) when starting. They may describe their characters or ask the AI to create characters and genres for them.
+
+- **AI Dungeon Master:** Users interact through a terminal, where the AI creates and guides a D&D campaign based on user input.
+
+- **Data Management:** The AI generates NPCs, enemies, locations, and items, storing this information to avoid inconsistent or "hallucinated" details.
+
+- **Dice Roll Mechanics:** Skill-based actions require a simulated dice roll (1-20) to determine success. The AI decides when dice rolls are necessary.
+
+- **Multiplayer Options:** Campaigns can be played solo, with AI companions, locally with friends, or online with other players.
+
+- **Dynamic Difficulty:** The AI adjusts the challenge level in real-time based on player performance, ensuring the experience remains engaging and balanced.
 
 ### 1.2 User Interface
 
-- **Background:** The AI will generate backgrounds depending on your current location in the campaign.
-- **Character Sheet:** You can view your current player stats and items.
-- **Sprites:** The AI will generate sprites for the different things it comes up with like NPCs, enemies, and items.
-- **Voice Acting:** The AI will use text-to-speech to narrate the campaign.
-- **Music:** The AI will generate music depending on genre, location, and mood.
+- **Character Sheet Access:** Users can view their character stats, inventory, and abilities.
+
+- **Event logging:** The system maintains a campaign log, tracking significant events and decisions for reference during gameplay.
+
+- **Dynamic Backgrounds:** The AI generates visual backgrounds based on the current campaign setting.
+
+- **Generated Sprites:** The AI creates visual sprites for NPCs, enemies, and items encountered during the campaign.
+
+- **Narration with Voice Acting:** Text-to-speech functionality provides narration for immersive storytelling.
+
+- **Mood-Driven Music:** The AI produces background music influenced by genre, location, and campaign mood.
 
 ### 1.3 User Authentication
 
-- **Accounts:** Users can create accounts to save their current campaign and play with other users. AI automatically saves at certain time intervals or AI determines best times to save.
+- **Account System:** Users can create accounts to save their campaigns and enable online multiplayer.
+
+- **Automatic Saving:** Campaigns are saved at predefined intervals or at moments determined optimal by the AI.
 
 # 2. Nonfunctional Requirements
 
