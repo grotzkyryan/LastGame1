@@ -293,14 +293,14 @@ _(AI Generation has been used in this section)_
 
 _(AI Generation has been used in this section)_
 
-## New Player Use Case Stories
+### New Player Use Case Stories
 
 - As a new player, I want to receive guided tutorials on gameplay mechanics so that I can learn how to play D&D without feeling overwhelmed.
 - As a new player, I want to have access to pre-made characters and campaigns so that I can jump into the game quickly and enjoy the experience without extensive preparation.
 - As a new player, I want to ask the AI for rule clarifications during gameplay so that I can understand the game better and make informed decisions.
 - As a new player, I want to play this game without needing to know about its mechanics.
 
-## D&D Player Use Case Stories
+### D&D Player Use Case Stories
 
 - As a D&D player, I want this game to mirror the same experience I get while playing it in real life.
 - As a D&D player, I want to have the same D&D experience I'm used to.
@@ -310,20 +310,20 @@ _(AI Generation has been used in this section)_
 - As a D&D player, I want to have the option to customize the difficulty of encounters so that I can tailor the challenge to my skill level and group dynamics.
 - As a D&D player, I want to be able to save and resume my character's progress easily so that I can pick up where I left off without losing track of my journey.
 
-## Casual Gamer Use Case Stories
+### Casual Gamer Use Case Stories
 
 - As a casual gamer, I don't want the barrier of entry to be too high, I want to come in and enjoy it.
 - As a casual gamer, I want to quickly set up a one-shot adventure so that I can enjoy a fun gaming session without a long commitment.
 - As a casual gamer, I want to have simple character creation options so that I can easily create a character without getting bogged down in complex rules.
 - As a casual gamer, I want to engage in light-hearted, humorous quests so that I can enjoy a relaxed and entertaining gaming experience with friends.
 
-## Experienced Gamer Use Case Stories
+### Experienced Gamer Use Case Stories
 
 - As an experienced gamer, I want this game to fully realize the AI element, meaning I want it to be different every time I play a campaign.
 - As an experienced gamer, I want to customize complex character builds so that I can optimize my character's abilities and strategies for advanced gameplay.
 - As an experienced gamer, I want to utilize AI to play with unique magical items and artifacts so that I can be surprised with creative and unexpected rewards.
 
-## Developer Use Case Stories
+### Developer Use Case Stories
 
 - As a developer, I want people to experience the fun of D&D online.
 - As a developer, I want to be able to easily add new features.
@@ -334,4 +334,4 @@ _(AI Generation has been used in this section)_
 
 # 7. Use Case Diagrams
 
-Visually represent user interactions with the system.
+![case diagram](Case_Diagram.png)
