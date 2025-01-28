@@ -113,6 +113,7 @@ _(AI Generation has been used in this section)_
 
 - C - AI-generated content must undergo testing to ensure it aligns with predefined guidelines and does not produce inappropriate or harmful outputs.
 
+_(AI Generation has been used in this section)_
 # 3. Business Requirements
 
 **3.1 New Player Acquistion / Retention (High Priority)**
