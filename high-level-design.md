@@ -41,8 +41,54 @@ This high-level design document serves as a design outline for the upcoming adve
 ## 8. Input and Output (I/O)
 
 ## 9. Security and Privacy
+### Authentication and Authorization
+* Passport.js is used for authentication, supporting session-based and JWT authentication.
+* Role-Based Access Control is implemented to control user access:
+    * **Players** : Can access game features, manage character data, and save progress.
+    * **Admins**: Can moderate AI responses, manage users, and configure game settings.
+
+* **Multi-Factor Authentication** is enabled for admin accounts to enhance security.
+
+* **Session Mangement** ensures active sessions expire after a set period of inactivity.
+
+### Data Encryption
+* **At Rest**:
+    * All sensitive data stored in PostgreSQL is encrypted using AES-256.
+    * User passwords are hashed using bcrypt before storage.
+* ** In Transit**:
+    * All API communications are secured using TLS 1.2+ to prevent eavesdropping.
+
+### Compliance and Privacy Policies
+* **GDPR Compliance**: Users can request accoutn deletion and control stored personal data.
+* **Secre AI Interactions**:
+    * User input is sanitized to prevent prompt injection attacks.
+    * AI-generated content is filtered to prevent inappropriate responses.
+
+### Rate Limiting and API Security
+* Rate limiting is enforced to prevent API abuse:
+    * USer authentication requests are limited to prevent brute-force attacks.
+    * AI request via Axios have a capped frequency to reduce unncessary server load.
+
+* **API Token Validation** ensures only authenticated users can make requests.
+
+* **Logging and Monitoring** tracks suspicious activity and unauthorized access attempts.
 
 ## 10. Testing Strategy
+### Unit Testing
+* **Objective**: Ensures individual components as expected.
+* **Scope**:
+    * Authentication workflows (Passport.js) - verifying login/logout, token expiration.
+    * Database operations (Prisma + PostgreSQL) - validating schema integrity, queries.
+    * AI Request Handling (Axios + Gemini) - Checking repsonses format, timeouts.
+    * API Endpoint Testing (tRPC + Express.js) - ensuring correct input validation.
+
+* **Manual**:
+    * **Objective**: Verify user experience and identify edge cases.
+    * **Scope**:
+        * Playtesting different AI-generated story scenarios.
+        * Checking UI/UX responsiveness and usability.
+        * Ensuring proper error messages for invalid user actions.
+
 
 ## 11. Risks and Mitigations
 
