@@ -42,7 +42,8 @@ This high-level design document serves as a design outline for the upcoming adve
 ### User
 
 - **User ID:** Auto-incrementing integer for unique identification.
-- **Email:** Used for signing up.
+- **Email:** Used for signing up, must be unique.
+- **Username:** Display name for the user.
 - **Password Hash:** Hashed password so that accounts won't be compromised in case of a data breach.
 - **Preferences:** Used to store the user's setting preferences.
 - **Campaigns:** one-to-many relationship.
@@ -59,6 +60,7 @@ This high-level design document serves as a design outline for the upcoming adve
 ### Characters
 
 - **Character ID:** Auto-incrementing integer for unique identification.
+- **Name:** Name of character or enemy.
 - **isPlayerCharacter:** A boolean to identify whether the character is the user's character or an enemy character controlled by the AI.
 - **Locations:** one-to-one
 - **Items:** one-to-many
@@ -69,6 +71,7 @@ This high-level design document serves as a design outline for the upcoming adve
 - **Location ID:** Auto-incrementing integer for unique identification.
 - **Name:** Name of the location.
 - **Description:** A description of the location.
+- **parentLocationId:** Used to represent hierarchical locations (e.g. a room inside a building).
 - **Characters:** one-to-many.
 
 ### Items
@@ -76,14 +79,15 @@ This high-level design document serves as a design outline for the upcoming adve
 - **Item ID:** Auto-incrementing integer for unique identification.
 - **Name:** Name of item.
 - **Type:** Type of item (e.g., weapon, armor, potion, other).
-- **Ability:** Ability of item (if applicable).
+- **Ability:** Ability of item if applicable. Grants the user an ability, or does something special when used.
+- **Stat:** A number that has different meaning depending on the item type. For example, damage if weapon, health added if armor, or health healed if health potion.
 
 ### NPCs
 
 - **NPC ID:** Auto-incrementing integer for unique identification.
 - **Name:** Name of NPC.
 - **Description:** Description of NPC.
-- **Personality:** Personality of NPC, important for the AI to maintain consistent behavior.
+- **Personality:** Personality of NPC, important for the AI to maintain consistent behavior. Stored as a string.
 - **Location:** one-to-one.
 
 ### Stats
@@ -91,13 +95,16 @@ This high-level design document serves as a design outline for the upcoming adve
 The six ability scores modify your dice roll. Ability modifier = (Ability score / 2) - 5 rounded down. For example, if your dexterity score was 15, your ability modifier would be (15/2) - 5, which would be 2. So if the AI determined you had to roll for dexterity and you rolled a 12, your roll would count as 12 + 2 = 14.
 
 - **Stat ID:** Auto-incrementing integer for unique identification.
-- **Health:**
+- **Health (HP):**
+- **Experience (XP):**
+- **Level:**
 - **Strength:** 1-30
 - **Dexterity:** 1-30
 - **Constitution:** 1-30
 - **Intelligence:** 1-30
 - **Wisdom:** 1-30
 - **Charisma:** 1-30
+- **Character:** one-to-one.
 
 ## 6. Integration Points (External Interfaces)
 
