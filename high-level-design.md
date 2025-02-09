@@ -52,17 +52,52 @@ This high-level design document serves as a design outline for the upcoming adve
 - **Campaign ID:** Auto-incrementing integer for unique identification.
 - **Name:** Auto-generated name for the campaign to help user identify the campaign when they're selecting which one to resume.
 - **Game State:** A log of everything that has happened in the campaign. When a user resumes a campaign, this is fed to the AI to be able to continue where the user left off. When a user saves a campaign, the AI condenses and summarizes everything that happened during that play session and adds it to the log.
-- **Items:** one-to-many.
-- **Locations:** one-to-many.
 - **Characters:** one-to-many.
+- **Locations:** one-to-many.
+- **Items:** one-to-many.
 
 ### Characters
 
 - **Character ID:** Auto-incrementing integer for unique identification.
 - **isPlayerCharacter:** A boolean to identify whether the character is the user's character or an enemy character controlled by the AI.
-- **Stats:** one-to-one.
-- **Items:** one-to-many
 - **Locations:** one-to-one
+- **Items:** one-to-many
+- **Stats:** one-to-one.
+
+### Locations
+
+- **Location ID:** Auto-incrementing integer for unique identification.
+- **Name:** Name of the location.
+- **Description:** A description of the location.
+- **Characters:** one-to-many.
+
+### Items
+
+- **Item ID:** Auto-incrementing integer for unique identification.
+- **Name:** Name of item.
+- **Type:** Type of item (e.g., weapon, armor, potion, other).
+- **Ability:** Ability of item (if applicable).
+
+### NPCs
+
+- **NPC ID:** Auto-incrementing integer for unique identification.
+- **Name:** Name of NPC.
+- **Description:** Description of NPC.
+- **Personality:** Personality of NPC, important for the AI to maintain consistent behavior.
+- **Location:** one-to-one.
+
+### Stats
+
+The six ability scores modify your dice roll. Ability modifier = (Ability score / 2) - 5 rounded down. For example, if your dexterity score was 15, your ability modifier would be (15/2) - 5, which would be 2. So if the AI determined you had to roll for dexterity and you rolled a 12, your roll would count as 12 + 2 = 14.
+
+- **Stat ID:** Auto-incrementing integer for unique identification.
+- **Health:**
+- **Strength:** 1-30
+- **Dexterity:** 1-30
+- **Constitution:** 1-30
+- **Intelligence:** 1-30
+- **Wisdom:** 1-30
+- **Charisma:** 1-30
 
 ## 6. Integration Points (External Interfaces)
 
