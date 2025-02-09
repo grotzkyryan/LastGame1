@@ -37,32 +37,32 @@ This high-level design document serves as a design outline for the upcoming adve
 
 ## 5. Data Design
 
+*AI generation was used*
+
 ### User
 
-The user signs up for an account, this is how they create/resume campaigns.
-
-- Email
-- Password
-- Campaigns: one-to-many
+- **User ID:** Auto-incrementing integer for unique identification.
+- **Email:** Used for signing up.
+- **Password Hash:** Hashed password so that accounts won't be compromised in case of a data breach.
+- **Preferences:** Used to store the user's setting preferences.
+- **Campaigns:** one-to-many relationship.
 
 ### Campaigns
 
-Campaigns are loaded by feeding the AI the context. The context is just the entire log of all of the user's interactions with the AI and the AI's responses.
-
-- Name
-- Context
-- Items: one-to-many
-- Locations: one-to-many
-- Characters: one-to-many
+- **Campaign ID:** Auto-incrementing integer for unique identification.
+- **Name:** Auto-generated name for the campaign to help user identify the campaign when they're selecting which one to resume.
+- **Game State:** A log of everything that has happened in the campaign. When a user resumes a campaign, this is fed to the AI to be able to continue where the user left off. When a user saves a campaign, the AI condenses and summarizes everything that happened during that play session and adds it to the log.
+- **Items:** one-to-many.
+- **Locations:** one-to-many.
+- **Characters:** one-to-many.
 
 ### Characters
 
-Characters are the data structure used for the user's character in the campaign as well as enemies. The user needs this data structure to keep track of all of their items and stats, enemies need this data structure so that the AI can keep track of their health and items during a fight. Users don't interact with NPCs in very concrete way, so NPCs don't need this data structure. Our AI having the context of the entire campaign should be enough to keep NPCs consistent and interactable.
-
-- Stats
-- Items: one-to-many
-- Health
-- Locations: one-to-one
+- **Character ID:** Auto-incrementing integer for unique identification.
+- **isPlayerCharacter:** A boolean to identify whether the character is the user's character or an enemy character controlled by the AI.
+- **Stats:** one-to-one.
+- **Items:** one-to-many
+- **Locations:** one-to-one
 
 ## 6. Integration Points (External Interfaces)
 
