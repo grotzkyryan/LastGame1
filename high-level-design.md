@@ -35,6 +35,16 @@ This high-level design document serves as a design outline for the upcoming adve
 
 ## 4. Modules and Components (Internal Interfaces)
 
+Game Engine: Manages AI interactions, game logic, and decision-making.
+
+User Management System: Handles authorization and profile preferences.
+
+Data Processing Layer: Processes user inputs, saves game states, and manages AI interactions.
+
+UI/UX Renderer: Converts game data into a visually engaging experience.
+
+Security Layer: Ensures encryption, role-based access control and API rate limiting.
+
 ## 5. Data Design
 
 *AI generation was used*
@@ -107,6 +117,14 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 - **Character:** one-to-one.
 
 ## 6. Integration Points (External Interfaces)
+
+A.I API (Gemini): Processes user input and generates dynamic story elements.
+
+Database: Stores game states, user data, and campaign logs.
+
+Authentication Service: Manages session handling, and authentication.
+
+Content Moderation API: Filters AI-generated content for safety and appropriateness.
 
 ## 7. User Interfaces (UI) Design Overview
 
