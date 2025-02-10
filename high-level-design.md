@@ -297,8 +297,6 @@ Content Moderation API: Filters AI-generated content for safety and appropriaten
 
 ## Data Design
 
-*AI generation was used*
-
 ### User
 
 - **User ID:** Auto-incrementing integer for unique identification.
@@ -314,12 +312,20 @@ Content Moderation API: Filters AI-generated content for safety and appropriaten
 
 - **Campaign ID:** Auto-incrementing integer for unique identification.
 - **Name:** Auto-generated name for the campaign to help user identify the campaign when they're selecting which one to resume.
-- **Game State:** A log of everything that has happened in the campaign. When a user resumes a campaign, this is fed to the AI to be able to continue where the user left off. When a user saves a campaign, the AI condenses and summarizes everything that happened during that play session and adds it to the log.
+- **Events:** one-to-many.
 - **Characters:** one-to-many.
 - **Locations:** one-to-many.
 - **Items:** one-to-many.
 - **Created At:** Stores date when record was first created. Automatically populated when data is created.
 - **Updated At:** Stored date when record was last changed. Automatically updated when data is modified.
+
+### Events
+
+When an event of notable significance happens, a description of the event is saved. When a campaign is loaded, all events are fed to the AI to get it up to speed on what is happening and has happened in the campaign. This way of storing information allows for us to archive old events in case the context window is getting bigger than what our AI allows.
+
+- **Event ID:** Auto-incrementing integer for unique identification.
+- **Time Stamp:** Stores date of event.
+- **Description:** Description of what event occurred.
 
 ### Characters
 
