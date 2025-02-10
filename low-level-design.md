@@ -21,4 +21,3 @@
 ## 10. Testing Strategy
 
 ## 11. Risks and Mitigations
-

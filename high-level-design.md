@@ -1,4 +1,8 @@
-# **High Level Design**
+This document was created with assistance from AI
+
+# **LastGame High-Level Design Document** #
+
+This high-level design document serves as a design outline for the upcoming adventure game ????. It will be used by developers during the development process to keep the bigger picture in mind. It will also be used by stakeholders to have a reference point in the progress of development.
 
 ## Outline
 
@@ -25,15 +29,83 @@
 
 *Data design**
 
-## 1. Introduction
+## Introduction ##
 
-This high-level design document serves as a design outline for the upcoming adventure game ????. It will be used by developers during the development process to keep the bigger picture in mind. It will also be used by stakeholders to have a reference point in the progress of development.
+Purpose : This document exists to provide a reference for devs working currently on the LastGame app to ensure that the backend and frontend development teams can work independently of each other and still have code that will work together to form the final project.
 
-## 2. System Overview
+Scope: This document encompasses all parts of development, more focused on the "why" currently instead of the "how".
 
-## 3. Architecture Design
+Audience: Developers and stakeholders, to ensure development is going in the right direction and everyone is on the same page
 
-## 4. Modules and Components (Internal Interfaces)
+## System Overview ##
+
+**Problem Statement**
+In the plethra of video games available on the market today, most have the distinction of a genre. I want a game that fills all my wildest dreams and isn't defined by the strict confines of a genre.
+
+**Proposed Solution**
+LastGame is an AI-driven Dungeon Master that will dynamically generate game content. It will have the ability to manage game mechancis and respond to player actions in real-time.
+
+**Hardware Platform**
+LastGame is designed to be accessible to a vast number of users. Our goal is to create a software that satisfies the itch of having a game that captures any genre you would like. This section will outline the hardware platforms LastGame **could** be built on:
+
+- Laptop/Desktop
+  - Website:
+    - LastGame's priority hardware will be a website application. Making LastGame playable from a website makes it accessible to the most users as possible. It allows for us to keep all of our potential design/feature implementations while making it easily accessible through any browser. LastGame will only be playable through a website. Laptop/desktop access will be limited to the website only, not an app, to avoid over-scoping.
+      - A website is prioritized over any other playform as we believe it fits the client's needs best.
+- Touchscreen Laptop:
+  - Although the web application should still work on a touchscreen laptop, their dimensions/specifications will not be fully considered in the initial development phase; specifically their touchscreen properties. The prioritization will remain with every other laptop/desktop device.
+
+## Architecture Design ##
+
+- **Overview**:
+  - This will be a client-server architecture where the application is ran on a website client powered by React, It will communicate with our Express.js server to retrieve and send information, then display that data to the user in an interactive D&D-themed interface. The server will handle data processing, game logic, and database interactions.
+
+- **Technology Stack**
+  - Technologies and frameworks used (languages, databases, servers).
+    - React (Frontend):
+      - React was chosen for its vast capabilites for frontend development.
+      - Chosen for it's integration and flexibility for a lightweight client-server integration
+      - React's hot reload feature offers much more flexibility to front end devs as they can see changes in real time, leading to faster and more flexible front end development.
+
+    - Express.js (Backend):
+      - Chosen for lightweight nature and flexibility
+      - Allows learning and using TypeScript efficiently
+    - tRPC (API framework):
+      - Chosen for its seamless compatibility with TypeScript
+      - Provides end-to-end type safety between frontend and backend
+  - Artifical Intelligence (AI)
+    - **DeepSeek-R1** will be the AI model used. It has been chosen for the following reasons:
+      - Is open source
+      - Is free
+      - Highly adaptable and capable of generating dynamic game content
+      - Processes natural language effectively to create immersive storytelling
+      - Can adjust difficulty and mechanics dynamically
+      - Reduceds need for pre-scripted content
+    - Some potential downsides of DeepSeek are the following :
+      - Require significant computation resouces, potential to impact performance
+      - Sometimes generates inconsistent narratives
+      - May struggle with maintaining long-term story coherence
+      - Dependence on external AI providers may introduce latency or server disruptions
+  - Event-Driven Communication: Uses WebSockets for real-time interactions
+
+## Modules and Components (Internal Interfaces) ##
+
+**API Layer (tRPC Endpoints)**
+
+- **Authentication**
+  - `/auth/login`
+  - `/auth/register`
+
+- **Game Management**
+  - `/game/createSession`
+  - `/game/updateState`
+  - `/game/getSession`
+
+- **AI Interaction**
+  - `/ai/generateResponse`
+
+- **Multiplayer**
+  - `/multiplayer/connect`
 
 Game Engine: Manages AI interactions, game logic, and decision-making.
 
@@ -45,7 +117,185 @@ UI/UX Renderer: Converts game data into a visually engaging experience.
 
 Security Layer: Ensures encryption, role-based access control and API rate limiting.
 
-## 5. Data Design
+**Business Logic Layer**
+
+- Processes player commands
+- Manages AI interactions and response generation
+- Implements game mechanics (combat, skill checks, inventory management)
+
+**Database Layer**
+
+- **User Data**: Stores user profiles, preferences, and authentication details.
+- **Game State**: Stores active sessions, player choices, and AI-generated responses.
+- **Caching Layer**: Uses Redis for quick access to frequently accessed game data.
+
+**Middleware**
+
+- **Authentication Middleware**: Ensures only authorized users access protected endpoints.
+- **Rate Limiting Middleware**: Prevents API abuse by limiting request frequency.
+- **Logging Middleware**: Tracks API usage and errors.
+
+## Integration Points (External Interfaces)
+
+A.I API (Gemini): Processes user input and generates dynamic story elements.
+
+Database: Stores game states, user data, and campaign logs.
+
+Authentication Service: Manages session handling, and authentication.
+
+Content Moderation API: Filters AI-generated content for safety and appropriateness.
+
+## User Interface
+
+### UI/UX Principles
+
+- We aim to keep the web app simple and intuitive to use so we can provide a smooth user expereince
+- The design focus will be for a web app. We will have to ensure that the interface is responsive and compatible with the web app interface.
+- Design color choices and navigation style will stay consistent for all users, including admin accounts and regular user accounts.
+- Navigation will happen between a nav-bar and a prompt section. The nav bar will continue descriptive icons that will persist throughout a users playtime. A user should be able to access all the app's functionality within a click or two.
+- An exception to this would obviously be nested help pages
+
+### Accessibility
+
+- Each page will have a screen-reader compatibility option.
+- The web app must follow the Web Content Accessibility Guidelines (WCAG)
+
+### Mockups
+
+- Color way
+  - The color way was specifically chosen to reflect the D&D esque aspect of the game, the colours are meant to be contrasting so users can see it.
+  - Hex values:
+    - EFBF04
+    - 000000
+    - CC7722
+    - FFD700
+    - F5E1BE
+    **INSERT PHOTO OF HEXVALUES HERE**
+
+### Navigation Flow
+
+- Pages won't be more than 2-3 clicks deep
+- Pages:
+  - Home page
+    - New Game button (Create Session)
+    - Load Game (Continue Session)
+    - Settings Button
+    - Help Button
+    - Quit
+  - Has moving border (?)
+  - Sign In Page
+    - Simple page that has entries for username/password
+    - displays error message or taken to home page after login
+    - allows users option to create account
+  - Creae account page
+    - Similar to sign-in page, just allows user to create username, password, and input email address.
+  - MainGameScreen
+    - Displays important stats on the left, i.e. Player Level, Health, Energy, Difficulty, Danger, etc.
+    - On the right-hand side it has the AI input along with the caption `Request Guide Assistance`.
+    - On top-right of response box is where users can access the help page, the settings page, the inventory page, the stats page, or the quit option.
+    - In the middle is where the response is shown to the user, as well as any updates of the stats on the left-hand side or in the small nav-bar in the top of the response box
+  - Stats page
+    - Simple hover-over navbar page that shows users their stats
+  - Inventory page
+    - shows users their current gear as well as inventory they have
+  - Loading Screen
+    - Will use the die in some nature to signify the loading progress
+  - UI Diagrams
+        **INSERT IN USER DIAGRAMS LATER (FIGMA DESIGN)**
+
+## Inputs and Outputs
+
+### Input Sources
+
+- **User Inputs**: Player commands, character creation, dice rolls, choices during the campaign.
+- **AI Processing**: AI Dungeon Master generates resposnes, NPC dialogue, and world interactions/generations
+- **System Events** : Authentication requests and game state updates
+- **External Services**: AI model API calls, database queries, caching operations, and authentication verification
+
+### Output Destinations  
+
+- **Client UI**: React frontend displaying game states, AI responses, animations, and interactive UI elements such as player stats, inventory, settings, help, and exit options.
+- **AI Module**: Processes user input and generates responses.  
+- **Database**: Saves player choices, game progress, and authentication details.  
+- **Logging System**: Captures API requests, errors, and analytics for debugging and monitoring.  
+
+## Input and Output per System Component
+
+### API Layer (tRPC Endpoints)
+
+| Endpoint | Input | Output |
+|----------|-------|--------|
+| `/auth/login` | Username, password | Success/failure response with token |
+| `/auth/register` | Username, password, email | Success/failure response with token |
+| `/game/createSession` | Player ID, campaign settings | Session ID, initial game state |
+| `/game/updateState` | Player action (move, attack, interact) | Updated game state, AI-generated response |
+| `/game/getSession` | Session ID | Current game state, player stats |
+| `/ai/generateResponse` | Player input (text commands) | AI-generated text, NPC dialogue, event description |
+
+### Business Logic Layer
+
+| Process | Input | Output |
+|---------|-------|--------|
+| Player Commands | Move, attack, interact | AI response, game state update |
+| AI Processing | Player input, game state | AI-generated dialogue, enemy actions |
+| Combat Mechanics | Player attack, AI response | Dice roll result, damage calculation |
+| Inventory Management | Item use | Updated inventory, trade validation |
+
+### Database Layer
+
+| Data Type | Input | Output |
+|-----------|-------|--------|
+| User Data | Account creation, login requests | User profile, authentication status |
+| Game State | Player actions, AI responses | Updated session state, event history |
+
+### Middleware
+
+| Middleware Type | Input | Output |
+|-----------------|-------|--------|
+| Authentication | API request with token | Valid/invalid authentication status |
+| Rate Limiting | API request frequency | Allowed/rejected request status |
+| Logging | API requests, errors | Logs for debugging and monitoring |
+
+## Data Flow and Interaction
+
+### Security Considerations
+
+- **OS Security**: API endpoints secured with authentication tokens and permission checks.  
+- **Application Security**: Input validation to prevent SQL injection, XSS, and unauthorized actions.  
+- **Network Security**: SSL encryption for all client-server communications.  
+- **Data Security**: Password hashing, role-based access control for database queries.  
+- **Hardware Security**: Server redundancy and failover mechanisms for high availability.  
+
+### Expected Data Volumes
+
+- **Single-Player Sessions**:  
+  - Average session length: 1–3 hours  
+  - Input rate: ~5–15 commands per minute  
+  - AI response size: ~100–500 characters per response
+
+- **Database Load**:  
+  - Authentication checks: Frequent but lightweight  
+  - Game state saves: Periodic, every few minutes  
+  - Cached queries: High frequency for active sessions  
+
+## Risk Management & Future Maintenance
+
+### Identified Risks
+
+| Risk | Potential Issue | Mitigation |
+|------|---------------|------------|
+| AI Response Latency | AI model takes too long to generate responses | Optimize model execution, implement caching |
+| Database Bottlenecks | High-frequency reads/writes slowing down performance | Implement Redis caching, optimize queries |
+| API Abuse | High request frequency from malicious users | Implement rate limiting, IP blocking |
+
+### Long-Term Maintenance
+
+- **Modular Design**: Independent components allow easier updates.  
+- **Scalability**: Server resources dynamically allocated based on demand.  
+- **Automated Testing**: Regular stress testing to identify bottlenecks.  
+- **Version Control**: Clear branching strategy for feature releases.  
+
+## Data Design
 
 *AI generation was used*
 
@@ -130,21 +380,7 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 - **Created At:** Stores date when record was first created. Automatically populated when data is created.
 - **Updated At:** Stored date when record was last changed. Automatically updated when data is modified.
 
-## 6. Integration Points (External Interfaces)
-
-A.I API (Gemini): Processes user input and generates dynamic story elements.
-
-Database: Stores game states, user data, and campaign logs.
-
-Authentication Service: Manages session handling, and authentication.
-
-Content Moderation API: Filters AI-generated content for safety and appropriateness.
-
-## 7. User Interfaces (UI) Design Overview
-
-## 8. Input and Output (I/O)
-
-## 9. Security and Privacy
+## Security and Privacy
 
 ### Authentication and Authorization
 
@@ -244,4 +480,4 @@ A dedicated document will be created to describe each test case in detail. This 
 
 By maintaining comprehensive documentation, the team can track progress, avoid redundant testing efforts, and ensure that no critical functionality is overlooked. This structured approach to testing ensures that LastGame delivers a high-quality product while minimizing bugs and improving the overall development workflow.
 
-## 11. Risks and Mitigations
+## Risks and Mitigations
