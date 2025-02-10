@@ -436,7 +436,7 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 
 - **Logging and Monitoring** tracks suspicious activity and unauthorized access attempts.
 
-## 10. Testing Strategy
+## Testing Strategy
 
 **LastGame** will adopt a "test-as-you-go" approach during software production to ensure quality and functionality throughout development. This strategy will include both Unit Testing and Manual Testing, with detailed documentation for transparency and collaboration.
 
