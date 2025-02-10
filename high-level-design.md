@@ -109,3 +109,29 @@ This is a client-server architecture, where the client is a web application that
 #### Character Table
 
 #### Enemy Table
+
+## Risks and Mitigations
+
+### AI
+
+#### Lack of Creativity and Originality
+
+- **Risk**: The AI might generate repetitive or uninspired content, leading to a boring or predictable gameplay experience.
+- **Mitigation**:  Provide the AI with creative prompts and constraints to encourage it to think outside the box. Implement a system to detect and avoid repetitive content.
+
+#### Unpredictable or Inconsistent AI Behavior
+
+- **Risk**: The AI Dungeon Master might make rulings or generate scenarios that are nonsensical, unfair, or break the established rules of D&D.
+- **Mitigation**: Combine the AI with a rule-based system that enforces the core mechanics of D&D. The AI can handle narrative and creative elements, while the rule-based system ensures fair and consistent gameplay.
+
+### Implementation
+
+#### Performance Issues
+
+- **Risk**: The AI might be slow or resource-intensive, leading to a laggy or unresponsive gameplay experience.
+- **Mitigation**: By using Google Gemini we will offload the resource intensive AI to a cloud service with 99% uptime.
+
+#### Data Security and Privacy
+
+- **Risk**: Stored user data is vulnerable to breaches or misuse.
+- **Mitigation**: By using Google social login sensitive user data is now stored by Google. All other data is stated to be non-sensitive in the user agreement.
