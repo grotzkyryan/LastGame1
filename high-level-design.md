@@ -149,7 +149,7 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 ### Compliance and Privacy Policies
 - Relevant data aprotection laws (GDPR, HIPAA)
 - Pay attention to the OSWASP top 10: https://owasp.org/www-project-top-ten/
-_ We will make sure that the user has the option to opt into any of the features that hangle personal data (emails, name, etc.) to ensure that they are able to make an informed choice about their data.
+- We will make sure that the user has the option to opt into any of the features that hangle personal data (emails, name, etc.) to ensure that they are able to make an informed choice about their data.
 
 ### Sensitive data
 - User data: 
