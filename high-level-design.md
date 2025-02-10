@@ -116,34 +116,49 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 
 ### Authentication and Authorization
 
-- Passport.js is used for authentication, supporting session-based and JWT authentication.
+- Passport.js is used for authentication, supporting session-based and JWT authentication methods.
+
+- **Session-Based Authentication Details:** Passport.js manages session-based authentication by integrating with `express-session` middleware. This creates and manages user sessions, storing a session ID in a client-side cookie and associating it with server-side session data.
+
+    - **Serialization and Deserialization:** Passport utilizes `serializeUser` and `deserializeUser` functions to manage user information within the session. `serializeUser` is called after successful authentication to determine what user data (e.g., user ID) should be stored in the session. `deserializeUser` is called on every request, retrieving the stored data from the session, fetching the full user object, and attaching it to `req.user` for use in subsequent middleware or routes.
+
+    - **Middleware Integration:** The `passport.session()` middleware is used after `express-session`, ensuring that the session ID in the cookie is matched with the corresponding session data, deserializes the user, and populates `req.user` with the authenticated user's details.
+
+    - **Authentication Strategy:** Passport uses its built-in "session" strategy, applied via `passport.authenticate('session')` (or `passport.session()`), for authenticating requests based on session data.
+
+- Role-Based Access Control is implemented to control user access:
+  - **Players** : Can access game features, manage character data, and save progress.
+  - **Admins**: Can moderate AI responses, manage users, and configure game settings.
+- **Multi-Factor Authentication** is enabled for admin accounts to enhance security.
+- **Session Mangement** ensures active sessions expire after a set period of inactivity.
+
 - Role-Based Access Control is implemented to control user access:
   - **Players** : Can access game features, manage character data, and save progress.
   - **Admins**: Can moderate AI responses, manage users, and configure game settings.
 
-- **Multi-Factor Authentication** is enabled for admin accounts to enhance security.
-
-- **Session Mangement** ensures active sessions expire after a set period of inactivity.
-
 ### Data Encryption
 
 - **At Rest**:
+  - If storage media or systems are compromised, the data remains unreadable without the proper decryption keys.
   - All sensitive data stored in PostgreSQL is encrypted using AES-256.
   - User passwords are hashed using bcrypt before storage.
 - **In Transit**:
-  - All API communications are secured using TLS 1.2+ to prevent eavesdropping.
+  - Protecting data as it moves across network.
+  - All API communications are secured using TLS to prevent eavesdropping.
 
 ### Compliance and Privacy Policies
+- Relevant data aprotection laws (GDPR, HIPAA)
+- Pay attention to the OSWASP top 10: https://owasp.org/www-project-top-ten/
+_ We will make sure that the user has the option to opt into any of the features that hangle personal data (emails, name, etc.) to ensure that they are able to make an informed choice about their data.
 
-- **GDPR Compliance**: Users can request accoutn deletion and control stored personal data.
-- **Secre AI Interactions**:
-  - User input is sanitized to prevent prompt injection attacks.
-  - AI-generated content is filtered to prevent inappropriate responses.
-
+### Sensitive data
+- User data: 
+    - email
+    - name
 ### Rate Limiting and API Security
 
 - Rate limiting is enforced to prevent API abuse:
-  - USer authentication requests are limited to prevent brute-force attacks.
+  - User authentication requests are limited to prevent brute-force attacks.
   - AI request via Axios have a capped frequency to reduce unncessary server load.
 
 - **API Token Validation** ensures only authenticated users can make requests.
@@ -151,21 +166,43 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 - **Logging and Monitoring** tracks suspicious activity and unauthorized access attempts.
 
 ## 10. Testing Strategy
+**LastGame** will adopt a "test-as-you-go" approach during software production to ensure quality and functionality throughout development. This strategy will include both Unit Testing and Manual Testing, with detailed documentation for transparency and collaboration.
 
 ### Unit Testing
+Unit tests will provide an automated way to validate individual components, reducing the need for repetitive manual testing. These tests will be created during the development process to ensure each feature or module works as expected before moving on to the next phase
 
-- **Objective**: Ensures individual components as expected.
+- **Objective**: Ensures individual components as intended.
 - **Scope**:
-  - Authentication workflows (Passport.js) - verifying login/logout, token expiration.
-  - Database operations (Prisma + PostgreSQL) - validating schema integrity, queries.
-  - AI Request Handling (Axios + Gemini) - Checking repsonses format, timeouts.
-  - API Endpoint Testing (tRPC + Express.js) - ensuring correct input validation.
+  - Authentication workflows (Passport.js) -  Verify login/logout functionality, token expiration, and proper handling of invalid credentials.
 
-- **Manual**:
-  - **Objective**: Verify user experience and identify edge cases.
+  - Database operations (Prisma + PostgreSQL) - Validate schema integrity, database queries, and data consistency.
+
+  - AI Request Handling (Axios + Gemini) -  Test response formats, timeouts, and error handling for AI-generated content.
+
+  - API Endpoint Testing (tRPC + Express.js) - Ensure input validation, proper error responses, and endpoint reliability.
+
+- **Reason for Unit Test**:
+  - Identify and fix issues in specific sections of the application before progressing to other features.
+  - Automate repetitive testing tasks to save time and reduce human error.
+
+
+### Manual Testing
+Manual testing will focus on verifying the user experience (UX) and identifying edge cases that automated tests might miss. This process ensures that the application behaves as expected in real-world scenarios.
+
+  - **Objective**: Validate the overall user experience and uncover edge cases or unexpected behaviors
   - **Scope**:
-    - Playtesting different AI-generated story scenarios.
-    - Checking UI/UX responsiveness and usability.
-    - Ensuring proper error messages for invalid user actions.
+    - **AI-Generated Story Scenarios**: Playtest various AI-generated storylines to ensure they are engaging, coherent, and appropriate.
+
+    - **UI/UX Responsiveness**: Check for usability issues, responsiveness across devices, and accessibility compliance.
+
+    - **Error Handling**: Confirm that proper error messages are displayed for invalid user actions or inputs.
+
+#### Test Documentation
+A dedicated document will be created to describe each test case in detail. This document will serve as a shared resource for the entire team, ensuring transparency and collaboration. It will include:
+  - A list of all test cases with descriptions of their purpose.
+  - A record of which tests have been performed and their results.
+  - A reference for identifying untested areas to prevent potential issues later in development.
+
+By maintaining comprehensive documentation, the team can track progress, avoid redundant testing efforts, and ensure that no critical functionality is overlooked. This structured approach to testing ensures that LastGame delivers a high-quality product while minimizing bugs and improving the overall development workflow.
 
 ## 11. Risks and Mitigations
