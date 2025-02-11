@@ -2,32 +2,34 @@ This document was created with assistance from AI
 
 # **LastGame High-Level Design Document** #
 
-This high-level design document serves as a design outline for the upcoming adventure game ????. It will be used by developers during the development process to keep the bigger picture in mind. It will also be used by stakeholders to have a reference point in the progress of development.
+This high-level design document serves as a design outline for our groudnbreaking game codenamed LastGame. It will be used by developers during the development process to keep the bigger picture in mind. It will also be used by stakeholders to have a reference point in the progress of development.
 
 ## Outline
 
-*Introduction*
+**Introduction**
 
-*Architecture*
+**System Overview**
+
+**Architecture**
 
 - Platform
 - Technologies
 
-*User Interface*
+**User Interface**
 
 - Branding
 - Flow of data
 
-*Components*
+**Components**
 
 - Interactions between front-end and backend
 - Pieces of the project that can be worked on concurrently
 
-*Internal Interfaces*
+**Internal Interfaces**
 
-*External Interfaces*
+**External Interfaces**
 
-*Data design**
+**Data design**
 
 ## Introduction ##
 
@@ -40,7 +42,7 @@ Audience: Developers and stakeholders, to ensure development is going in the rig
 ## System Overview ##
 
 **Problem Statement**
-In the plethra of video games available on the market today, most have the distinction of a genre. I want a game that fills all my wildest dreams and isn't defined by the strict confines of a genre.
+In the plethra of video games available on the market today, most have the distinction of a "genre". We want a game that fills all our wildest dreams and isn't defined by the strict confines of a genre.
 
 **Proposed Solution**
 LastGame is an AI-driven Dungeon Master that will dynamically generate game content. It will have the ability to manage game mechancis and respond to player actions in real-time.
@@ -48,49 +50,51 @@ LastGame is an AI-driven Dungeon Master that will dynamically generate game cont
 **Hardware Platform**
 LastGame is designed to be accessible to a vast number of users. Our goal is to create a software that satisfies the itch of having a game that captures any genre you would like. This section will outline the hardware platforms LastGame **could** be built on:
 
-- Laptop/Desktop
-  - Website:
-    - LastGame's priority hardware will be a website application. Making LastGame playable from a website makes it accessible to the most users as possible. It allows for us to keep all of our potential design/feature implementations while making it easily accessible through any browser. LastGame will only be playable through a website. Laptop/desktop access will be limited to the website only, not an app, to avoid over-scoping.
-      - A website is prioritized over any other playform as we believe it fits the client's needs best.
-- Touchscreen Laptop:
-  - Although the web application should still work on a touchscreen laptop, their dimensions/specifications will not be fully considered in the initial development phase; specifically their touchscreen properties. The prioritization will remain with every other laptop/desktop device.
+**Laptop/Desktop**
+- Website:
+  - LastGame's target hardware will be a website application. Making LastGame playable from a website makes it accessible to the most users as possible. It allows for us to keep all of our potential design/feature implementations while making it easily accessible through any browser. LastGame will only be playable through a website. Laptop/desktop access will be limited to the website only, not an app, to avoid over-scoping.
+    - A website is prioritized over any other platform as we believe it fits the client's needs best.
+**Touchscreen Laptop**:
+- Although the web application should still work on a touchscreen laptop, their dimensions/specifications will not be fully considered in the initial development phase; specifically their touchscreen properties. The prioritization will remain with every other laptop/desktop device.
 
 ## Architecture Design ##
 
-- **Overview**:
-  - This will be a client-server architecture where the application is ran on a website client powered by React, It will communicate with our Express.js server to retrieve and send information, then display that data to the user in an interactive D&D-themed interface. The server will handle data processing, game logic, and database interactions.
+### Overview:
+- This will be a client-server architecture where the application is ran on a website client powered by React, It will communicate with our Express.js server to retrieve and send information, then display that data to the user in an interactive D&D-themed interface. The server will handle data processing, game logic, and database interactions.
 
-- **Technology Stack**
-  - Technologies and frameworks used (languages, databases, servers).
-    - React (Frontend):
-      - React was chosen for its vast capabilites for frontend development.
-      - Chosen for it's integration and flexibility for a lightweight client-server integration
-      - React's hot reload feature offers much more flexibility to front end devs as they can see changes in real time, leading to faster and more flexible front end development.
+### Technology Stack
+Technologies and frameworks used (languages, databases, servers).
+- React (Frontend):
+  - React was chosen for its vast capabilites for frontend development.
+  - Chosen for it's integration and flexibility for a lightweight client-server integration
+  - React's hot reload feature offers much more flexibility to front end devs as they can see changes in real time, leading to faster and more flexible front end development.
 
-    - Express.js (Backend):
-      - Chosen for lightweight nature and flexibility
-      - Allows learning and using TypeScript efficiently
-    - tRPC (API framework):
-      - Chosen for its seamless compatibility with TypeScript
-      - Provides end-to-end type safety between frontend and backend
-  - Artifical Intelligence (AI)
-    - **DeepSeek-R1** will be the AI model used. It has been chosen for the following reasons:
-      - Is open source
-      - Is free
-      - Highly adaptable and capable of generating dynamic game content
-      - Processes natural language effectively to create immersive storytelling
-      - Can adjust difficulty and mechanics dynamically
-      - Reduceds need for pre-scripted content
-    - Some potential downsides of DeepSeek are the following :
-      - Require significant computation resouces, potential to impact performance
-      - Sometimes generates inconsistent narratives
-      - May struggle with maintaining long-term story coherence
-      - Dependence on external AI providers may introduce latency or server disruptions
-  - Event-Driven Communication: Uses WebSockets for real-time interactions
+- Express.js (Backend):
+  - Chosen for lightweight nature and flexibility
+  - Allows learning and using TypeScript efficiently
+
+- tRPC (API framework):
+  - Chosen for its seamless compatibility with TypeScript
+  - Provides end-to-end type safety between frontend and backend
+
+Artifical Intelligence (AI/LLM)
+- **Google Gemini 2.0** will be the AI model used. We chose this because it:
+  - is highly adaptable and capable of generating dynamic game content
+  - can process natural language effectively to create immersive storytelling
+  - can adjust difficulty and mechanics dynamically
+  - reduces the need for pre-scripted content
+- Some potential downsides of Gemini are the following:
+  - Cost (albeit very low)
+  - Sometimes generates inconsistent narratives
+  - May struggle with maintaining long-term story coherence
+  - Dependence on API provider may introduce latency or server disruptions
+
+Event-Driven Communication: Uses WebSockets for real-time interactions
 
 ## Modules and Components (Internal Interfaces) ##
 
 **API Layer (tRPC Endpoints)**
+This will be further expanded in the low-level design.
 
 - **Authentication**
   - `/auth/login`
@@ -100,24 +104,18 @@ LastGame is designed to be accessible to a vast number of users. Our goal is to 
   - `/game/createSession`
   - `/game/updateState`
   - `/game/getSession`
-
-- **AI Interaction**
   - `/ai/generateResponse`
 
-- **Multiplayer**
-  - `/multiplayer/connect`
+**User Management Layer**:
+- Handles authorization
+- Handles profile preferences.
 
-Game Engine: Manages AI interactions, game logic, and decision-making.
+**Security Layer**: 
+- Ensure encryption
+- Role-based access control 
+- API rate limiting
 
-User Management System: Handles authorization and profile preferences.
-
-Data Processing Layer: Processes user inputs, saves game states, and manages AI interactions.
-
-UI/UX Renderer: Converts game data into a visually engaging experience.
-
-Security Layer: Ensures encryption, role-based access control and API rate limiting.
-
-**Business Logic Layer**
+**Business Logic / Data Processing Layer**
 
 - Processes player commands
 - Manages AI interactions and response generation
@@ -137,7 +135,7 @@ Security Layer: Ensures encryption, role-based access control and API rate limit
 
 ## Integration Points (External Interfaces)
 
-A.I API (Gemini): Processes user input and generates dynamic story elements.
+LLM API (Gemini): Processes user input and generates dynamic story elements.
 
 Database: Stores game states, user data, and campaign logs.
 
@@ -170,38 +168,39 @@ Content Moderation API: Filters AI-generated content for safety and appropriaten
     - CC7722
     - FFD700
     - F5E1BE
-    **INSERT PHOTO OF HEXVALUES HERE**
+    - [An image of our color pallete.](./palette.png "Color pallete.")
 
 ### Navigation Flow
 
-- Pages won't be more than 2-3 clicks deep
+As stated before, a user should be able to access all the app's functionality within a click or two. Thus, we will make use of menus to consolidate options and make desired menus and content easy to find.
 - Pages:
   - Home page
-    - New Game button (Create Session)
-    - Load Game (Continue Session)
-    - Settings Button
-    - Help Button
-    - Quit
-  - Has moving border (?)
+    - New Game / Create Session
+    - Load Game / Continue Session
+    - Settings
+    - Help
+    - Quit / Exit
   - Sign In Page
     - Simple page that has entries for username/password
-    - displays error message or taken to home page after login
-    - allows users option to create account
-  - Creae account page
-    - Similar to sign-in page, just allows user to create username, password, and input email address.
-  - MainGameScreen
+    - If authentication does not succeed, an error message is displayed and the user is allowed to make another attempt.
+    - If authentication does succeed, the user is taken to the home page.
+    - Allows users option to create account
+  - Create account page
+    - Similar to sign-in page: allows user to create username, password, and input email address to make an account instead of sign in.
+  - Main Game Screen
     - Displays important stats on the left, i.e. Player Level, Health, Energy, Difficulty, Danger, etc.
     - On the right-hand side it has the AI input along with the caption `Request Guide Assistance`.
     - On top-right of response box is where users can access the help page, the settings page, the inventory page, the stats page, or the quit option.
-    - In the middle is where the response is shown to the user, as well as any updates of the stats on the left-hand side or in the small nav-bar in the top of the response box
+    - In the middle is where the response is shown to the user, as well as any updates of the stats on the left-hand side or in the small nav-bar in the top of the response box.
+    The game is automatically saved at certain intervals to ensure that the user does not lose too much progress if the user is disconnected from the server for any reason.
   - Stats page
     - Simple hover-over navbar page that shows users their stats
   - Inventory page
     - shows users their current gear as well as inventory they have
   - Loading Screen
     - Will use the die in some nature to signify the loading progress
-  - UI Diagrams
-        **INSERT IN USER DIAGRAMS LATER (FIGMA DESIGN)**
+### UI Mockups
+        **INSERT IN USER DIAGRAMS (FIGMA DESIGN)**
 
 ## Inputs and Outputs
 
@@ -390,7 +389,7 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 
 ### Authentication and Authorization
 
-- Passport.js is used for authentication, supporting session-based and JWT authentication methods.
+- Passport.js will be used for authentication, supporting session-based and JWT authentication methods.
 
 - **Session-Based Authentication Details:** Passport.js manages session-based authentication by integrating with `express-session` middleware. This creates and manages user sessions, storing a session ID in a client-side cookie and associating it with server-side session data.
 
@@ -450,19 +449,19 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 
 Unit tests will provide an automated way to validate individual components, reducing the need for repetitive manual testing. These tests will be created during the development process to ensure each feature or module works as expected before moving on to the next phase
 
-- **Objective**: Ensures individual components as intended.
-- **Scope**:
-  - Authentication workflows (Passport.js) -  Verify login/logout functionality, token expiration, and proper handling of invalid credentials.
+**Objective**: Ensures individual components as intended.
+**Scope**:
+- Authentication workflows (Passport.js) -  Verify login/logout functionality, token expiration, and proper handling of invalid credentials.
 
-  - Database operations (Prisma + PostgreSQL) - Validate schema integrity, database queries, and data consistency.
+- Database operations (Prisma + PostgreSQL) - Validate schema integrity, database queries, and data consistency.
 
-  - AI Request Handling (Axios + Gemini) -  Test response formats, timeouts, and error handling for AI-generated content.
+- AI Request Handling (Axios + Gemini) -  Test response formats, timeouts, and error handling for AI-generated content.
 
-  - API Endpoint Testing (tRPC + Express.js) - Ensure input validation, proper error responses, and endpoint reliability.
+- API Endpoint Testing (tRPC + Express.js) - Ensure input validation, proper error responses, and endpoint reliability.
 
-- **Reason for Unit Test**:
-  - Identify and fix issues in specific sections of the application before progressing to other features.
-  - Automate repetitive testing tasks to save time and reduce human error.
+**Reason for Unit Test**:
+- Identify and fix issues in specific sections of the application before progressing to other features.
+- Automate repetitive testing tasks to save time and reduce human error.
 
 ### Manual Testing
 
@@ -487,3 +486,17 @@ A dedicated document will be created to describe each test case in detail. This 
 By maintaining comprehensive documentation, the team can track progress, avoid redundant testing efforts, and ensure that no critical functionality is overlooked. This structured approach to testing ensures that LastGame delivers a high-quality product while minimizing bugs and improving the overall development workflow.
 
 ## Risks and Mitigations
+
+### Using an LLM
+There are some concerns and risks that come with using a powerful LLM with this project.
+
+First, there is risk that the user could try and maliciously use the LLM (ie with prompt injections) to do unintended things with our game, such as: see data about other players or manipulate game history and systems. We will implement basic input validation to ensure that input is as we expect. No code, no requests for user data, and so on.
+
+Second, a malicious user could try and overload the LLM with a high number of requests, leading to system overload, errors, and even simply high costs on our end. We will be implementing rate limiting and limits on how often the user can make requests to the LLM to mitigate this risk.
+
+Third, and most importantly, LLMs have a risk of what is called "hallucination". This can happen when an LLM loses context and outputs things that are not in continuity with 1) what the LLM has previously produced or 2) what the user has explicitly requested.
+Several methods can be used to mitigate this:
+- First, we are going to validate the output of the LLM to ensure that it only uses items, characters, locales, and any other objects that have already been established as being in-universe. We will be able to make that comparison, because those things, once created/stated by the LLM and validated, are saved in the database.
+
+### Storing User Data
+There are also concerns about what kind of data what user may input to the LLM. While we are not saving user inputs, we are saving the LLM's responses to that input as it pertains to changing game state, location, characters, and so on. We may want to consider encrypting or in some way more securely storing LLM responses. Then, in the event of a data breach, those responses will not be as easily accessible by an attacker.
