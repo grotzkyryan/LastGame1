@@ -200,7 +200,17 @@ As stated before, a user should be able to access all the app's functionality wi
   - Loading Screen
     - Will use the die in some nature to signify the loading progress
 ### UI Mockups
-        **INSERT IN USER DIAGRAMS (FIGMA DESIGN)**
+We have made mockups for the following screens:
+ - [account creation / login](./images/create_account.png "Account Creation / Login")
+ - [main landing menu](./images/main_menu.png "Main landing menu")
+ - [gameplay](./images/gameplay.png)
+ - two possible menus during gameplay
+   - [first Side Menu concept](./images/menu_items_1.png "First Side Menu concept")
+   - [second Side Menu concept](./images/menu_items_2.png "Second Side Menu concept")
+
+  [Figma Design linked here](https://www.figma.com/design/twYChmjStRfVXCtPLUurqE/CS3450-HighLvlDesignMockUps?node-id=0-1&t=pyUaHvv7ueFCgqS6-1)
+
+  [Alternative: Images here in repo](./images/)
 
 ## Inputs and Outputs
 
