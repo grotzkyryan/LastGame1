@@ -208,10 +208,6 @@ We have made mockups for the following screens:
    - [first Side Menu concept](./images/menu_items_1.png "First Side Menu concept")
    - [second Side Menu concept](./images/menu_items_2.png "Second Side Menu concept")
 
-  [Figma Design linked here](https://www.figma.com/design/twYChmjStRfVXCtPLUurqE/CS3450-HighLvlDesignMockUps?node-id=0-1&t=pyUaHvv7ueFCgqS6-1)
-
-  [Alternative: Images here in repo](./images/)
-
 ## Inputs and Outputs
 
 ### Input Sources
