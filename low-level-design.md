@@ -32,7 +32,7 @@ The architecture of the project is designed to facilitate seamless interaction b
 
 ## 4.UML Diagrams
 
-![UML Diagram](./images/UML_Diagram.png)
+![UML Diagram](./images/UML_diagram.png)
 
 ## 5. Data Design
 
