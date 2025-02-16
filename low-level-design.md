@@ -10,6 +10,13 @@
 
 ## 5. Data Design
 
+```prisma
+model User {
+  id   Int     @id @defult(autoincrement())
+  name String
+}
+```
+
 ## 6. Integration Points (External Interfaces) - 02/15/2025. HG
 
 **Purpose:** Processes user input and generates dynamic story elements, NPC interactions, and game events.
@@ -17,91 +24,107 @@
 **Integration Method:** REST API
 
 **Endpoints Used:**
+
 - `/generateResponse` - Sends user commands and game context; receives AI-generated responses.
 
 **Security Considerations:**
+
 - API key authentication
 - Rate limiting to prevent abuse
 - Input validation to prevent injection attacks
 
 **Failure Handling:**
+
 - Implement retries for failed requests
 - Fallback responses for unresponsive AI
 
-** Database**  (PostgreSQL with Prisma ORM)
+**Database**  (PostgreSQL with Prisma ORM)
 **Purpose:** Stores user data, game states, campaign history, and AI-generated content.
 
 **Integration Method:** Prisma ORM with PostgreSQL
 
 **Data Stored:**
+
 - User authentication and profile data
 - Active and archived campaign details
 - Character stats, inventory, and NPC information
 - AI-generated story events
 
 **Security Considerations:**
+
 - AES-256 encryption for sensitive data
 - Hashing (bcrypt) for passwords
 - Role-based access control
 
 **Failure Handling:**
+
 - Database connection pooling for reliability
 - Auto-retries on failed queries
 
-** Authentication Service (Passport.js with JWT & Session-Based Authentication)**
+**Authentication Service (Passport.js with JWT & Session-Based Authentication)**
 **Purpose:** Manages user login, session persistence, and role-based access control.
 
 **Integration Method:** Express middleware using Passport.js
 
 **Endpoints Used:**
+
 - `/auth/login` - Authenticates user credentials, issues JWT or session token.
 - `/auth/register` - Handles user account creation and encryption of credentials.
 - `/auth/logout` - Revokes session token.
 
 **Security Considerations:**
+
 - Multi-factor authentication (for admin users)
 - JWT expiration and session invalidation
 - Rate limiting to prevent brute-force attacks
 
 **Failure Handling:**
+
 - Graceful session expiration and refresh
 - Automatic logout after inactivity timeout
 
-** Content Moderation API**
+**Content Moderation API**
 **Purpose:** Ensures AI-generated responses are appropriate and adhere to content guidelines.
 
 **Integration Method:** Custom moderation with TypeScript
 
 **Endpoints Used:**
+
 - `/moderateText` - Analyzes AI-generated content and flags inappropriate responses.
 
 **Security Considerations:**
+
 - API request throttling to avoid excess cost
 - Logging flagged content for review
 
 **Failure Handling:**
+
 - Default filtering based on internal rules if the API fails
 - User-reported content mechanism
 
-** WebSocket Communication (Real-time Events & Multiplayer Support)**
+**WebSocket Communication (Real-time Events & Multiplayer Support)**
 **Purpose:** Enables real-time interactions such as dice rolls, combat actions, and AI responses.
 
 **Integration Method:** WebSocket protocol using Socket.IO
 
 **Events Handled:**
+
 - `playerAction` - Transmits player commands
 - `aiResponse` - Sends AI-generated replies to the frontend
 - `gameUpdate` - Notifies players of world changes
 
 **Security Considerations:**
+
 - Token-based authentication for WebSocket connections
 - Limited event listeners to prevent spam
 
 **Failure Handling:**
+
 - Auto-reconnect on disconnect
 - Local event caching for queued actions
 
-** Expected Data Flow**
+**Expected Data Flow**
+
 1. **User Input** → Sent via frontend (React) to Express server.
 2. **Authentication Check** → User verified via Passport.js.
 3. **Game Action** → Processed by backend logic(TS) and stored in PostgreSQL.
