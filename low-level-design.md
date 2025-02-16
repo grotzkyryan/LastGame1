@@ -10,10 +10,24 @@
 
 ## 5. Data Design
 
+Prisma is being used as our ORM, these models would be put into <code>schema.prisma</code>
+
 ```prisma
 model User {
-  id   Int     @id @defult(autoincrement())
-  name String
+  id          Int         @id @defult(autoincrement())
+  username    String
+  email       String
+  password    String
+  createdAt   DateTime
+  updatedAt   DateTime
+  preferences Json
+  campaigns   campaign[]
+}
+
+model Campaign {
+  id          Int         @id @defult(autoincrement())
+  user        User        @relation(fields: [userId], references[id])
+  userId      Int
 }
 ```
 
