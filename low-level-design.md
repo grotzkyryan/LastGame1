@@ -151,7 +151,416 @@ model Campaign {
 ## 8. Input and Output (I/O)
 
 ## 9. Security and Privacy
+### 9.1 Authentication and Authorization
+#### 9.1.1 Authentication Framework
+* Library: Passport.js (session-based and JWT authentication)
+
+* **Sessions**: Use sessions for core game interactions (character management, game state updates, real time interactions). Store sessions data in PostgreSQL.
+
+* **JWTs**: Use JWTs for less sensitive API endpoints or microservices communication.
+
+* Middleware Used:
+    * **express-session** for session management (core game interactions).
+    * **passport.session()** for deserializing user sessions
+    * **passport.authenticate()** for protected routes
+
+* Authentication Strategy Decision:
+
+    * Sessions (express-session): Use for core game interactions requiring real-time state, high security, and frequent server interaction. Examples include:
+
+        * Character management (creation, modification)
+
+        * Game state updates (player actions, AI decisions, world changes)
+
+        * Real-time interactions (chat, combat)
+
+        * Anything where immediate session invalidation is needed.
+
+        * When a request needs to have its origin remembered.
+
+    * JWT (JSON Web Tokens): Use for stateless authentication in specific API endpoints or microservices communication where real-time session state is not critical, and the request doesn't require the origin. Examples include:
+
+        * Read-only API endpoints that retrieve public game data (e.g., leaderboards, game rules).
+
+        * Communication between backend microservices where a shared secret can be used to verify the token.
+
+* Token Format: JWT (for less sensitive API endpoints or microservice communication)
+
+    * Header: Algorithm (HS256), Token Type (JWT)
+
+    * Payload: User ID, Role, Expiration Time, Issue time
+
+    * Signature: HMACSHA256 (Base64-encoded secret key)
+
+* JWT Management:
+
+    * Secret key stored in environment variables
+
+    * Key rotation every 30 days
+
+    * Refresh token mechanism for long-term sessions.
+
+        * Store refresh tokens in the database, associated with the user.
+
+        * Implement a revocation mechanism for refresh tokens (e.g., on logout or password reset).
+
+* JWT Revocation: Implement a JWT revocation mechanism (e.g., blacklisting or using a short TTL for JWTs and relying heavily on refresh tokens).
+
+#### 9.1.2 Session Management
+* **Session Storage**:
+    * **Production**: PostgreSQL session store via connect-pg-simple
+    * **Development**: In-memory session store (non-persistent)
+
+* Session Expiry:
+    * User sessions: 30 minutes of inactivity
+    * Admin sessions: 15 minutes of inactivity
+
+#### 9.1.3 Role-Based Access Control (RBAC) 
+
+| Role   | Permission                                                          |
+|--------|---------------------------------------------------------------------|
+| Player | Can create/join games, manage characters, view AI-generated content |  
+| Admin  | Can manage users, moderate AI responses, configure game settings    | 
+| System | Has access to logging and monitoring APIs                           |
+
+#### 9.1.4 Error Handling and Logging
+* Implement centralized error handling middleware
+* Log authentication events:
+    * Successful logins
+    * Failed login attempts
+    * Password resets
+    * MFA events
+* Use structured logging format (JSON) for easy parsing
+* Implement alerts for suspicious activities:
+    * Multiple failed login attempts
+    * Unusual login patterns
+    * Repeated MFA failures
+
+#### 9.1.6 Security Headers
+Implement security headers using helmet middleware:
+* Strict-Transport-Security
+* X-Frame-Options
+* X-XSS-Protection
+* Content-Security-Policy
+
+### 9.2 Data Encryption
+#### 9.2.2 Encryption at Rest
+* **Sensitive Data**: Emails, passwords, session Data
+    * These types of data are considered sensitive because they can be used to indentify individuals or gain unauthorized access to user accounts. Protecting them is essential for maintaining user privacy and preventing security breaches.
+
+* **Encryption Method**: 
+    * **PostgreSQL Encryption**: AES-256 for sensitive fields (Advanced Encryption Standard with a 256-bit key) is chosen for encrypting sensitive fields in PostgreSQL for several reasons:
+
+        1. **Strong security**: AES-256 is considred one of the most secure encryption algorithms available. It has not been broken and is resistent to all known practical attacks.
+        2. **Industry Standard**: AES is widely adopted and recommended by security experts and government agenices worldwide.
+
+        3. **Performance**: AES-256 offers a good balance between security and performance, making it suitable for database operations.
+
+        4. **Compliance**: Many data protection regulations, such as GDPR and HIPAA, require the use of strong encryption methods like AES-256.
+
+    * **Password Hashing**: bcrypt with a salt factor of 10
+        * Context:
+            1. Algorithm: bcrypt
+            2. Salt Factor: 10 (2^10 = 1,024 rounds of key expansion)
+        * Reasons for factor 10:
+            * Balances security and performance for a game environment
+            * Provides adequate protection against common attacks
+            * Allows for better scalability and responsiveness in game scenarios
+            * Suitable for the limited sensitive data stored (emails, passwords, session data).
+
+        * Reasons why to not go below salt factor of 10:
+            * Inadequate protection
+
+#### 9.2.2 Encryption in Transits 
+##### TLS 1.3 Encryption
+TLS 1.3 is implemented for all API communication, providing enhanced security and performance:
+* Faster handshake: Reduces latency by requiring fewer round-trips to establish a connection.
+* Improved security: Elimiates obsolete cryptographic algorithms and enhances protection against known vulnerabilities.
+* Perfected Forward Secrecy (PFS): Mandatory in TLS 1.3, ensuring past communications remain secure even if the server's private key is compromised.
+
+##### HSTS (HTTP Strict Transport Security)
+HSTS is enabled to prevent downgrade attacks and enhance security:
+*Forces browsers to use HTTPS: Automatically upgrades HTTP requests to HTTPS6.
+* Protects against man-in-the-middle attacks: Prevents attackers from intercepting and modifying traffic2.
+* Implemented via HTTP header: Adds "Strict-Transport-Security" header to responses8.
+* Configurable max-age: Specifies how long browsers should remember to use HTTPS only8.
+
+By implementing both TLS 1.3 and HSTS, the system ensures robust encryption in transit, protecting against various security threats and providing a secure communication channel for API interactions.
+
+### 9.3 Compliance and Privacy Policies
+#### GDPR Compliance
+##### Data Deletion Requests
+Users can request data deletion through the /user/deleteAccount. This process adheres to GDPR requirements by:
+* Erasing personal data without undue delay, typically within one month of the request
+* Deleting all associated data, including emails, passwords, and session data
+* Ensuring the deletion process is applied across all data storage layers, including raw and processed data in the data lake
+
+##### Consent for AI Interactions
+Explicit consent is required for AI interactions involving personal data. This aligns with GDPR's emphasis on active consent, ensuring users have control over their data usage.
+
+#### OWASP Top 10 Mitigation
+##### SQL Injection Prevention
+The use of Prisma ORM for database interactions provides built-in protection against SQL injection attacks by automatically sanitizing queries.
+
+##### XSS Prevention
+Helmet middleware is implemented to set secure headers, mitigating the risk of Cross-Site Scripting (XSS) attacks.
+
+##### CSRF Protection
+CSRF middleware (csurf) is applied to POST requests, protecting against Cross-Site Request Forgery attacks by validating request origins.
+
+These measures collectively address several key OWASP Top 10 security risks, enhancing the overall security posture of the application.
+
+### 9.4 Rate Limiting and API Security
+#### Rate Limiting
+Rate limiting is implemented using the express-rate-limit middleware to protect the API from abuse and ensure fair usage.
+
+#### Thresholds
+* Login Attempts: 5 per minute per IP
+* AI Requests: 50 per hour per user
+
+Implementation example:
+
+        javascript
+        const rateLimit = require("express-rate-limit");
+
+        const loginLimiter = rateLimit({
+        windowMs: 60 * 1000, // 1 minute
+        max: 5,
+        message: "Too many login attempts, please try again later."
+        });
+
+        const aiRequestLimiter = rateLimit({
+        windowMs: 60 * 60 * 1000, // 1 hour
+        max: 50,
+        message: "AI request limit reached. Please try again later."
+        });
+
+        app.use("/login", loginLimiter);
+        app.use("/ai", aiRequestLimiter);
+
+#### Logging & Monitoring
+Structured logging is implemented using winston for log management and morgan for HTTP request logging3.
+
+#### Alerts for Suspicious Activity
+Alerts are configured to detect:
+* Multiple failed login attempts
+* High AI request frequency
+
+Example logging configuration:
+
+        javascript
+        const winston = require('winston');
+        const morgan = require('morgan');
+
+        const logger = winston.createLogger({
+        level: 'info',
+        format: winston.format.json(),
+        transports: [
+            new winston.transports.File({ filename: 'error.log', level: 'error' }),
+            new winston.transports.File({ filename: 'combined.log' })
+        ]
+        });
+
+        app.use(morgan('combined', { stream: { write: message => logger.info(message.trim()) } }));
+        
+These measures enhance API security by preventing abuse, monitoring usage patterns, and enabling quick response to potential threats.
 
 ## 10. Testing Strategy
+### 10.1 Unit Testing
+#### 10.1.1 Authentication Workflows (Passport.js)
+##### 10.1.1.1 Login Functionality
+
+* Test case: Successful login with valid credentials
+
+* Test case: Failed login with invalid username
+
+* Test case: Failed login with invalid password
+
+* Test case: Account lockout after multiple failed attempts
+
+##### 10.1.1.2 Logout Functionality
+
+* Test case: Successful logout and session termination
+
+* Test case: Prevent access to protected routes after logout
+
+##### 10.1.1.3 Token Management
+
+* Test case: JWT token generation and validation
+
+* Test case: Token expiration handling
+
+* Test case: Refresh token mechanism
+
+##### 10.1.1.4 Password Reset
+
+* Test case: Password reset request
+
+* Test case: Password reset token validation
+
+* Test case: Successful password change
+
+#### 10.1.2 Database Operations (Prisma + PostgreSQL)
+##### 10.1.2.1 Schema Integrity
+
+* Test case: Validate database schema matches Prisma schema
+
+* Test case: Check constraints and relationships
+
+##### 10.1.2.2 CRUD Operations
+
+* Test case: Create new user record
+
+* Test case: Read user data
+
+* Test case: Update user profile
+
+* Test case: Delete user account
+
+##### 10.1.2.3 Data Consistency
+
+* Test case: Ensure referential integrity
+
+* Test case: Validate data types and formats
+
+#### 10.1.3 AI Request Handling (Axios + Gemini)
+##### 10.1.3.1 API Integration
+
+* Test case: Successful API request to Gemini
+
+* Test case: Handle API rate limiting
+
+* Test case: Proper error handling for API downtime
+
+##### 10.1.3.2 Response Processing
+
+* Test case: Parse and validate AI-generated content
+
+* Test case: Handle unexpected response formats
+
+* Test case: Implement retry mechanism for failed requests
+
+#### 10.1.4 API Endpoint Testing (tRPC + Express.js)
+##### 10.1.4.1 Input Validation
+
+* Test case: Validate required fields
+
+* Test case: Handle invalid data types
+
+* Test case: Sanitize user inputs
+
+##### 10.1.4.2 Error Handling
+
+* Test case: Return appropriate HTTP status codes
+
+* Test case: Provide meaningful error messages
+
+* Test case: Log errors for debugging
+
+#### 10.1.4.3 Rate Limiting
+
+* Test case: Implement and test rate limiting middleware
+
+* Test case: Verify rate limit headers in responses
+
+### 10.2 Manual Testing
+#### 10.2.1 AI-Generated Story Scenarios
+##### 10.2.1.1 Content Quality
+
+* Test scenario: Evaluate coherence of generated stories
+
+* Test scenario: Check for appropriate content and tone
+
+* Test scenario: Assess storytelling elements (plot, characters, etc.)
+
+##### 10.2.1.2 User Interaction
+
+* Test scenario: Verify user choices affect story progression
+
+* Test scenario: Test multiple playthroughs for variety
+
+#### 10.2.2 UI/UX Responsiveness
+##### 10.2.2.1 Cross-device Testing
+
+* Test scenario: Verify layout on desktop, tablet, and mobile
+
+* Test scenario: Check touch interactions on mobile devices
+
+##### 10.2.2.2 Accessibility
+
+* Test scenario: Keyboard navigation
+
+* Test scenario: Screen reader compatibility
+
+* Test scenario: Color contrast and text readability
+
+#### 10.2.3 Error Handling
+##### 10.2.3.1 User Input Errors
+
+* Test scenario: Submit forms with invalid data
+
+* Test scenario: Test boundary conditions (e.g., character limits)
+
+##### 10.2.3.2 System Errors
+
+* Test scenario: Simulate network disconnection
+
+* Test scenario: Test app behavior during server downtime
+
+### 10.3 Test Documentation
+#### 10.3.1 Test Case Repository
+##### 10.3.1.1 Structure
+
+* Test ID
+
+* Test description
+
+* Test steps
+
+* Expected result
+
+* Actual result
+
+* Pass/Fail status
+
+##### 10.3.1.2 Categorization
+
+* Group tests by feature/module
+
+* Priority levels (Critical, High, Medium, Low)
+
+#### 10.3.2 Test Execution Log
+##### 10.3.2.1 Tracking
+
+* Date and time of test execution
+
+* Tester name
+
+* Environment details (e.g., browser version, OS)
+
+* Notes on any deviations or observations
+
+##### 10.3.2.2 Reporting
+
+* Summary of test results
+
+* Bugs found and their severity
+
+* Recommendations for fixes or improvements
+
+#### 10.3.3 Coverage Analysis
+##### 10.3.3.1 Metrics
+
+* Percentage of tests passed/failed
+
+* Code coverage (if applicable)
+
+* Feature coverage
+
+##### 10.3.3.2 Gap Analysis
+
+* Identify untested areas or scenarios
+
+* Prioritize additional test cases needed
 
 ## 11. Risks and Mitigations
