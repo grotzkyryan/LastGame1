@@ -44,7 +44,7 @@ model Campaign {
 ```prisma
 model Event {
   id            Int         @id @defult(autoincrement())
-  timeStamp     String
+  timeStamp     DateTime
   description   String
   campaign      Campaign    @relation(fields: [campaignId], references[id])
   campaignId    Int
