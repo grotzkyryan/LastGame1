@@ -51,6 +51,7 @@ LastGame is an AI-driven Dungeon Master that will dynamically generate game cont
 LastGame is designed to be accessible to a vast number of users. Our goal is to create a software that satisfies the itch of having a game that captures any genre you would like. This section will outline the hardware platforms LastGame **could** be built on:
 
 **Laptop/Desktop**
+
 - Website:
   - LastGame's target hardware will be a website application. Making LastGame playable from a website makes it accessible to the most users as possible. It allows for us to keep all of our potential design/feature implementations while making it easily accessible through any browser. LastGame will only be playable through a website. Laptop/desktop access will be limited to the website only, not an app, to avoid over-scoping.
     - A website is prioritized over any other platform as we believe it fits the client's needs best.
@@ -59,11 +60,14 @@ LastGame is designed to be accessible to a vast number of users. Our goal is to 
 
 ## Architecture Design ##
 
-### Overview:
+### Overview
+
 - This will be a client-server architecture where the application is ran on a website client powered by React, It will communicate with our Express.js server to retrieve and send information, then display that data to the user in an interactive D&D-themed interface. The server will handle data processing, game logic, and database interactions.
 
 ### Technology Stack
+
 Technologies and frameworks used (languages, databases, servers).
+
 - React (Frontend):
   - React was chosen for its vast capabilites for frontend development.
   - Chosen for it's integration and flexibility for a lightweight client-server integration
@@ -78,6 +82,7 @@ Technologies and frameworks used (languages, databases, servers).
   - Provides end-to-end type safety between frontend and backend
 
 Artifical Intelligence (AI/LLM)
+
 - **Google Gemini 2.0** will be the AI model used. We chose this because it:
   - is highly adaptable and capable of generating dynamic game content
   - can process natural language effectively to create immersive storytelling
@@ -107,12 +112,14 @@ This will be further expanded in the low-level design.
   - `/ai/generateResponse`
 
 **User Management Layer**:
+
 - Handles authorization
 - Handles profile preferences.
 
-**Security Layer**: 
+**Security Layer**:
+
 - Ensure encryption
-- Role-based access control 
+- Role-based access control
 - API rate limiting
 
 **Business Logic / Data Processing Layer**
@@ -173,6 +180,7 @@ Content Moderation API: Filters AI-generated content for safety and appropriaten
 ### Navigation Flow
 
 As stated before, a user should be able to access all the app's functionality within a click or two. Thus, we will make use of menus to consolidate options and make desired menus and content easy to find.
+
 - Pages:
   - Home page
     - New Game / Create Session
@@ -199,14 +207,17 @@ As stated before, a user should be able to access all the app's functionality wi
     - shows users their current gear as well as inventory they have
   - Loading Screen
     - Will use the die in some nature to signify the loading progress
+
 ### UI Mockups
+
 We have made mockups for the following screens:
- - [account creation / login](./images/create_account.png "Account Creation / Login")
- - [main landing menu](./images/main_menu.png "Main landing menu")
- - [gameplay](./images/gameplay.png)
- - two possible menus during gameplay
-   - [first Side Menu concept](./images/menu_items_1.png "First Side Menu concept")
-   - [second Side Menu concept](./images/menu_items_2.png "Second Side Menu concept")
+
+- [account creation / login](./images/create_account.png "Account Creation / Login")
+- [main landing menu](./images/main_menu.png "Main landing menu")
+- [gameplay](./images/gameplay.png)
+- two possible menus during gameplay
+  - [first Side Menu concept](./images/menu_items_1.png "First Side Menu concept")
+  - [second Side Menu concept](./images/menu_items_2.png "Second Side Menu concept")
 
 ## Inputs and Outputs
 
@@ -350,6 +361,7 @@ When an event of notable significance happens, a description of the event is sav
 - **Description:** A description of the location.
 - **parentLocationId:** Used to represent hierarchical locations (e.g. a room inside a building).
 - **Characters:** one-to-many.
+- **NPCs:** one-to-many.
 - **Created At:** Stores date when record was first created. Automatically populated when data is created.
 - **Updated At:** Stored date when record was last changed. Automatically updated when data is modified.
 
@@ -457,6 +469,7 @@ Unit tests will provide an automated way to validate individual components, redu
 
 **Objective**: Ensures individual components as intended.
 **Scope**:
+
 - Authentication workflows (Passport.js) -  Verify login/logout functionality, token expiration, and proper handling of invalid credentials.
 
 - Database operations (Prisma + PostgreSQL) - Validate schema integrity, database queries, and data consistency.
@@ -466,6 +479,7 @@ Unit tests will provide an automated way to validate individual components, redu
 - API Endpoint Testing (tRPC + Express.js) - Ensure input validation, proper error responses, and endpoint reliability.
 
 **Reason for Unit Test**:
+
 - Identify and fix issues in specific sections of the application before progressing to other features.
 - Automate repetitive testing tasks to save time and reduce human error.
 
@@ -494,6 +508,7 @@ By maintaining comprehensive documentation, the team can track progress, avoid r
 ## Risks and Mitigations
 
 ### Using an LLM
+
 There are some concerns and risks that come with using a powerful LLM with this project.
 
 First, there is risk that the user could try and maliciously use the LLM (ie with prompt injections) to do unintended things with our game, such as: see data about other players or manipulate game history and systems. We will implement basic input validation to ensure that input is as we expect. No code, no requests for user data, and so on.
@@ -504,4 +519,5 @@ Third, and most importantly, LLMs have a risk of what is called "hallucination".
 In order to mitigate this, we are going to validate the output of the LLM to ensure that it only uses items, characters, locales, and any other objects that have already been established as being in-universe. We will be able to make that comparison because those things, once created/stated by the LLM and validated, are saved in the database. If the output does not align with that purpose, then another request will be made.
 
 ### Storing User Data
+
 There are also concerns about what kind of (potentially sensitive) data what user could input to the LLM. While we are not saving user inputs, we are saving the LLM's responses to that input as it pertains to changing game state, location, characters, and so on, which may include that potentially sensitive data. We may want to consider encrypting or in some way more securely storing LLM responses. Then, in the event of a data breach, those responses will not be as easily accessible by an attacker.
