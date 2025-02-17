@@ -126,8 +126,6 @@ model Stats {
 }
 ```
 
-```
-
 ## 6. Integration Points (External Interfaces) - 02/15/2025. HG
 
 **Purpose:** Processes user input and generates dynamic story elements, NPC interactions, and game events.
