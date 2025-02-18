@@ -42,7 +42,7 @@ Audience: Developers and stakeholders, to ensure development is going in the rig
 ## System Overview
 
 **Problem Statement**
-In the plethra of video games available on the market today, most have the distinction of a "genre". We want a game that fills all our wildest dreams and isn't defined by the strict confines of a genre.
+In the plethora of video games available on the market today, most have the distinction of a "genre". We want a game that fills all our wildest dreams and isn't defined by the strict confines of a genre.
 
 **Proposed Solution**
 LastGame is an AI-driven Dungeon Master that will dynamically generate game content. It will have the ability to manage game mechancis and respond to player actions in real-time.
