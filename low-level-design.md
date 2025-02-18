@@ -146,187 +146,83 @@ model Campaign {
 5. **Response Displayed** → AI-generated response delivered via WebSocket.
 6. **Game State Update** → Changes logged in database and UI refreshed.
 
-## 7. User Interfaces (UI) Design Overview
+## **7. User Interfaces (UI) Design Overview**
 
-### Accessibility:
+### **Accessibility and Usability**
 
-The LastGame web app is designed to be simple and intuitivie to use so we can provide a smooth user experience. We plan to adhere to the 
-Web Content Accessibility Guidelines (WCAG). Each page will be equipped with screen readers, allowing for audio feedback for users that have visual impairments. Additionaly, we will have tab-controlled navigation allowing users to easily move through the interface without the reliance of a mouse, ensuring the user experience is more inclusive. The color palette was chosen specifically for the D&D aspect of the game, they were chosen for contrast, ensuring better readability for users.
+The **LastGame** web app is designed to be simple and intuitive, ensuring a **smooth user experience**. We adhere to the **Web Content Accessibility Guidelines (WCAG)** to make the game inclusive for all users. 
 
-- Usability Features:
-    - Intuitive Navigation: Every key function (New Game, Inventory, Stats, Help) is accessible within one or two clicks.
-    - Visual Hierarchy: Important data (e.g., health, energy, character stats) is placed in easily scannable locations.
-    - Quick Access Buttons: Top-right menu allows seamless access to help, settings, inventory, and quitting.
+Each page includes **screen reader support** for audio feedback, helping visually impaired users. Additionally, we implement **tab-controlled navigation**, allowing users to move through the interface **without relying on a mouse**. 
 
-- Accessibility Features:
-    - Color Contrast: Health, energy, and interactive elements use high-contrast colors to differentiate states.
-    - Text Readability: The game uses clear, large fonts to accommodate various vision abilities.
-    - Keyboard & Mouse Support: Users can navigate through menus efficiently using both input methods.
-    - Minimal Clicks for Core Actions: Designed for low cognitive load, allowing users to focus on gameplay.
-### Page Layout
-
-
-**Sign-In Page**
-
-- Username/Password text boxes
-- Login Button : Authenticates user via `getUserByGoogleId()`, as we use google authentication to retrieve a user by their Google ID.
-- Display error message if login fails
-- Link new users to an account creation page
-
-**Sign-Up Page**
-
-- Fields for account creation (username, password, and email address)
-- Button to create an account via `createUser()`, redirecting to the main menu page upon a successful creation.
-
-
-**Main Menu Page**
-
-- New Game Button : Initiates a new campaign, creates a new `Campaign` entity for the user, via `createCampaign()`
-- Load Game Button : Loads an existing campaign from saved data, `Campaign` entity retrieval, via `getCampaignById / getCampaignByUserId`
-- Settings Button : Opens a configuration page where users can change their game settings (e.g. audio)
-- Help Button : Displays instructions, FAQs, or game documentation
-- Quit : Gracefully exits the application, ensuring any necessary save actions are performed
-
-**Main Game Screen**
-
-- Left Panel : Player Stats 
-  - Player Level
-  - Health
-  - Energy
-  - Difficulty (Dynamic value)
-  - Danger Level (Represents risk, possibly linked to Event or Location)
-  - Represented via `getStatById()` - Retrieves stats for active player AND `updateStat()` - updates stats when the player takes an action
-- Right Panel : AI Guide & User Input
-  - AI Input Box labeled "Request Guide Assistance"
-  - A text input field where users can type out requests
-  - Represented via `getNPCByLocation()` - Retrieves AI guides (or other NPCs) present in current location AND `createEvent()` - Logs the AI guide's response or any other triggereed game event
-- Top-Right Icons 
-  - Help (Question mark icon) - Opens Help Page
-  - Settings (Gear icon) - opens help page
-  - Inventory (Box icon) - Displays collected items and gear
-  - Stats (Graph/chart icon) - Expands detailed character stats
-  - Quit (Exit Icon) - Returns to main menu
-  - Represented via `getItemsByCampaign()` - retrieves all items collected within the game session AND `getCharactersByCampaign()` - fetches characters involved in the campaign
-- Center Panel (Primary Game Display)
-  - Displays narrative updates and real-time gameplay feedback
-  - Dynamically updates game state/stats
-  - Represented via `getLocationsByCampaign()` - Determines environemnt/setting, `getEventsByCampaignId()` - Loads past and ongoing events AND `updateCharacter()` - Adjusts character placement when moving locations
-- Auto-Save Functionality 
-  - Ensure game progress is periodically saved
-  - Represented via `updateCampaign()` - Saves campaign progress at regular intervals
-- Primary Flow
-  - User interacts with game
-    - System loads Stat, Character, and Location data
-    - `getStatById` , `getCharactersByCampaign`, `getLocationsByCampaign`
-  - User performs an action (AI Guide, Movement, Combat)
-    - `createEvent`, `updateStat`, `updateCharacter`
-  - User accesses Quick Access Menu
-    - Retrieves items, inventory, settings, or other pages.
-    - `getItemsByCampaign`, `getNPCByLocation`, `getStatById`
-  - Auto-save triggers periodically
-    - `updateCampaign()`
-  - User continues playing or chooses to quit
-    - Game ensures last save before exit if they quit.
-
-**Inventory Screen**
-
-- Top Section: Current Gear
- - Displays equipped items that the player is currently using
- - Example items:
-  - cool hat, tattered robe, magic wand (3 uses left!), soiled boots
- - `getItemsByCampaign` - retrieves all items collected in game session
- - `getItemById` - fetches details of a specific item 
- - `createItem` - used when acuiring new gear
-- Bottom Section : Inventory
-  - Displays all collected items that aren't currently equipped
-  - Example items:
-    - Pile of sticks, Pet Frog (Cosmo), Roast Lamb
-  - `getItemsByCampaign` - Retrieves all items in inventory
-  - `getItemById` - Fetches details of a specific inventory item
-  - `updateCharacter` - updates character with newly equipped items
-  - ` updateStat` - if an item boosts stats, this function applies changes
-
-  - Retrieving Equppied Items
-    - Uses `getItemById` to fetch gear details
-    - Calls `getItemsByCampaign` to check available equipment
-  - Adding New Items to Inventory
-    - New items are stored using `createItem`
-    - When acquiring an item, `updateCharacter` links it to the player
-  - Equpping / Unequipping Items
-    - Selecting item for use remvoes it from inventory and adds it to equipped gear
-    - Uses `updateCharacter`
-  - Using Consumable Items
-    - Some items might restore stats
-    - Calls `updateStat` to apply item effects 
-- Primary Flow 
-  - User Opens Inventory
-    - Game retrieves inventory and equippped items
-      - `getItemsByCampaign`
-      - `getItemsById`
-  - User Selects an Item
-    - If equipping, the item moves from inventory to current gear selection
-    - updateCharacter
-  - User Uses Consumable
-    - If item is used, its effect is applied to stats, and it may be removed
-    - `updateStat`
-  - Use closes inventory 
-    - changes persist, and the user returns to gameplay
+The **color palette** was carefully chosen to align with the **D&D aesthetic** while maintaining **high contrast for readability**. 
 
 
 
-**Stat's Screen**
+### **Usability Features**
+- **Intuitive Navigation** – Every key function (New Game, Inventory, Stats, Help) is accessible within **one or two clicks**.
+- **Visual Hierarchy** – Important data (e.g., health, energy, character stats) is placed in **easily scannable locations**.
+- **Quick Access Buttons** – The **top-right menu** provides seamless access to Help, Settings, Inventory, and Quitting.
+
+### **Accessibility Features**
+- **Color Contrast** – Health, energy, and interactive elements use **high-contrast colors** to improve differentiation.
+- **Text Readability** – The game uses **clear, large fonts** to accommodate users with visual impairments.
+- **Keyboard & Mouse Support** – Users can **navigate menus efficiently** using both input methods.
+- **Minimal Clicks for Core Actions** – Designed to **reduce cognitive load**, allowing users to focus on gameplay.
+
+**LastGame** ensures an **engaging and inclusive** experience for all players.
+
+### User Flow for Key Interactions
 
 
-- Page Layout & Design
-  - Top Section: Health & Energy Bars
-    - Displays **Health** and **Energy** visually as progress bars.
-    - Represents the player's **current** and **maximum** values.
+**Sign-In & Account Creation**
 
-- Bottom Section: Core Attributes
-  - Lists numerical values for:
-    - **Dexterity**: 5
-    - **Strength**: 8
-    - **Wisdom**: 6
-    - **Charisma**: 4
-    - **Intelligence**: 9
-
-**Functionality Based on UML Diagram**
-
-**Retrieving Character Stats**
-- `getStatById(id: int): Stat` - Retrieves the stat data for a specific character.
-- `getCharactersByCampaign(campaignId: int): Character[]` - Fetches the characters for the active game session.
-
-- Updating Stats (After Level-Up or Item Use)
-  - `updateStat(id: int, health: int, experience: int, level: int, strength: int, dexterity: int, constitution: int, intelligence: int, wisdom: int, charisma: int, characterId?: int, itemId?: int): Stat`
-    - Updates character stats after leveling up, consuming an item, or using abilities.
-
-- Effect of Items on Stats
-  - `getItemById(id: int): Item` - Retrieves specific item details (e.g., potions affecting health).
-  - `updateCharacter(id: int, name: string, description: string, isPlayerCharacter: boolean, locationId: int): Character` - Updates character data if an item grants a permanent stat boost.
+- User **enters username and password** on the **Sign-In** Page.
+- If successful, they are redirected to the **Main Menu** page.
+  - Authentication is done via `getUserByGoogleId(googleId:int)`, using PassportJS Auth Handler and Google OAuth.
+- If they don't have an account, they can navigate to the **Sign-Up** page, where they create an account 
+  - Done via `createUser(name : string, email : string, googleId: int): User`
 
 
 
-- Primary Flow (With UML Functions)
 
-  - User Opens Stats Page
-  - Game retrieves character stats and displays current values.
-  - **Functions Used:**
-    - `getStatById(id: int): Stat`
-    - `getCharactersByCampaign(campaignId: int): Character[]`
+**Starting/Continuing a Campaign**
 
-- User Gains Experience / Levels Up
-  - Stats increase based on progress.
-  - **Functions Used:**
-    - `updateStat(id: int, health: int, experience: int, level: int, etc.): Stat`
+- From the Main Menu, user chooses:
+  - New Game(`createCampaign(name:string, description: string, userId, int):Campaign`) - where a new campaign is initalized
+  - Load Game (`getCampaignById(id:int):void`) - retrieves an existing campaign
+- The system loads relevant Character, Stats, and Location data.
+- The user enters the Main Game Screen 
 
-- User Uses an Item to Modify Stats
-  - If an item (e.g., a potion) is used, stats update dynamically.
-  - **Functions Used:**
-    - `getItemById(id: int): Item`
-    - `updateStat(id: int, health: int, intelligence: int, etc.): Stat`
 
-- User Closes Stats Page**
-  - Updated stats persist, and the user returns to gameplay.
+**Playing LastGame**
+
+- The user interacts with the game world via:
+  - Stats Panel(left-side) to monitor progress (`getStatById(id : int): Stat`)
+  - AI Input Box (right-side) for in-game assistance (`getNPCsByLocation(locationId:int)NPC[]`)
+  - Game Display Panel where story progression unfolds (`getEventsByCampaignId(campaignId:int):Event[]`)
+- Actions update stats, items, or events dynamically
+
+**Inventory and Equipment**
+- User access inventory via the top-right drawer icon
+- They can:
+  - Equip/Unequip gear (`updateCharacter(id:int, name: string, description: string, isPlayerCharacter: boolean, location:Id : int): Character`)
+  - Use consumable items (`updateStat(id:int, health:int, experience: int, level: int, strength: int, dexterity: int, constitution: int, intelligence: int, wisdom: int, charisma: int, characterId: int, itemId: int): Stat`)
+  - Check all collect items (`getItemsByCampaign(campaignId: int): Item[]`)
+- Changes persist when they return to gameplay
+
+**Checking Stats**
+- The user opens the Stats Page
+- It displays
+  - Health & Energy levels
+  - Core attributes (Dexterity, Strength, etc.)
+- If leveling up or using items, stats update dynamically through `updateStat(id:int, health:int, experience: int, level: int, strength: int, dexterity: int, constitution: int, intelligence: int, wisdom: int, charisma: int, characterId: int, itemId: int): Stat`.
+
+**Exiting & Auto-Saving**
+- The game automatically saves at intervals 
+- The user can:
+  - Access Settings to adjust preferences via gear icon
+  - Quit via the menu, ensuring the last save is retained
+
 
 
   
