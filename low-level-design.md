@@ -4,25 +4,25 @@
 
 Welcome to the Low Level Design document for LastGame, an AI-driven Dungeon Master. This document provides a detailed description of the system's frontend architecture, component structure, page implementations, user interface considerations, and sprint breakdown for the initial development phase. This document aims to keep developers, designers, and stakeholders aligned during the development process.
 
-## 2. Backlog Development Plan
+## 2. Development Plan
 
-Sprint Breakdown
+### Sprint Summaries
 
-- Sprint 1 (Must Have Reqs) - 1 Week
-    - Focus: Core page structure and basic functionality
+- Sprint 1
+    - Focus: Core page structure and basic functionality, including the flow of data between frontend and backend systems
     - Key Deliverables: Home Page, Sign In Page, Create Account Page
-- Sprint 2 (Should Have Reqs) - 1 Week
+- Sprint 2
     - Focus: Gameplay UI and basic game state management
     - Key Deliverables: Main Game Screen, basic stat display, AI response integration
     - Finish any remaining must-have features not completed in previous sprint
-- Sprint 3 (Could Have Reqs) - 1 Week
+- Sprint 3
     - Focus: Enhancements and secondary pages
     - Key Deliverables: Stats Page, Inventory Page, Loading Screen
-    - Finish any remaining tasks left unfinished in previous sprints
+    - Frontend visual polish and performance enhancements
 
-Sprint 1: Core Pages
+### Sprint 1: Core Pages
 
-Frontend Team:
+#### Frontend Team:
 
 - Create These Pages:
     - Home Page:
@@ -40,20 +40,19 @@ Frontend Team:
         - Link to Create Account Page
         - Basic form validation
     - Create Account Page:
-        - Similar form structure to Sign In Page, with email input
-        - Validation logic for username, password, and email
-        - Link back to Sign In Page
+        - integrate Google Oauth services
   
-Backend Team
+#### Backend Team:
+
 - API Integration
     - Implement `/auth/login` endpoint
     - Implement `/auth/register` endpoint
     - Ensure proper authentication and session management
 - Focus: Implement persistent navigation bar throughout all pages for ease of navigation
 
-Sprint 2: Gameplay and AI Integration
+### Sprint 2: Gameplay and AI Integration
 
-Frontend Team:
+#### Frontend Team:
 
 - Create Main Game Screen:
     - Implement React component with the following sections:
@@ -64,7 +63,7 @@ Frontend Team:
         - Automatic save mechanism
     - Integrate AI response display
 
-Backend Team:
+#### Backend Team:
 
 - API Integration:
     - Implement `/game/updateState` endpoint to handle player actions and AI responses
@@ -72,21 +71,21 @@ Backend Team:
 - Focus: Basic game state management
 - Have AI response checked and unable to hallucinate
 
-Sprint 3: Enhancements and Secondary Pages
+### Sprint 3: Enhancements and Secondary Pages
 
-Frontend Team:
+#### Frontend Team:
 
 - Create Stats Page:
     - Simple hover-over navbar page that shows users their stats
 - Create Inventory Page:
     - Shows users their current gear as well as inventory they have
 - Create Loading Screen:
-    - Die in some nature to signify the loading progress
+    - some fun art (dice? nature scene?) to represent loading progress
 
-
-
-
-
+#### Backend Team:
+- AI
+  - Continue touching up AI prompts, cleaning up output and input
+  - Ensure the AI does what user expects from input
 
 ### Frontend (React with TypeScript)
 #### Component Structure:
@@ -151,11 +150,11 @@ Frontend Team:
 
 The architecture of the project is designed to facilitate seamless interaction between the client and server components, utilizing modern technologies for efficient data handling and authentication.
 
-- **Client**
+### **Client**
 
   -[**React**](https://react.dev/): The frontend is built using React, providing a dynamic and responsive user interface. We have chosen React due to its extensive ecosystem, active community, and wide range of libraries and tools available. This allows for a more efficient development process and a great user experience.
 
-- **Server**
+### **Server**
 
   - [**Express Server**](https://expressjs.com/): Acts as the backend server, handling requests from the React client. It routes these requests to appropriate services such as tRPC procedures and authentication handlers. Chosen for its minimal overhead, extensive middleware ecosystem (3000+ modules), and proven scalability in production environments (handles 30k+ RPS in benchmark tests). We chose Express due to its flexibility, large community, extensive middleware support, and its ability to handle a high volume of requests efficiently, which simplifies the development of robust APIs and allows for better scalability.
 
@@ -171,9 +170,8 @@ The architecture of the project is designed to facilitate seamless interaction b
 
 
 We chose a modular TypeScript-based stack with Prisma for streamlined database management, tRPC for type-safe endpoints, and PassportJS for flexible authentication. Each component is deliberately decoupled to allow incremental upgrades over time, ensuring that the system remains maintainable and scalable as requirements evolve.
-## 4. Modules and Components (Internal Interfaces)
 
-## 5. Data Design
+## 4. Data Design
 
 Prisma is being used as our ORM, it will communicate with our PostgreSQL database.
 These models would be put into <code>schema.prisma</code>.
@@ -199,7 +197,7 @@ model Campaign {
 }
 ```
 
-## 6. Integration Points (External Interfaces) - 02/15/2025. HG
+## 5. Integration Points (External Interfaces)
 
 **Purpose:** Processes user input and generates dynamic story elements, NPC interactions, and game events.
 
@@ -314,7 +312,7 @@ model Campaign {
 5. **Response Displayed** → AI-generated response delivered via WebSocket.
 6. **Game State Update** → Changes logged in database and UI refreshed.
 
-## 7. User Interfaces (UI) Design Overview
+## 6. User Interfaces (UI) Design Overview
 
 ### **Accessibility and Usability**
 
@@ -395,11 +393,11 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
 - We want a nav bar element that is consistient throughout all game pages, so navigation is intuitive.
 - We also are aiming for all functionality to be reachable in 3 clicks or less.
 
-## 8. UML Diagrams
+## 7. UML Diagrams
 
 ![UML Diagram](./images/UML_diagram.png)
 
-## 9. Security and Privacy
+## 8. Security and Privacy
 The LastGame app prioritizes user security and fair play. The core security challenges include unauthorized access to user accounts (mitigated via Passport.js and potential OAuth integration), manipulation of game data leading to cheating, potential abuse of social features, and risks related to handling user data and game integrity. Data security measures is a core principle to LastGame to prevent breaches. These risks are addressed through a layered approach, incorporating strong authentication practices, input validation, content moderation, cheat detection mechanisms, and ongoing monitoring and logging of security events.
 
 ### 9.1 Authentication and Authorization
@@ -628,217 +626,161 @@ Example logging configuration:
                 
 These measures enhance API security by preventing abuse, monitoring usage patterns, and enabling quick response to potential threats.
 
-## 10. Testing Strategy
-### 10.1 Unit Testing
-#### 10.1.1 Authentication Workflows (Passport.js)
-##### 10.1.1.1 Login Functionality
+## 11. Testing Strategy
+### Unit Testing
+#### Authentication Workflows (Passport.js)
+##### Login Functionality
 
 * Test case: Successful login with valid credentials
-
 * Test case: Failed login with invalid username
-
 * Test case: Failed login with invalid password
-
 * Test case: Account lockout after multiple failed attempts
 
-##### 10.1.1.2 Logout Functionality
+##### Logout Functionality
 
 * Test case: Successful logout and session termination
-
 * Test case: Prevent access to protected routes after logout
 
-##### 10.1.1.3 Token Management
+##### Token Management
 
 * Test case: JWT token generation and validation
-
 * Test case: Token expiration handling
-
 * Test case: Refresh token mechanism
 
-##### 10.1.1.4 Password Reset
+##### Password Reset
 
 * Test case: Password reset request
-
 * Test case: Password reset token validation
-
 * Test case: Successful password change
 
-#### 10.1.2 Database Operations (Prisma + PostgreSQL)
-##### 10.1.2.1 Schema Integrity
+#### Database Operations (Prisma + PostgreSQL)
+##### Schema Integrity
 
 * Test case: Validate database schema matches Prisma schema
-
 * Test case: Check constraints and relationships
 
-##### 10.1.2.2 CRUD Operations
+##### CRUD Operations
 
 * Test case: Create new user record
-
 * Test case: Read user data
-
 * Test case: Update user profile
-
 * Test case: Delete user account
 
-##### 10.1.2.3 Data Consistency
+##### Data Consistency
 
 * Test case: Ensure referential integrity
-
 * Test case: Validate data types and formats
 
-#### 10.1.3 AI Request Handling (Axios + Gemini)
-##### 10.1.3.1 API Integration
+#### AI Request Handling (Axios + Gemini)
+##### API Integration
 
 * Test case: Successful API request to Gemini
-
 * Test case: Handle API rate limiting
-
 * Test case: Proper error handling for API downtime
 
-##### 10.1.3.2 Response Processing
+##### Response Processing
 
 * Test case: Parse and validate AI-generated content
-
 * Test case: Handle unexpected response formats
-
 * Test case: Implement retry mechanism for failed requests
 
-#### 10.1.4 API Endpoint Testing (tRPC + Express.js)
-##### 10.1.4.1 Input Validation
+#### API Endpoint Testing (tRPC + Express.js)
+##### Input Validation
 
 * Test case: Validate required fields
-
 * Test case: Handle invalid data types
-
 * Test case: Sanitize user inputs
 
-##### 10.1.4.2 Error Handling
+##### Error Handling
 
 * Test case: Return appropriate HTTP status codes
-
 * Test case: Provide meaningful error messages
-
 * Test case: Log errors for debugging
 
-#### 10.1.4.3 Rate Limiting
+#### Rate Limiting
 
 * Test case: Implement and test rate limiting middleware
-
 * Test case: Verify rate limit headers in responses
 
-### 10.2 Manual Testing
-#### 10.2.1 AI-Generated Story Scenarios
-##### 10.2.1.1 Content Quality
+### Manual Testing
+#### AI-Generated Story Scenarios
+##### Content Quality
 
 * Test scenario: Evaluate coherence of generated stories
-
 * Test scenario: Check for appropriate content and tone
-
 * Test scenario: Assess storytelling elements (plot, characters, etc.)
 
-##### 10.2.1.2 User Interaction
+##### User Interaction
 
 * Test scenario: Verify user choices affect story progression
 
 * Test scenario: Test multiple playthroughs for variety
 
-#### 10.2.2 UI/UX Responsiveness
-##### 10.2.2.1 Cross-device Testing
+#### UI/UX Responsiveness
 
-* Test scenario: Verify layout on desktop, tablet, and mobile
-
-* Test scenario: Check touch interactions on mobile devices
-
-##### 10.2.2.2 Accessibility
+##### Accessibility
 
 * Test scenario: Keyboard navigation
-
 * Test scenario: Screen reader compatibility
-
 * Test scenario: Color contrast and text readability
 
-#### 10.2.3 Error Handling
-##### 10.2.3.1 User Input Errors
+#### Error Handling
+##### User Input Errors
 
 * Test scenario: Submit forms with invalid data
-
 * Test scenario: Test boundary conditions (e.g., character limits)
 
-##### 10.2.3.2 System Errors
+##### System Errors
 
 * Test scenario: Simulate network disconnection
-
 * Test scenario: Test app behavior during server downtime
 
-### 10.3 Test Documentation
-#### 10.3.1 Test Case Repository
-##### 10.3.1.1 Structure
+### Test Documentation
+#### Test Case Repository
+##### Structure
 
 * Test ID
-
 * Test description
-
 * Test steps
-
 * Expected result
-
 * Actual result
-
 * Pass/Fail status
 
-##### 10.3.1.2 Categorization
+##### Categorization
 
 * Group tests by feature/module
-
 * Priority levels (Critical, High, Medium, Low)
 
-#### 10.3.2 Test Execution Log
-##### 10.3.2.1 Tracking
+#### Test Execution Log
+##### Tracking
 
 * Date and time of test execution
-
 * Tester name
-
 * Environment details (e.g., browser version, OS)
-
 * Notes on any deviations or observations
 
-##### 10.3.2.2 Reporting
+##### Reporting
 
 * Summary of test results
-
 * Bugs found and their severity
-
 * Recommendations for fixes or improvements
 
-#### 10.3.3 Coverage Analysis
-##### 10.3.3.1 Metrics
-
-* Percentage of tests passed/failed
-
-* Code coverage (if applicable)
-
-* Feature coverage
-
-##### 10.3.3.2 Gap Analysis
+#### Coverage Analysis
+##### Gap Analysis
 
 * Identify untested areas or scenarios
-
 * Prioritize additional test cases needed
 
 ## 11. Deployment Plan
 
-
 We will integrate our project with [**Railway**](https://railway.com/) using **GitLab Pipelines** for a complete **CI/CD** workflow. 
 
 
-## Code Push to Repository
+### Code Push to Repository
 - **Trigger:** Any push to the **master** (or main) branch automatically starts our **GitLab Pipeline** (defined in `.gitlab-ci.yml`).
 - **Branching Model:** Optional feature branches merge into `master` via Pull/Merge Requests, ensuring code is reviewed before release.
 
-
-
-## Build & Test Stage
+### Build & Test Stage
 - **Install Dependencies**  
   Runs `npm install` (or `yarn install`) to fetch all required packages for both the frontend and backend.
 
@@ -860,7 +802,8 @@ We will integrate our project with [**Railway**](https://railway.com/) using **G
 - **Fail Fast**  
   If any step (lint, type-check, or test) fails, the pipeline stops, preventing a broken release from deploying.
 
-## Deployment to Railway
+
+### Deployment to Railway
 - **Conditional Deployment**  
   Occurs only if all previous stages pass successfully.
 - **Environment Variables**  
@@ -877,23 +820,21 @@ We will integrate our project with [**Railway**](https://railway.com/) using **G
   - Railway supports rolling back to a **previous successful** deployment if the new version is faulty.
 
 
-
-## Post-Deployment Smoke Tests 
+### Post-Deployment Smoke Tests 
 - **Smoke Tests**  
   Run simple checks (e.g., hitting `/health` or `/auth/status`) to confirm the app is functioning correctly in production.
 - **Automatic Rollback**  
   If a critical smoke test fails, the pipeline reverts to the last successful build automatically.
 
 
-
-## Monitoring & Alerts
+### Monitoring & Alerts
 - **Logs & Metrics**  
   Use **Railway**’s built-in logging or forward logs to **Datadog**, **Grafana**, or similar tools for in-depth monitoring.
 - **Alerts**  
   Configure alerts for high CPU/memory usage, elevated error rates, or slow response times, notifying the team (via Slack, email, or PagerDuty).
 
 
-## Detailed CI/CD Workflow
+### Detailed CI/CD Workflow
 
 ```
 
@@ -954,7 +895,7 @@ deploy_job:
 </details>
 ```
 
-## Environments & Secrets
+### Environments & Secrets
 
 **Development**
 - Use a local or ephemeral DB (e.g., Dockerized Postgres).
@@ -965,8 +906,7 @@ deploy_job:
 - Merge only after code review and passing pipelines.
 
 
-
-## Rollback & Versioning
+### Rollback & Versioning
 
 **Automatic Rollbacks**
 - If a deployment fails or a smoke test fails, revert to a stable version on Railway.
@@ -975,8 +915,7 @@ deploy_job:
 - Tag releases (e.g., `v1.0.0`) in Git to track exactly which code version is in production.
 
 
-
-## Continuous Monitoring
+### Continuous Monitoring
 
 **Logging**
 - Keep logs in Railway or centralize them with Winston + Datadog, Splunk, or Elastic Stack.
@@ -988,10 +927,9 @@ deploy_job:
 - Notify the team if error rates spike, memory usage climbs, or any critical threshold is exceeded.
 
 
-
 ## 12. Performance Considerations
 
-### 12.1 Potential Bottlenecks
+### Potential Bottlenecks
 
 1. **AI Service Calls (Google Gemini)**
    - **CPU/Network Intensity**: AI requests can be computationally expensive and incur network round-trip times.
@@ -1007,20 +945,20 @@ deploy_job:
      - **Connection Pooling**: Ensure efficient database connections. Prisma + PostgreSQL connection pool can handle concurrency.
      - **Sharding or Partitioning** (future consideration): If data volume grows significantly, partition large tables by campaign ID or date.
 
-### 3. Real-Time Updates (WebSockets)
-- **CPU/Memory Usage**: Handling large numbers of simultaneous WebSocket connections can tax server resources (the Express server).
-- **Mitigation**:
-  - **Scalable Infrastructure**: Use load-balancing across multiple Express server instances or microservices if concurrency grows.
-  - **Event-Driven Architecture**: Offload heavy processing to background workers using message queues (e.g., RabbitMQ, Redis pub/sub).
-  - **Session Store Efficiency**: Store session data in a robust layer (e.g., Redis) if high-frequency interactions strain the default session mechanism.
+3. **Real-Time Updates (WebSockets)**
+    - **CPU/Memory Usage**: Handling large numbers of simultaneous WebSocket connections can tax server resources (the Express server).
+    - **Mitigation**:
+      - **Scalable Infrastructure**: Use load-balancing across multiple Express server instances or microservices if concurrency grows.
+      - **Event-Driven Architecture**: Offload heavy processing to background workers using message queues (e.g., RabbitMQ, Redis pub/sub).
+      - **Session Store Efficiency**: Store session data in a robust layer (e.g., Redis) if high-frequency interactions strain the default session mechanism.
 
-5. **Server-Side Rendering / React**
+4. **Server-Side Rendering / React**
    - **CPU Usage**: If you adopt SSR for SEO or faster initial loads, rendering complex pages can spike CPU usage.
    - **Mitigation**:
      - **Code Splitting & Lazy Loading**: Reduce payload sizes by loading only necessary components.
      - **Caching / Memoization**: Cache SSR results if the content doesn’t change frequently.
 
-### 12.2 Monitoring & Scaling
+### Monitoring & Scaling
 
 - **Metrics & Alerts**: Use tools like **Prometheus** or **New Relic** to monitor CPU, memory, and I/O usage. Set alerts for threshold breaches.
 - **Auto-Scaling Policies**: For cloud deployments (AWS, GCP, etc.), configure auto-scaling based on CPU usage or request load.
