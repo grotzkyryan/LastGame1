@@ -775,4 +775,44 @@ We will be integrating our project with [Railway](https://railway.com/) using Gi
 1. Using GitLab Pipelines, we will ensure that every push to the master branch starts our pipeline file.
 2. We will then test the project to make sure that all of our tests are passing.
 3. If all tests pass, we will deploy the application to Railway.
+
+
+
+## 12. Performance Considerations
+
+### 12.1 Potential Bottlenecks
+
+1. **AI Service Calls (Google Gemini)**
+   - **CPU/Network Intensity**: AI requests can be computationally expensive and incur network round-trip times.
+   - **Mitigation**:
+     - **Request Batching**: Group multiple small requests into fewer, larger requests when possible.
+     - **Caching**: Cache AI responses for repeated or similar queries to reduce redundant calls.
+     - **Rate Limiting**: Already in place to prevent API abuse and control spikes in AI calls.
+
+2. **Database Queries (PostgreSQL)**
+   - **I/O Intensity**: Frequent reads/writes from gameplay events, stat updates, and AI logs can cause I/O strain.
+   - **Mitigation**:
+     - **Indexing Critical Fields**: For example, indexing `createdAt` or `updatedAt` can speed up queries involving time-based lookups.
+     - **Connection Pooling**: Ensure efficient database connections. Prisma + PostgreSQL connection pool can handle concurrency.
+     - **Sharding or Partitioning** (future consideration): If data volume grows significantly, partition large tables by campaign ID or date.
+
+### 3. Real-Time Updates (WebSockets)
+- **CPU/Memory Usage**: Handling large numbers of simultaneous WebSocket connections can tax server resources (the Express server).
+- **Mitigation**:
+  - **Scalable Infrastructure**: Use load-balancing across multiple Express server instances or microservices if concurrency grows.
+  - **Event-Driven Architecture**: Offload heavy processing to background workers using message queues (e.g., RabbitMQ, Redis pub/sub).
+  - **Session Store Efficiency**: Store session data in a robust layer (e.g., Redis) if high-frequency interactions strain the default session mechanism.
+
+5. **Server-Side Rendering / React**
+   - **CPU Usage**: If you adopt SSR for SEO or faster initial loads, rendering complex pages can spike CPU usage.
+   - **Mitigation**:
+     - **Code Splitting & Lazy Loading**: Reduce payload sizes by loading only necessary components.
+     - **Caching / Memoization**: Cache SSR results if the content doesn’t change frequently.
+
+### 12.2 Monitoring & Scaling
+
+- **Metrics & Alerts**: Use tools like **Prometheus** or **New Relic** to monitor CPU, memory, and I/O usage. Set alerts for threshold breaches.
+- **Auto-Scaling Policies**: For cloud deployments (AWS, GCP, etc.), configure auto-scaling based on CPU usage or request load.
+- **Load Testing**: Perform load/stress tests with tools like **k6** or **Artillery** to validate throughput and identify bottlenecks early.
+
 >>>>>>> low-level-design.md
