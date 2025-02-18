@@ -356,7 +356,10 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
 ![UML Diagram](./images/UML_diagram.png)
 
 ## 9. Security and Privacy
+The LastGame app prioritizes user security and fair play. The core security challenges include unauthorized access to user accounts (mitigated via Passport.js and potential OAuth integration), manipulation of game data leading to cheating, potential abuse of social features, and risks related to handling user data and game integrity. Data security measures is a core principle to LastGame to prevent breaches. These risks are addressed through a layered approach, incorporating strong authentication practices, input validation, content moderation, cheat detection mechanisms, and ongoing monitoring and logging of security events.
+
 ### 9.1 Authentication and Authorization
+
 #### 9.1.1 Authentication Framework
 * Library: Passport.js (session-based and JWT authentication)
 
@@ -504,6 +507,7 @@ Users can request data deletion through the /user/deleteAccount. This process ad
 Explicit consent is required for AI interactions involving personal data. This aligns with GDPR's emphasis on active consent, ensuring users have control over their data usage.
 
 #### OWASP Top 10 Mitigation
+- Pay attention to the OSWASP top 10: <https://owasp.org/www-project-top-ten/>
 ##### SQL Injection Prevention
 The use of Prisma ORM for database interactions provides built-in protection against SQL injection attacks by automatically sanitizing queries.
 
