@@ -2,7 +2,148 @@
 
 ## 1. Introduction
 
-## 2. System Overview
+Welcome to the Low Level Design document for LastGame, an AI-driven Dungeon Master. This document provides a detailed description of the system's frontend architecture, component structure, page implementations, user interface considerations, and sprint breakdown for the initial development phase. This document aims to keep developers, designers, and stakeholders aligned during the development process.
+
+## 2. Backlog Development Plan
+
+Sprint Breakdown
+
+- Sprint 1 (Must Have Reqs) - 1 Week
+    - Focus: Core page structure and basic functionality
+    - Key Deliverables: Home Page, Sign In Page, Create Account Page
+- Sprint 2 (Should Have Reqs) - 1 Week
+    - Focus: Gameplay UI and basic game state management
+    - Key Deliverables: Main Game Screen, basic stat display, AI response integration
+    - Finish any remaining must-have features not completed in previous sprint
+- Sprint 3 (Could Have Reqs) - 1 Week
+    - Focus: Enhancements and secondary pages
+    - Key Deliverables: Stats Page, Inventory Page, Loading Screen
+    - Finish any remaining tasks left unfinished in previous sprints
+
+Sprint 1: Core Pages
+
+Frontend Team:
+
+- Create These Pages:
+    - Home Page:
+        - Implement React component with buttons for:
+            - New Game / Create Session
+            - Load Game / Continue Session
+            - Settings
+            - Help
+            - Quit / Exit
+        - Basic styling and layout
+        - Set up React Router links
+    - Sign In Page:
+        - Implement form with username and password inputs
+        - Error message display on failed authentication
+        - Link to Create Account Page
+        - Basic form validation
+    - Create Account Page:
+        - Similar form structure to Sign In Page, with email input
+        - Validation logic for username, password, and email
+        - Link back to Sign In Page
+  
+Backend Team
+- API Integration
+    - Implement `/auth/login` endpoint
+    - Implement `/auth/register` endpoint
+    - Ensure proper authentication and session management
+- Focus: Implement persistent navigation bar throughout all pages for ease of navigation
+
+Sprint 2: Gameplay and AI Integration
+
+Frontend Team:
+
+- Create Main Game Screen:
+    - Implement React component with the following sections:
+        - Left Panel: Important stats (Player Level, Health, Energy, etc.)
+        - Right Panel: AI input/response area with "Request Guide Assistance" caption
+        - Top-Right: Access to Help, Settings, Inventory, Stats, and Quit options
+        - Middle: AI-generated response display
+        - Automatic save mechanism
+    - Integrate AI response display
+
+Backend Team:
+
+- API Integration:
+    - Implement `/game/updateState` endpoint to handle player actions and AI responses
+    - Integrate game state updates in React components
+- Focus: Basic game state management
+- Have AI response checked and unable to hallucinate
+
+Sprint 3: Enhancements and Secondary Pages
+
+Frontend Team:
+
+- Create Stats Page:
+    - Simple hover-over navbar page that shows users their stats
+- Create Inventory Page:
+    - Shows users their current gear as well as inventory they have
+- Create Loading Screen:
+    - Die in some nature to signify the loading progress
+
+
+
+
+
+
+### Frontend (React with TypeScript)
+#### Component Structure:
+- Functional components using React Hooks
+- TypeScript interfaces for prop types and state
+
+#### State Management:
+- React Context API for global state
+- useState for local component state
+
+#### Routing:
+- Mainly processed through React Router
+- Allows for ease of redirecting users to endpoints within existing React architecture
+
+#### API Integration:
+- tRPC client helps to ensure type safety
+- Increases ease of communicating data between front and back end by working with APIs
+
+
+### Backend (Express.js with TypeScript)
+#### Server Setup:
+- Express application with TypeScript
+- Middleware for parsing requests, CORS, etc.
+
+#### Route Handlers:
+- Express routes organized by feature
+- TypeScript interfaces for request and response objects
+
+#### Error Handling:
+- Custom error middleware for consistent error responses given by either server or AI 
+
+#### Database Integration:
+- TypeScript interfaces for data models
+- Async/await for database operations
+
+### API Layer (tRPC)
+#### Procedure Definitions:
+- Define type-safe procedures using tRPC router
+- Input validation using Zod schemas
+
+#### Integration with Express:
+- Mount tRPC middleware on Express app
+
+#### Client-Side Integration:
+- Generate type-safe hooks for React components
+- Development Workflow
+  
+#### TypeScript Configuration:
+- Strict mode enabled to ensure type consistency throughout the project
+- Path aliases for cleaner imports to ensure higher code quality
+
+#### Build Process:
+- Separate tsconfig.json for frontend and backend to fulfill each project portion's unique needs.
+- Use of environment variables for configuration
+
+#### Development Server:
+- Concurrent running of frontend and backend servers
 
 ## 3. Architecture Design
 
@@ -683,4 +824,49 @@ These measures enhance API security by preventing abuse, monitoring usage patter
 
 * Prioritize additional test cases needed
 
-## 11. Risks and Mitigations
+## 11. Deployment Plan
+
+We will be integrating our project with [Railway](https://railway.com/) using GitLab Pipelines to build a complete CI/CD process as follows:
+
+1. Using GitLab Pipelines, we will ensure that every push to the master branch starts our pipeline file.
+2. We will then test the project to make sure that all of our tests are passing.
+3. If all tests pass, we will deploy the application to Railway.
+
+
+
+## 12. Performance Considerations
+
+### 12.1 Potential Bottlenecks
+
+1. **AI Service Calls (Google Gemini)**
+   - **CPU/Network Intensity**: AI requests can be computationally expensive and incur network round-trip times.
+   - **Mitigation**:
+     - **Request Batching**: Group multiple small requests into fewer, larger requests when possible.
+     - **Caching**: Cache AI responses for repeated or similar queries to reduce redundant calls.
+     - **Rate Limiting**: Already in place to prevent API abuse and control spikes in AI calls.
+
+2. **Database Queries (PostgreSQL)**
+   - **I/O Intensity**: Frequent reads/writes from gameplay events, stat updates, and AI logs can cause I/O strain.
+   - **Mitigation**:
+     - **Indexing Critical Fields**: For example, indexing `createdAt` or `updatedAt` can speed up queries involving time-based lookups.
+     - **Connection Pooling**: Ensure efficient database connections. Prisma + PostgreSQL connection pool can handle concurrency.
+     - **Sharding or Partitioning** (future consideration): If data volume grows significantly, partition large tables by campaign ID or date.
+
+### 3. Real-Time Updates (WebSockets)
+- **CPU/Memory Usage**: Handling large numbers of simultaneous WebSocket connections can tax server resources (the Express server).
+- **Mitigation**:
+  - **Scalable Infrastructure**: Use load-balancing across multiple Express server instances or microservices if concurrency grows.
+  - **Event-Driven Architecture**: Offload heavy processing to background workers using message queues (e.g., RabbitMQ, Redis pub/sub).
+  - **Session Store Efficiency**: Store session data in a robust layer (e.g., Redis) if high-frequency interactions strain the default session mechanism.
+
+5. **Server-Side Rendering / React**
+   - **CPU Usage**: If you adopt SSR for SEO or faster initial loads, rendering complex pages can spike CPU usage.
+   - **Mitigation**:
+     - **Code Splitting & Lazy Loading**: Reduce payload sizes by loading only necessary components.
+     - **Caching / Memoization**: Cache SSR results if the content doesn’t change frequently.
+
+### 12.2 Monitoring & Scaling
+
+- **Metrics & Alerts**: Use tools like **Prometheus** or **New Relic** to monitor CPU, memory, and I/O usage. Set alerts for threshold breaches.
+- **Auto-Scaling Policies**: For cloud deployments (AWS, GCP, etc.), configure auto-scaling based on CPU usage or request load.
+- **Load Testing**: Perform load/stress tests with tools like **k6** or **Artillery** to validate throughput and identify bottlenecks early.
