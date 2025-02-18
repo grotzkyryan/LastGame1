@@ -395,7 +395,9 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
 - We want a nav bar element that is consistient throughout all game pages, so navigation is intuitive.
 - We also are aiming for all functionality to be reachable in 3 clicks or less.
 
-## 8. Input and Output (I/O)
+## 8. UML Diagrams
+
+![UML Diagram](./images/UML_diagram.png)
 
 ## 9. Security and Privacy
 The LastGame app prioritizes user security and fair play. The core security challenges include unauthorized access to user accounts (mitigated via Passport.js and potential OAuth integration), manipulation of game data leading to cheating, potential abuse of social features, and risks related to handling user data and game integrity. Data security measures is a core principle to LastGame to prevent breaches. These risks are addressed through a layered approach, incorporating strong authentication practices, input validation, content moderation, cheat detection mechanisms, and ongoing monitoring and logging of security events.
