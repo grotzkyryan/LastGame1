@@ -179,7 +179,8 @@ Content Moderation API: Filters AI-generated content for safety and appropriaten
     - CC7722
     - FFD700
     - F5E1BE
-    - [An image of our color pallete.](./palette.png "Color pallete.")
+
+![An image of our color pallete.](./images/palette.png "Color pallete.")
 
 ### Navigation Flow
 
@@ -216,12 +217,13 @@ As stated before, a user should be able to access all the app's functionality wi
 
 We have made mockups for the following screens:
 
-- [account creation / login](./images/create_account.png "Account Creation / Login")
-- [main landing menu](./images/main_menu.png "Main landing menu")
-- [gameplay](./images/gameplay.png)
-- two possible menus during gameplay
-  - [first Side Menu concept](./images/menu_items_1.png "First Side Menu concept")
-  - [second Side Menu concept](./images/menu_items_2.png "Second Side Menu concept")
+![account creation / login](./images/create_account.png "Account Creation / Login")
+![main landing menu](./images/main_menu.png "Main landing menu")
+![gameplay](./images/gameplay.png)
+
+**two possible menus during gameplay**:
+![first Side Menu concept](./images/menu_items_1.png "First Side Menu concept")
+![second Side Menu concept](./images/menu_items_2.png "Second Side Menu concept")
 
 ## Inputs and Outputs
 
