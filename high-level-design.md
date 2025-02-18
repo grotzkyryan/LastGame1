@@ -2,7 +2,7 @@ This document was created with assistance from AI
 
 # **LastGame High-Level Design Document**
 
-This high-level design document serves as a design outline for our groudnbreaking game codenamed LastGame. It will be used by developers during the development process to keep the bigger picture in mind. It will also be used by stakeholders to have a reference point in the progress of development.
+This high-level design document serves as a design outline for our groundbreaking game codenamed LastGame. It will be used by developers during the development process to keep the bigger picture in mind. It will also be used by stakeholders to have a reference point in the progress of development.
 
 ## Outline
 
@@ -159,12 +159,14 @@ Content Moderation API: Filters AI-generated content for safety and appropriaten
 - We aim to keep the web app simple and intuitive to use so we can provide a smooth user expereince
 - The design focus will be for a web app. We will have to ensure that the interface is responsive and compatible with the web app interface.
 - Design color choices and navigation style will stay consistent for all users, including admin accounts and regular user accounts.
-- Navigation will happen between a nav-bar and a prompt section. The nav bar will continue descriptive icons that will persist throughout a users playtime. A user should be able to access all the app's functionality within a click or two.
+- Navigation will happen between a nav-bar and a prompt section. The nav bar will contain descriptive icons that will persist throughout a users playtime. A user should be able to access all the app's functionality within a click or two.
 - An exception to this would obviously be nested help pages
 
 ### Accessibility
 
-- Each page will have a screen-reader compatibility option.
+- Each page will have a screen-reader compatibility option
+- There will also be a color contrast option for each page (ie. Light vs. Dark Mode)
+- Keyboard shortcuts will display over interactive buttons when hovered over
 - The web app must follow the Web Content Accessibility Guidelines (WCAG)
 
 ### Mockups
@@ -206,7 +208,7 @@ As stated before, a user should be able to access all the app's functionality wi
   - Stats page
     - Simple hover-over navbar page that shows users their stats
   - Inventory page
-    - shows users their current gear as well as inventory they have
+    - shows users their current gear as well as items within their inventory
   - Loading Screen
     - Will use the die in some nature to signify the loading progress
 

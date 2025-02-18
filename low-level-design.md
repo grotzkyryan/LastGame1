@@ -1,6 +1,3 @@
-<<<<<<< low-level-design.md
-
-=======
 # **Low Level Design**
 
 ## 1. Introduction
@@ -42,114 +39,22 @@ These models would be put into <code>schema.prisma</code>.
 
 ```prisma
 model User {
-  id            Int         @id @defult(autoincrement())
-  username      String
-  email         String
-  password      String
-  createdAt     DateTime
-  updatedAt     DateTime
-  preferences   Json
-  campaigns     Campaign[]
+  id          Int         @id @default(autoincrement())
+  username    String
+  email       String
+  password    String
+  createdAt   DateTime
+  updatedAt   DateTime
+  preferences Json
+  campaigns   campaign[]
 }
 ```
 
 ```prisma
 model Campaign {
-  id            Int         @id @defult(autoincrement())
-  name          String
-  createdAt     DateTime
-  updatedAt     DateTime
-  user          User        @relation(fields: [userId], references[id])
-  userId        Int
-  events        Event[]
-  characters    Character[]
-  locations     Location[]
-  items         Item[]
-}
-```
-
-```prisma
-model Event {
-  id            Int         @id @defult(autoincrement())
-  timeStamp     DateTime
-  description   String
-  campaign      Campaign    @relation(fields: [campaignId], references[id])
-  campaignId    Int
-}
-```
-
-```prisma
-model Character {
-  id            Int         @id @defult(autoincrement())
-  name          String
-  isPlayer      Boolean
-  createdAt     DateTime
-  updatedAt     DateTime
-  location      Location    @relation(fields: [locationId], references[id])
-  locationId    Int
-  items         Item[]
-  stats         Stats       @relation(fields: [statsId], references[id])
-  statsId       Int         @unique
-}
-```
-
-```prisma
-model Location {
-  id            Int         @id @defult(autoincrement())
-  name          String
-  description   String
-  createdAt     DateTime
-  updatedAt     DateTime
-  parentLocation Location//unsure how to do model relationships to themselves
-  characters    Character[]
-  npcs          NPCs[]
-}
-```
-
-```prisma
-model Item {
-  id            Int         @id @defult(autoincrement())
-  name          String
-  type          String
-  ability       String
-  stat          Int
-  createdAt     DateTime
-  updatedAt     DateTime
-  campaign      Campaign    @relation(fields: [campaignId], references[id])
-  campaignId    Int
-  character     Character   @relation(fields: [characterId], references[id])
-  characterId   Int
-}
-```
-
-```prisma
-model NPCs {
-  id            Int         @id @defult(autoincrement())
-  name          String
-  description   String
-  personality   String
-  createdAt     DateTime
-  updatedAt     DateTime
-  location      Location    @relation(fields: [locationId], references[id])
-  locationId    Int
-}
-```
-
-```prisma
-model Stats {
-  id            Int         @id @defult(autoincrement())
-  hp            Int
-  xp            Int
-  level         Int
-  Strength      Int
-  Dexterity     Int
-  Constitution  Int
-  Intelligence  Int
-  Wisdom        Int
-  Charisma      Int
-  createdAt     DateTime
-  updatedAt     DateTime
-  character     Character?
+  id          Int         @id @default(autoincrement())
+  user        User        @relation(fields: [userId], references[id])
+  userId      Int
 }
 ```
 
@@ -268,7 +173,7 @@ model Stats {
 5. **Response Displayed** → AI-generated response delivered via WebSocket.
 6. **Game State Update** → Changes logged in database and UI refreshed.
 
-## **7. User Interfaces (UI) Design Overview**
+## 7. User Interfaces (UI) Design Overview
 
 ### **Accessibility and Usability**
 
@@ -276,9 +181,7 @@ The **LastGame** web app is designed to be simple and intuitive, ensuring a **sm
 
 Each page includes **screen reader support** for audio feedback, helping visually impaired users. Additionally, we implement **tab-controlled navigation**, allowing users to move through the interface **without relying on a mouse**. 
 
-The **color palette** was carefully chosen to align with the **D&D aesthetic** while maintaining **high contrast for readability**. 
-
-
+The **color palette** was carefully chosen to align with the **D&D aesthetic** while maintaining **high contrast for readability**.
 
 ### **Usability Features**
 - **Intuitive Navigation** – Every key function (New Game, Inventory, Stats, Help) is accessible within **one or two clicks**.
@@ -290,12 +193,12 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
 - **Text Readability** – The game uses **clear, large fonts** to accommodate users with visual impairments.
 - **Keyboard & Mouse Support** – Users can **navigate menus efficiently** using both input methods.
 - **Minimal Clicks for Core Actions** – Designed to **reduce cognitive load**, allowing users to focus on gameplay.
+- **Text Alternatives / Screen Reader Accessible** - For any non-text content (images, small icon graphics), we will have text alternatives, such as image alt text and ARIA text (aria-describedBy, aria-label, etc.)
 
-**LastGame** ensures an **engaging and inclusive** experience for all players.
+**LastGame** ensures an **engaging and inclusive** experience for all players. Any accessibility settings are saved when changed, and loaded when the user exits and enters a new session.
+
 
 ### User Flow for Key Interactions
-
-
 **Sign-In & Account Creation**
 
 - User **enters username and password** on the **Sign-In** Page.
@@ -303,8 +206,6 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
   - Authentication is done via `getUserByGoogleId(googleId:int)`, using PassportJS Auth Handler and Google OAuth.
 - If they don't have an account, they can navigate to the **Sign-Up** page, where they create an account 
   - Done via `createUser(name : string, email : string, googleId: int): User`
-
-
 
 
 **Starting/Continuing a Campaign**
@@ -315,14 +216,13 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
 - The system loads relevant Character, Stats, and Location data.
 - The user enters the Main Game Screen 
 
-
 **Playing LastGame**
 
 - The user interacts with the game world via:
   - Stats Panel(left-side) to monitor progress (`getStatById(id : int): Stat`)
   - AI Input Box (right-side) for in-game assistance (`getNPCsByLocation(locationId:int)NPC[]`)
   - Game Display Panel where story progression unfolds (`getEventsByCampaignId(campaignId:int):Event[]`)
-- Actions update stats, items, or events dynamically
+- The player's actions dynamically update stats, items, or events
 
 **Inventory and Equipment**
 - User access inventory via the top-right drawer icon
@@ -345,17 +245,16 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
   - Access Settings to adjust preferences via gear icon
   - Quit via the menu, ensuring the last save is retained
 
+### Navigation Principles
+- We will have React components that use minimal props, are well-divided by functionality, and have clear + semantic naming.
+- The different pages will be responsive to differing screen sizes, using media queries, CSS Grid, and Flexbox.
+- The aesthetic style of the pages will be consistent. 
+    - Tailwind CSS will help us keep palletes and icons consistient throughout the game's pages.
+    - We will make components dynamic and reuseable.
+- We want a nav bar element that is consistient throughout all game pages, so navigation is intuitive.
+- We also are aiming for all functionality to be reachable in 3 clicks or less.
 
-
-  
-
-
-
-
-
-## 8. UML Diagrams
-
-![UML Diagram](./images/UML_diagram.png)
+## 8. Input and Output (I/O)
 
 ## 9. Security and Privacy
 The LastGame app prioritizes user security and fair play. The core security challenges include unauthorized access to user accounts (mitigated via Passport.js and potential OAuth integration), manipulation of game data leading to cheating, potential abuse of social features, and risks related to handling user data and game integrity. Data security measures is a core principle to LastGame to prevent breaches. These risks are addressed through a layered approach, incorporating strong authentication practices, input validation, content moderation, cheat detection mechanisms, and ongoing monitoring and logging of security events.
@@ -784,51 +683,4 @@ These measures enhance API security by preventing abuse, monitoring usage patter
 
 * Prioritize additional test cases needed
 
-## 11. Deployment Plan
-
-We will be integrating our project with [Railway](https://railway.com/) using GitLab Pipelines to build a complete CI/CD process as follows:
-
-1. Using GitLab Pipelines, we will ensure that every push to the master branch starts our pipeline file.
-2. We will then test the project to make sure that all of our tests are passing.
-3. If all tests pass, we will deploy the application to Railway.
-
-
-
-## 12. Performance Considerations
-
-### 12.1 Potential Bottlenecks
-
-1. **AI Service Calls (Google Gemini)**
-   - **CPU/Network Intensity**: AI requests can be computationally expensive and incur network round-trip times.
-   - **Mitigation**:
-     - **Request Batching**: Group multiple small requests into fewer, larger requests when possible.
-     - **Caching**: Cache AI responses for repeated or similar queries to reduce redundant calls.
-     - **Rate Limiting**: Already in place to prevent API abuse and control spikes in AI calls.
-
-2. **Database Queries (PostgreSQL)**
-   - **I/O Intensity**: Frequent reads/writes from gameplay events, stat updates, and AI logs can cause I/O strain.
-   - **Mitigation**:
-     - **Indexing Critical Fields**: For example, indexing `createdAt` or `updatedAt` can speed up queries involving time-based lookups.
-     - **Connection Pooling**: Ensure efficient database connections. Prisma + PostgreSQL connection pool can handle concurrency.
-     - **Sharding or Partitioning** (future consideration): If data volume grows significantly, partition large tables by campaign ID or date.
-
-### 3. Real-Time Updates (WebSockets)
-- **CPU/Memory Usage**: Handling large numbers of simultaneous WebSocket connections can tax server resources (the Express server).
-- **Mitigation**:
-  - **Scalable Infrastructure**: Use load-balancing across multiple Express server instances or microservices if concurrency grows.
-  - **Event-Driven Architecture**: Offload heavy processing to background workers using message queues (e.g., RabbitMQ, Redis pub/sub).
-  - **Session Store Efficiency**: Store session data in a robust layer (e.g., Redis) if high-frequency interactions strain the default session mechanism.
-
-5. **Server-Side Rendering / React**
-   - **CPU Usage**: If you adopt SSR for SEO or faster initial loads, rendering complex pages can spike CPU usage.
-   - **Mitigation**:
-     - **Code Splitting & Lazy Loading**: Reduce payload sizes by loading only necessary components.
-     - **Caching / Memoization**: Cache SSR results if the content doesn’t change frequently.
-
-### 12.2 Monitoring & Scaling
-
-- **Metrics & Alerts**: Use tools like **Prometheus** or **New Relic** to monitor CPU, memory, and I/O usage. Set alerts for threshold breaches.
-- **Auto-Scaling Policies**: For cloud deployments (AWS, GCP, etc.), configure auto-scaling based on CPU usage or request load.
-- **Load Testing**: Perform load/stress tests with tools like **k6** or **Artillery** to validate throughput and identify bottlenecks early.
-
->>>>>>> low-level-design.md
+## 11. Risks and Mitigations
