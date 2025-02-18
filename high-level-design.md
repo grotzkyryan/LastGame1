@@ -1,6 +1,6 @@
 This document was created with assistance from AI
 
-# **LastGame High-Level Design Document** #
+# **LastGame High-Level Design Document**
 
 This high-level design document serves as a design outline for our groudnbreaking game codenamed LastGame. It will be used by developers during the development process to keep the bigger picture in mind. It will also be used by stakeholders to have a reference point in the progress of development.
 
@@ -31,7 +31,7 @@ This high-level design document serves as a design outline for our groudnbreakin
 
 **Data design**
 
-## Introduction ##
+## Introduction
 
 Purpose : This document exists to provide a reference for devs working currently on the LastGame app to ensure that the backend and frontend development teams can work independently of each other and still have code that will work together to form the final project.
 
@@ -39,7 +39,7 @@ Scope: This document encompasses all parts of development, more focused on the "
 
 Audience: Developers and stakeholders, to ensure development is going in the right direction and everyone is on the same page
 
-## System Overview ##
+## System Overview
 
 **Problem Statement**
 In the plethra of video games available on the market today, most have the distinction of a "genre". We want a game that fills all our wildest dreams and isn't defined by the strict confines of a genre.
@@ -53,12 +53,11 @@ LastGame is designed to be accessible to a vast number of users. Our goal is to 
 **Laptop/Desktop**
 
 - Website:
-  - LastGame's target hardware will be a website application. Making LastGame playable from a website makes it accessible to the most users as possible. It allows for us to keep all of our potential design/feature implementations while making it easily accessible through any browser. LastGame will only be playable through a website. Laptop/desktop access will be limited to the website only, not an app, to avoid over-scoping.
-    - A website is prioritized over any other platform as we believe it fits the client's needs best.
-**Touchscreen Laptop**:
+  - LastGame's target hardware will be a website application. Making LastGame playable from a website makes it accessible to the most users as possible. It allows for us to keep all of our potential design/feature implementations while making it easily accessible through any browser. LastGame will only be playable through a website. Laptop/desktop access will be limited to the website only, not an app, to avoid over-scoping. - A website is prioritized over any other platform as we believe it fits the client's needs best.
+    **Touchscreen Laptop**:
 - Although the web application should still work on a touchscreen laptop, their dimensions/specifications will not be fully considered in the initial development phase; specifically their touchscreen properties. The prioritization will remain with every other laptop/desktop device.
 
-## Architecture Design ##
+## Architecture Design
 
 ### Overview
 
@@ -69,11 +68,13 @@ LastGame is designed to be accessible to a vast number of users. Our goal is to 
 Technologies and frameworks used (languages, databases, servers).
 
 - React (Frontend):
+
   - React was chosen for its vast capabilites for frontend development.
   - Chosen for it's integration and flexibility for a lightweight client-server integration
   - React's hot reload feature offers much more flexibility to front end devs as they can see changes in real time, leading to faster and more flexible front end development.
 
 - Express.js (Backend):
+
   - Chosen for lightweight nature and flexibility
   - Allows learning and using TypeScript efficiently
 
@@ -96,12 +97,13 @@ Artifical Intelligence (AI/LLM)
 
 Event-Driven Communication: Uses WebSockets for real-time interactions
 
-## Modules and Components (Internal Interfaces) ##
+## Modules and Components (Internal Interfaces)
 
 **API Layer (tRPC Endpoints)**
 This will be further expanded in the low-level design.
 
 - **Authentication**
+
   - `/auth/login`
   - `/auth/register`
 
@@ -200,7 +202,7 @@ As stated before, a user should be able to access all the app's functionality wi
     - On the right-hand side it has the AI input along with the caption `Request Guide Assistance`.
     - On top-right of response box is where users can access the help page, the settings page, the inventory page, the stats page, or the quit option.
     - In the middle is where the response is shown to the user, as well as any updates of the stats on the left-hand side or in the small nav-bar in the top of the response box.
-    The game is automatically saved at certain intervals to ensure that the user does not lose too much progress if the user is disconnected from the server for any reason.
+      The game is automatically saved at certain intervals to ensure that the user does not lose too much progress if the user is disconnected from the server for any reason.
   - Stats page
     - Simple hover-over navbar page that shows users their stats
   - Inventory page
@@ -228,88 +230,89 @@ We have made mockups for the following screens:
 - **System Events** : Authentication requests and game state updates
 - **External Services**: AI model API calls, database queries, caching operations, and authentication verification
 
-### Output Destinations  
+### Output Destinations
 
 - **Client UI**: React frontend displaying game states, AI responses, animations, and interactive UI elements such as player stats, inventory, settings, help, and exit options.
-- **AI Module**: Processes user input and generates responses.  
-- **Database**: Saves player choices, game progress, and authentication details.  
-- **Logging System**: Captures API requests, errors, and analytics for debugging and monitoring.  
+- **AI Module**: Processes user input and generates responses.
+- **Database**: Saves player choices, game progress, and authentication details.
+- **Logging System**: Captures API requests, errors, and analytics for debugging and monitoring.
 
 ## Input and Output per System Component
 
 ### API Layer (tRPC Endpoints)
 
-| Endpoint | Input | Output |
-|----------|-------|--------|
-| `/auth/login` | Username, password | Success/failure response with token |
-| `/auth/register` | Username, password, email | Success/failure response with token |
-| `/game/createSession` | Player ID, campaign settings | Session ID, initial game state |
-| `/game/updateState` | Player action (move, attack, interact) | Updated game state, AI-generated response |
-| `/game/getSession` | Session ID | Current game state, player stats |
-| `/ai/generateResponse` | Player input (text commands) | AI-generated text, NPC dialogue, event description |
+| Endpoint               | Input                                  | Output                                             |
+| ---------------------- | -------------------------------------- | -------------------------------------------------- |
+| `/auth/login`          | Username, password                     | Success/failure response with token                |
+| `/auth/register`       | Username, password, email              | Success/failure response with token                |
+| `/game/createSession`  | Player ID, campaign settings           | Session ID, initial game state                     |
+| `/game/updateState`    | Player action (move, attack, interact) | Updated game state, AI-generated response          |
+| `/game/getSession`     | Session ID                             | Current game state, player stats                   |
+| `/ai/generateResponse` | Player input (text commands)           | AI-generated text, NPC dialogue, event description |
 
 ### Business Logic Layer
 
-| Process | Input | Output |
-|---------|-------|--------|
-| Player Commands | Move, attack, interact | AI response, game state update |
-| AI Processing | Player input, game state | AI-generated dialogue, enemy actions |
-| Combat Mechanics | Player attack, AI response | Dice roll result, damage calculation |
-| Inventory Management | Item use | Updated inventory, trade validation |
+| Process              | Input                      | Output                               |
+| -------------------- | -------------------------- | ------------------------------------ |
+| Player Commands      | Move, attack, interact     | AI response, game state update       |
+| AI Processing        | Player input, game state   | AI-generated dialogue, enemy actions |
+| Combat Mechanics     | Player attack, AI response | Dice roll result, damage calculation |
+| Inventory Management | Item use                   | Updated inventory, trade validation  |
 
 ### Database Layer
 
-| Data Type | Input | Output |
-|-----------|-------|--------|
-| User Data | Account creation, login requests | User profile, authentication status |
-| Game State | Player actions, AI responses | Updated session state, event history |
+| Data Type  | Input                            | Output                               |
+| ---------- | -------------------------------- | ------------------------------------ |
+| User Data  | Account creation, login requests | User profile, authentication status  |
+| Game State | Player actions, AI responses     | Updated session state, event history |
 
 ### Middleware
 
-| Middleware Type | Input | Output |
-|-----------------|-------|--------|
-| Authentication | API request with token | Valid/invalid authentication status |
-| Rate Limiting | API request frequency | Allowed/rejected request status |
-| Logging | API requests, errors | Logs for debugging and monitoring |
+| Middleware Type | Input                  | Output                              |
+| --------------- | ---------------------- | ----------------------------------- |
+| Authentication  | API request with token | Valid/invalid authentication status |
+| Rate Limiting   | API request frequency  | Allowed/rejected request status     |
+| Logging         | API requests, errors   | Logs for debugging and monitoring   |
 
 ## Data Flow and Interaction
 
 ### Security Considerations
 
-- **OS Security**: API endpoints secured with authentication tokens and permission checks.  
-- **Application Security**: Input validation to prevent SQL injection, XSS, and unauthorized actions.  
-- **Network Security**: SSL encryption for all client-server communications.  
-- **Data Security**: Password hashing, role-based access control for database queries.  
-- **Hardware Security**: Server redundancy and failover mechanisms for high availability.  
+- **OS Security**: API endpoints secured with authentication tokens and permission checks.
+- **Application Security**: Input validation to prevent SQL injection, XSS, and unauthorized actions.
+- **Network Security**: SSL encryption for all client-server communications.
+- **Data Security**: Password hashing, role-based access control for database queries.
+- **Hardware Security**: Server redundancy and failover mechanisms for high availability.
 
 ### Expected Data Volumes
 
-- **Single-Player Sessions**:  
-  - Average session length: 1–3 hours  
-  - Input rate: ~5–15 commands per minute  
+- **Single-Player Sessions**:
+
+  - Average session length: 1–3 hours
+  - Input rate: ~5–15 commands per minute
   - AI response size: ~100–500 characters per response
 
-- **Database Load**:  
-  - Authentication checks: Frequent but lightweight  
-  - Game state saves: Periodic, every few minutes  
-  - Cached queries: High frequency for active sessions  
+- **Database Load**:
+  - Authentication checks: Frequent but lightweight
+  - Game state saves: Periodic, every few minutes
+  - Cached queries: High frequency for active sessions
 
 ## Risk Management & Future Maintenance
 
 ### Identified Risks
 
-| Risk | Potential Issue | Mitigation |
-|------|---------------|------------|
-| AI Response Latency | AI model takes too long to generate responses | Optimize model execution, implement caching |
-| Database Bottlenecks | High-frequency reads/writes slowing down performance | Implement Redis caching, optimize queries |
-| API Abuse | High request frequency from malicious users | Implement rate limiting, IP blocking |
+| Risk                 | Potential Issue                                      | Mitigation                                  |
+| -------------------- | ---------------------------------------------------- | ------------------------------------------- |
+| AI Response Latency  | AI model takes too long to generate responses        | Optimize model execution, implement caching |
+| Database Bottlenecks | High-frequency reads/writes slowing down performance | Implement Redis caching, optimize queries   |
+| API Abuse            | High request frequency from malicious users          | Implement rate limiting, IP blocking        |
 
 ### Long-Term Maintenance
 
-- **Modular Design**: Independent components allow easier updates.  
-- **Scalability**: Server resources dynamically allocated based on demand.  
-- **Automated Testing**: Regular stress testing to identify bottlenecks.  
-- **Version Control**: Clear branching strategy for feature releases.  
+- **Modular Design**: Independent components allow easier updates.
+- **Scalability**: Server resources dynamically allocated based on demand.
+- **Automated Testing**: Regular stress testing to identify bottlenecks.
+- **Version Control**: Clear branching strategy for feature releases.
 
 ## Data Design
 
@@ -452,6 +455,7 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 ### Rate Limiting and API Security
 
 - Rate limiting is enforced to prevent API abuse:
+
   - User authentication requests are limited to prevent brute-force attacks.
   - AI request via Axios have a capped frequency to reduce unncessary server load.
 
@@ -474,7 +478,7 @@ Unit tests will provide an automated way to validate individual components, redu
 
 - Database operations (Prisma + PostgreSQL) - Validate schema integrity, database queries, and data consistency.
 
-- AI Request Handling (Axios + Gemini) -  Test response formats, timeouts, and error handling for AI-generated content.
+- AI Request Handling (Axios + Gemini) - Test response formats, timeouts, and error handling for AI-generated content.
 
 - API Endpoint Testing (tRPC + Express.js) - Ensure input validation, proper error responses, and endpoint reliability.
 
@@ -489,6 +493,7 @@ Manual testing will focus on verifying the user experience (UX) and identifying 
 
 - **Objective**: Validate the overall user experience and uncover edge cases or unexpected behaviors
 - **Scope**:
+
   - **AI-Generated Story Scenarios**: Playtest various AI-generated storylines to ensure they are engaging, coherent, and appropriate.
 
   - **UI/UX Responsiveness**: Check for usability issues, responsiveness across devices, and accessibility compliance.
