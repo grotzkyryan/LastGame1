@@ -31,6 +31,8 @@ The architecture of the project is designed to facilitate seamless interaction b
 
   - [**Google Gemini**](https://ai.google.dev/gemini-api/docs): AI service integrated via tRPC procedures for generating dynamic content. Selected for its state-of-the-art NLP capabilities and enterprise-grade SLA. Google Gemini was chosen for its advanced AI capabilities, allowing us to generate dynamic and engaging content, enhancing user interaction and providing intelligent features within our application.
 
+
+We chose a modular, TypeScript-based stack with Prisma for streamlined database management, tRPC for type-safe endpoints, and PassportJS for flexible authentication. Each component is deliberately decoupled to allow incremental upgrades over time, ensuring that the system remains maintainable and scalable as requirements evolve.
 ## 4. Modules and Components (Internal Interfaces)
 
 ## 5. Data Design
