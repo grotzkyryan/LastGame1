@@ -361,7 +361,7 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
 The LastGame app prioritizes user security and fair play. The core security challenges include unauthorized access to user accounts (mitigated via Passport.js and potential OAuth integration), manipulation of game data leading to cheating, potential abuse of social features, and risks related to handling user data and game integrity. Data security measures is a core principle to LastGame to prevent breaches. These risks are addressed through a layered approach, incorporating strong authentication practices, input validation, content moderation, cheat detection mechanisms, and ongoing monitoring and logging of security events.
 
 ### 9.1 Authentication and Authorization
-
+This section was written with help from ai.
 #### 9.1.1 Authentication Framework
 * Library: Passport.js (session-based and JWT authentication)
 
@@ -531,23 +531,30 @@ Rate limiting is implemented using the express-rate-limit middleware to protect 
 
 Implementation example:
 
-        javascript
-        const rateLimit = require("express-rate-limit");
+        typescript
+        import rateLimit from 'express-rate-limit';
+        import { Express } from 'express';
 
         const loginLimiter = rateLimit({
-        windowMs: 60 * 1000, // 1 minute
-        max: 5,
-        message: "Too many login attempts, please try again later."
+          windowMs: 60 * 1000, // 1 minute
+          max: 5,
+          message: "Too many login attempts, please try again later.",
+          standardHeaders: true, // Set `RateLimit-*` headers
+          legacyHeaders: false, // Disable the `X-RateLimit-*` headers
         });
 
         const aiRequestLimiter = rateLimit({
-        windowMs: 60 * 60 * 1000, // 1 hour
-        max: 50,
-        message: "AI request limit reached. Please try again later."
+          windowMs: 60 * 60 * 1000, // 1 hour
+          max: 50,
+          message: "AI request limit reached. Please try again later.",
+          standardHeaders: true, // Set `RateLimit-*` headers
+          legacyHeaders: false, // Disable the `X-RateLimit-*` headers
         });
 
-        app.use("/login", loginLimiter);
-        app.use("/ai", aiRequestLimiter);
+        export const useRateLimiters = (app: Express) => {
+          app.use("/login", loginLimiter);
+          app.use("/ai", aiRequestLimiter);
+        };
 
 #### Logging & Monitoring
 Structured logging is implemented using winston for log management and morgan for HTTP request logging3.
@@ -559,21 +566,24 @@ Alerts are configured to detect:
 
 Example logging configuration:
 
-        javascript
-        const winston = require('winston');
-        const morgan = require('morgan');
+        typescript
+        import winston from 'winston';
+        import morgan from 'morgan';
+        import { Express } from 'express';
 
         const logger = winston.createLogger({
-        level: 'info',
-        format: winston.format.json(),
-        transports: [
+          level: 'info',
+          format: winston.format.json(),
+          transports: [
             new winston.transports.File({ filename: 'error.log', level: 'error' }),
             new winston.transports.File({ filename: 'combined.log' })
-        ]
+          ]
         });
 
-        app.use(morgan('combined', { stream: { write: message => logger.info(message.trim()) } }));
-        
+        export const useMorganWinston = (app: Express) => {
+          app.use(morgan('combined', { stream: { write: message => logger.info(message.trim()) } }));
+        };
+                
 These measures enhance API security by preventing abuse, monitoring usage patterns, and enabling quick response to potential threats.
 
 ## 10. Testing Strategy
