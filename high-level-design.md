@@ -59,7 +59,7 @@ LastGame is designed to be accessible to a vast number of users. Our goal is to 
 
 ## Architecture Design
 
-### Overview:
+### Overview
 
 - This will be a client-server architecture where the application is ran on a website client powered by React, It will communicate with our Express.js server to retrieve and send information, then display that data to the user in an interactive D&D-themed interface. The server will handle data processing, game logic, and database interactions.
 
@@ -364,6 +364,7 @@ When an event of notable significance happens, a description of the event is sav
 - **Description:** A description of the location.
 - **parentLocationId:** Used to represent hierarchical locations (e.g. a room inside a building).
 - **Characters:** one-to-many.
+- **NPCs:** one-to-many.
 - **Created At:** Stores date when record was first created. Automatically populated when data is created.
 - **Updated At:** Stored date when record was last changed. Automatically updated when data is modified.
 
@@ -473,7 +474,7 @@ Unit tests will provide an automated way to validate individual components, redu
 **Objective**: Ensures individual components as intended.
 **Scope**:
 
-- Authentication workflows (Passport.js) - Verify login/logout functionality, token expiration, and proper handling of invalid credentials.
+- Authentication workflows (Passport.js) -  Verify login/logout functionality, token expiration, and proper handling of invalid credentials.
 
 - Database operations (Prisma + PostgreSQL) - Validate schema integrity, database queries, and data consistency.
 
