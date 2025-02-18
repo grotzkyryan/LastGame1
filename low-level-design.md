@@ -178,22 +178,114 @@ These models would be put into <code>schema.prisma</code>.
 
 ```prisma
 model User {
-  id          Int         @id @default(autoincrement())
-  username    String
-  email       String
-  password    String
-  createdAt   DateTime
-  updatedAt   DateTime
-  preferences Json
-  campaigns   campaign[]
+  id            Int         @id @defult(autoincrement())
+  username      String
+  email         String
+  password      String
+  createdAt     DateTime
+  updatedAt     DateTime
+  preferences   Json
+  campaigns     Campaign[]
 }
 ```
 
 ```prisma
 model Campaign {
-  id          Int         @id @default(autoincrement())
-  user        User        @relation(fields: [userId], references[id])
-  userId      Int
+  id            Int         @id @defult(autoincrement())
+  name          String
+  createdAt     DateTime
+  updatedAt     DateTime
+  user          User        @relation(fields: [userId], references[id])
+  userId        Int
+  events        Event[]
+  characters    Character[]
+  locations     Location[]
+  items         Item[]
+}
+```
+
+```prisma
+model Event {
+  id            Int         @id @defult(autoincrement())
+  timeStamp     DateTime
+  description   String
+  campaign      Campaign    @relation(fields: [campaignId], references[id])
+  campaignId    Int
+}
+```
+
+```prisma
+model Character {
+  id            Int         @id @defult(autoincrement())
+  name          String
+  isPlayer      Boolean
+  createdAt     DateTime
+  updatedAt     DateTime
+  location      Location    @relation(fields: [locationId], references[id])
+  locationId    Int
+  items         Item[]
+  stats         Stats       @relation(fields: [statsId], references[id])
+  statsId       Int         @unique
+}
+```
+
+```prisma
+model Location {
+  id            Int         @id @defult(autoincrement())
+  name          String
+  description   String
+  createdAt     DateTime
+  updatedAt     DateTime
+  parentLocation Location//unsure how to do model relationships to themselves
+  characters    Character[]
+  npcs          NPCs[]
+}
+```
+
+```prisma
+model Item {
+  id            Int         @id @defult(autoincrement())
+  name          String
+  type          String
+  ability       String
+  stat          Int
+  createdAt     DateTime
+  updatedAt     DateTime
+  campaign      Campaign    @relation(fields: [campaignId], references[id])
+  campaignId    Int
+  character     Character   @relation(fields: [characterId], references[id])
+  characterId   Int
+}
+```
+
+```prisma
+model NPCs {
+  id            Int         @id @defult(autoincrement())
+  name          String
+  description   String
+  personality   String
+  createdAt     DateTime
+  updatedAt     DateTime
+  location      Location    @relation(fields: [locationId], references[id])
+  locationId    Int
+}
+```
+
+```prisma
+model Stats {
+  id            Int         @id @defult(autoincrement())
+  hp            Int
+  xp            Int
+  level         Int
+  Strength      Int
+  Dexterity     Int
+  Constitution  Int
+  Intelligence  Int
+  Wisdom        Int
+  Charisma      Int
+  createdAt     DateTime
+  updatedAt     DateTime
+  character     Character?
 }
 ```
 
