@@ -1,7 +1,7 @@
 import {axios, AxiosError} from 'axios';
 import readlineSync from 'readline-sync';
 
-const API_KEY = "AIzaSyBm1NwErFEdH3CF3w9OjOslbDHzaOmc98A";
+const API_KEY = "put key here";
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateText?key=${API_KEY}`;
 
 const introText = "Welcome to the world of Dungeons & Dragons! In this realm of magic and mystery, you will embark on an epic adventure filled with danger, intrigue, and excitement. As you step into the shoes of your character, you will explore ancient ruins, battle fearsome monsters, and uncover hidden treasures. Your choices and actions will shape the story, and your bravery and cunning will be tested at every turn. Gather your party, prepare your spells, and sharpen your swords, for the journey ahead is fraught with peril. May the dice roll in your favor, and may your legend be remembered for ages to come. Let the adventure begin! This is called The Last Game.";
