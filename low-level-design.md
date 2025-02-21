@@ -4,6 +4,8 @@
 
 Welcome to the Low Level Design document for LastGame, an AI-driven Dungeon Master. This document provides a detailed description of the system's frontend architecture, component structure, page implementations, user interface considerations, and sprint breakdown for the initial development phase. This document aims to keep developers, designers, and stakeholders aligned during the development process.
 
+This section was written with assistance by AI.
+
 ## 2. Development Plan
 
 ### Sprint Summaries
@@ -492,9 +494,8 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
 ## 8. Security and Privacy
 The LastGame app prioritizes user security and fair play. The core security challenges include unauthorized access to user accounts (mitigated via Passport.js and potential OAuth integration), manipulation of game data leading to cheating, potential abuse of social features, and risks related to handling user data and game integrity. Data security measures is a core principle to LastGame to prevent breaches. These risks are addressed through a layered approach, incorporating strong authentication practices, input validation, content moderation, cheat detection mechanisms, and ongoing monitoring and logging of security events.
 
-### 9.1 Authentication and Authorization
-This section was written with help from ai.
-#### 9.1.1 Authentication Framework
+### 9 Authentication and Authorization
+#### Authentication Framework
 * Library: Passport.js (session-based and JWT authentication)
 
 * **Sessions**: Use sessions for core game interactions (character management, game state updates, real time interactions). Store sessions data in PostgreSQL.
@@ -548,16 +549,16 @@ This section was written with help from ai.
 
 * JWT Revocation: Implement a JWT revocation mechanism (e.g., blacklisting or using a short TTL for JWTs and relying heavily on refresh tokens).
 
-#### 9.1.2 Session Management
+#### Session Management
 * **Session Storage**:
     * **Production**: PostgreSQL session store via connect-pg-simple
     * **Development**: In-memory session store (non-persistent)
 
-* Session Expiry:
+* **Session Expiry**:
     * User sessions: 30 minutes of inactivity
     * Admin sessions: 15 minutes of inactivity
 
-#### 9.1.3 Role-Based Access Control (RBAC) 
+#### Role-Based Access Control (RBAC) 
 
 | Role   | Permission                                                          |
 |--------|---------------------------------------------------------------------|
@@ -565,7 +566,7 @@ This section was written with help from ai.
 | Admin  | Can manage users, moderate AI responses, configure game settings    | 
 | System | Has access to logging and monitoring APIs                           |
 
-#### 9.1.4 Error Handling and Logging
+#### Error Handling and Logging
 * Implement centralized error handling middleware
 * Log authentication events:
     * Successful logins
@@ -578,7 +579,7 @@ This section was written with help from ai.
     * Unusual login patterns
     * Repeated MFA failures
 
-#### 9.1.6 Security Headers
+#### Security Headers
 Implement security headers using helmet middleware:
 * Strict-Transport-Security
 * X-Frame-Options
@@ -586,7 +587,7 @@ Implement security headers using helmet middleware:
 * Content-Security-Policy
 
 ### 9.2 Data Encryption
-#### 9.2.2 Encryption at Rest
+#### Encryption at Rest
 * **Sensitive Data**: Emails, passwords, session Data
     * These types of data are considered sensitive because they can be used to indentify individuals or gain unauthorized access to user accounts. Protecting them is essential for maintaining user privacy and preventing security breaches.
 
@@ -613,7 +614,7 @@ Implement security headers using helmet middleware:
         * Reasons why to not go below salt factor of 10:
             * Inadequate protection
 
-#### 9.2.2 Encryption in Transits 
+#### Encryption in Transits 
 ##### TLS 1.3 Encryption
 TLS 1.3 is implemented for all API communication, providing enhanced security and performance:
 * Faster handshake: Reduces latency by requiring fewer round-trips to establish a connection.
