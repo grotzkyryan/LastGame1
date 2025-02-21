@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { TRPCProvider, useTRPC } from './utils/trpc';
 import type { AppRouter } from '../../server/src/routers/appRouter';
 import IndexPage from './pages';
+import MainMenuPage from './pages/MainPage';
 
 function makeQueryClient() {
   return new QueryClient({
@@ -48,7 +49,8 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
         {/* Your app here */}
-        <IndexPage />
+        {/* <IndexPage /> */}
+        <MainMenuPage />
       </TRPCProvider>
     </QueryClientProvider >
   );
