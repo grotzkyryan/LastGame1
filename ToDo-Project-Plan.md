@@ -9,7 +9,7 @@
 **Add Read me to Stack**
 - [Done] Obtain **Gemini 2.0 API Key** *(Hans)
 
--  [In Progress] **A.I User Authentication** *(Carter, Zane)*
+-  [In Progress] **User Authentication** *(Carter, Zane)*
 -  [In Progress] **Implement working Gemini 2.0 integration in stack** *(Hans, Eh The Moo Htoo)*
 
 **Maybe**
