@@ -6,7 +6,9 @@
 - **Focus** Text box that works. Full A.I Client. Some sort of Authentication
 
 - [Done] **Finalize Stack** *(Carter, Zane)*
+
 **Add Read me to Stack**
+
 - [Done] Obtain **Gemini 2.0 API Key** *(Hans)
 
 -  [In Progress] **A.I User Authentication** *(Carter, Zane)*
