@@ -7,8 +7,9 @@ export default function IndexPage() {
 
   return (
     <div>
-      <h1 className="font-bold text-3xl bg-green-400">INDEX PAGE</h1>
-      {query.data}
+      <h1 className="font-bold text-3xl bg-green-400">INDEX PAGE styled with tailwind... no (dev-created) css!</h1>
+      <div className="btn">I am a daisyui button</div>
+      <div>{query.data}</div>
     </div>
   )
 }
