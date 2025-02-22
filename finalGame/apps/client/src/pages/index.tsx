@@ -7,7 +7,7 @@ export default function IndexPage() {
 
   return (
     <div>
-      <h1>INDEX PAGE</h1>
+      <h1 className="font-bold text-3xl bg-green-400">INDEX PAGE</h1>
       {query.data}
     </div>
   )
