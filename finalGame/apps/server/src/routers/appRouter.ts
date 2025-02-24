@@ -1,10 +1,11 @@
 // Import required dependencies
 import { t } from "../trpc"          // tRPC instance for type-safe API routes
 import { z } from "zod";            // Zod for runtime type validation
-import axios, { AxiosError } from "axios";          // HTTP client for making API requests
-import { env } from "../env";       // Environment variables
+import axios from "axios";          // HTTP client for making API requests
+import { env, loadEnv } from "../env";       // Environment variables
 import { TRPCError } from "@trpc/server"; // For throwing custom errors
 
+loadEnv();
 // Get API key from environment variables and construct the Gemini API endpoint
 const GEMINI_KEY = env.GEMINI_KEY;
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_KEY}`;
@@ -50,21 +51,13 @@ export const appRouter = t.router({
           throw new Error("No response generated");
         }
         
-        // Return the generated text in a structured format
-        return { response: generatedText };
-      } catch (error) {
-        // Log error to stderr and throw a user-friendly error
+        // Return the generated text
+        return generatedText;
+      } catch (error: unknown) {
+        // Log error to stderr
         process.stderr.write(`AI Request Failed: ${error}\n`);
         
-        // Check if it's an Axios error to safely access response data
-        if (axios.isAxiosError(error)) {
-          throw new TRPCError({
-            code: "INTERNAL_SERVER_ERROR",
-            message: error.response?.data?.error || "AI Request Failed",
-          });
-        }
-        
-        // Handle non-Axios errors
+        // Handle errors with a generic message
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: "AI Request Failed",
