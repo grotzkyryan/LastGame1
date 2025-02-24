@@ -19,6 +19,9 @@ export const appRouter = t.router({
   gameSettings: t.procedure.query(() => {
     return ""
   }),
+  gameHelp: t.procedure.query(() => {
+    return ""
+  }),
 
 })
 
