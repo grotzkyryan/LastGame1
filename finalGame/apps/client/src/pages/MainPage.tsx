@@ -1,12 +1,13 @@
-import { useTRPC } from "../utils/trpc";
-import { useQuery } from "@tanstack/react-query";
+import { Link } from 'react-router-dom';
+import { useTRPC } from '../utils/trpc';
+import { useQuery } from '@tanstack/react-query';
 
 export default function MainMenuPage() {
   const trpc = useTRPC();
   const query = useQuery(trpc.mainMenu.queryOptions());
 
-  // Destructure the data for easier access.
-  const { title, items } = query.data || { title: '', items: [] };
+  // Provide default values if query.data is undefined
+  const { title, items } = query.data ?? { title: "", items: [] };
 
   return (
     <div>
@@ -14,7 +15,7 @@ export default function MainMenuPage() {
       <ul>
         {items.map((item) => (
           <li key={item.path}>
-            <a href={item.path}>{item.label}</a>
+            <Link to={item.path}>{item.label}</Link>
           </li>
         ))}
       </ul>

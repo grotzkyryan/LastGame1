@@ -17,6 +17,22 @@ export const appRouter = t.router({
       ],
     };
   }),
+
+  mainGame: t.procedure.query(() => {
+    return ""
+  }),
+  loadMainGame: t.procedure.query(() => {
+    return "Got here"
+  }),
+
+  gameSettings: t.procedure.query(() => {
+    return "Got here"
+  }),
+
+  gameHelp: t.procedure.query(() => {
+    return "Got here"
+  })
+
 })
 
 export type AppRouter = typeof appRouter;
