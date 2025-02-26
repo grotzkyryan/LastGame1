@@ -1,9 +1,15 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createTRPCClient, httpBatchLink } from '@trpc/client';
 import { useState } from 'react';
-import { TRPCProvider, useTRPC } from './utils/trpc';
+import { TRPCProvider } from './utils/trpc';
 import type { AppRouter } from '../../server/src/routers/appRouter';
-import IndexPage from './pages';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import MainMenuPage from './pages/MainPage';
+import MainGamePage from './pages/MainGamePage';
+import MainGamePageLoaded from './pages/loadMainGame';
+import GameSettings from './pages/Settings';
+import GameHelpPage from './pages/Help';
+
 
 function makeQueryClient() {
   return new QueryClient({
@@ -47,10 +53,17 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
-        {/* Your app here */}
-        <IndexPage />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<MainMenuPage />} />
+            <Route path="/new_game" element={<MainGamePage />} />
+            <Route path="/load_game" element={<MainGamePageLoaded />} />
+            <Route path="/settings" element={<GameSettings />} />
+            <Route path="/help" element={<GameHelpPage />} />
+          </Routes>
+        </BrowserRouter>
       </TRPCProvider>
-    </QueryClientProvider >
+    </QueryClientProvider>
   );
 }
 

@@ -1,9 +1,14 @@
-// Import required dependencies
-import { t } from "../trpc"          // tRPC instance for type-safe API routes
-import { z } from "zod";            // Zod for runtime type validation
-import axios, { AxiosError } from "axios";          // HTTP client for making API requests
-import { env } from "../env";       // Environment variables
-import { TRPCError } from "@trpc/server"; // For throwing custom errors
+import { t } from "../trpc";
+import { z } from "zod";
+import { env, loadEnv } from "../env";
+import { TRPCError } from "@trpc/server";
+import { GoogleGenerativeAI } from "@google/generative-ai";
+
+loadEnv();
+
+const GEMINI_KEY = env.GEMINI_KEY;
+const genAI = new GoogleGenerativeAI(GEMINI_KEY);
+const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" }); // Or your desired model
 
 // Get API key from environment variables and construct the Gemini API endpoint
 const GEMINI_KEY = env.GEMINI_KEY;
@@ -22,60 +27,35 @@ interface GeminiResponse {
 
 // Define the tRPC router with its procedures
 export const appRouter = t.router({
-  // Procedure to generate AI responses using Gemini
   generateResponse: t.procedure
-    // Validate input using Zod schema
-    .input(z.object({prompt: z.string()}))
-    // Define the query handler
-    .query(async ({input}) => {
+    .input(z.object({ prompt: z.string() }))
+    .mutation(async ({ input }) => {
       try {
-        // Make POST request to Gemini API with proper typing
-        const response = await axios.post<GeminiResponse>(
-          GEMINI_API_URL,
-          {
-            // Format request body according to Gemini API specifications
-            contents: [{
-              parts: [{
-                text: input.prompt  // User's input prompt
-              }]
-            }]
-          }
-        );
-        
-        // Extract the generated text from the nested response structure
-        const generatedText = response.data.candidates[0]?.content.parts[0]?.text;
-        
-        // Throw error if no text was generated
-        if (!generatedText) {
-          throw new Error("No response generated");
-        }
-        
-        // Return the generated text in a structured format
-        return { response: generatedText };
-      } catch (error) {
-        // Log error to stderr and throw a user-friendly error
-        process.stderr.write(`AI Request Failed: ${error}\n`);
-        
-        // Check if it's an Axios error to safely access response data
-        if (axios.isAxiosError(error)) {
-          throw new TRPCError({
-            code: "INTERNAL_SERVER_ERROR",
-            message: error.response?.data?.error || "AI Request Failed",
-          });
-        }
-        
-        // Handle non-Axios errors
+        const result = await model.generateContent(input.prompt);
+        const response = result.response;
+        const text = response.text();
+        return text;
+      } catch (error: any) {
+        console.error("Gemini API Error:", error);
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: "AI Request Failed",
         });
       }
     }),
-  
-  // Simple test procedure that returns "Hi"
   sayHi: t.procedure.query(() => {
-    return "Hi"
+    return "Hi";
   }),
-})
+});
+
+export async function callGeminiFromRouter(prompt: string): Promise<string | null> {
+  try {
+    const result = await appRouter.createCaller({}).generateResponse({ prompt });
+    return result;
+  } catch (error: any) {
+    console.error("callGeminiFromRouter Error:", error);
+    return null;
+  }
+}
 
 export type AppRouter = typeof appRouter;
