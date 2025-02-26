@@ -9,6 +9,7 @@ import MainGamePage from './pages/MainGamePage';
 import MainGamePageLoaded from './pages/loadMainGame';
 import GameSettings from './pages/Settings';
 import GameHelpPage from './pages/Help';
+import IndexPage from './pages';
 
 
 function makeQueryClient() {
@@ -55,7 +56,8 @@ function App() {
       <TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<MainMenuPage />} />
+            <Route path ="/" element={<IndexPage />} />
+            <Route path="/main_menu" element={<MainMenuPage />} />
             <Route path="/new_game" element={<MainGamePage />} />
             <Route path="/load_game" element={<MainGamePageLoaded />} />
             <Route path="/settings" element={<GameSettings />} />
