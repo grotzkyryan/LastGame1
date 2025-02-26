@@ -24,7 +24,7 @@ export async function callGemini() {
   const response1 = await callGeminiFromRouter(prompt1);
   console.log("Test 1: Response:", response1);
 
-  const prompt2 = "Explain quantum physics in simple terms.";
+  const prompt2 = "Who is the best soccer player?";
   console.log(`\nTest 2: Prompt: "${prompt2}"`);
   const response2 = await callGeminiFromRouter(prompt2);
   console.log("Test 2: Response:", response2);
