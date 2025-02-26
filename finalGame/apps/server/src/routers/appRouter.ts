@@ -10,6 +10,22 @@ const GEMINI_KEY = env.GEMINI_KEY;
 const genAI = new GoogleGenerativeAI(GEMINI_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" }); // Or your desired model
 
+// Get API key from environment variables and construct the Gemini API endpoint
+const GEMINI_KEY = env.GEMINI_KEY;
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_KEY}`;
+
+// TypeScript interface defining the expected structure of Gemini API response
+interface GeminiResponse {
+  candidates: Array<{
+    content: {
+      parts: Array<{
+        text: string;  // The generated text response
+      }>;
+    };
+  }>;
+}
+
+// Define the tRPC router with its procedures
 export const appRouter = t.router({
   generateResponse: t.procedure
     .input(z.object({ prompt: z.string() }))
