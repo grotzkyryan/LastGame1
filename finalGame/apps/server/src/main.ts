@@ -11,11 +11,11 @@ const port = 3000;
 
 app.use("/api/trpc", createExpressMiddleware({ router: appRouter }));
 
-// async function runTests() {
-//   await callGemini(); // Await the async function
-// }
+async function runTests() {
+  await callGemini(); // Await the async function
+}
 
-// runTests();
+runTests();
 
 app.listen(port, () => {
   console.log(`listening on port ${port}`)

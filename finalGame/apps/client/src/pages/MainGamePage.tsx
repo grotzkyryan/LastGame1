@@ -1,10 +1,12 @@
 import { useTRPC } from "../utils/trpc";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
+import { useTheme } from "../ThemeContext"; // adjust path if needed
 
 export default function MainGamePage() {
   const trpc = useTRPC();
-  //const query = useQuery(trpc.mainGame.queryOptions());
+  const { theme } = useTheme();
+
   const [inputValue, setInputValue] = useState("");
   const [chatMessages, setChatMessages] = useState<string[]>([]);
 
@@ -13,54 +15,58 @@ export default function MainGamePage() {
   const handleSend = () => {
     if (inputValue.trim() !== "") {
       setChatMessages((prev) => [...prev, inputValue]);
-      // Call the mutate method with the prompt directly
-      mutation.mutate({ prompt: inputValue }, {
-        onSuccess: (data) => {
-          // Handle success, e.g., update chat messages with the response
-          setChatMessages((prev) => [...prev, data]);
-        },
-        onError: (error) => {
-          // Handle error
-          console.error("Error:", error);
-        },
-      });
+      mutation.mutate(
+        { prompt: inputValue },
+        {
+          onSuccess: (data) => {
+            setChatMessages((prev) => [...prev, data]);
+          },
+          onError: (error) => {
+            console.error("Error:", error);
+          },
+        }
+      );
       setInputValue("");
     }
   };
 
+  // Define classes based on theme
+  const containerClasses =
+    theme === "light" ? "bg-gray-50" : "bg-gray-900";
+  const cardBgClasses =
+    theme === "light" ? "bg-white" : "bg-gray-800";
+  const textColorClasses =
+    theme === "light" ? "text-gray-800" : "text-gray-200";
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
-      <div style={{ flex: 1, padding: "1rem" }}>
-        <h1>WOAH A TEXT BOX</h1>
-      </div>
-        <div
-          style={{
-            maxHeight: "200px",
-            overflowY: "auto",
-            marginBottom: "1rem",
-            border: "1px solid #ddd",
-            padding: "0.5rem",
-          }}
-        >
+    <div className={`flex flex-col h-screen ${containerClasses} p-4 transition-colors duration-300`}>
+      <div className="flex-1 p-4 overflow-auto">
+        <h1 className={`text-2xl font-bold text-center mb-4 ${textColorClasses}`}>
+          WOAH A TEXT BOX
+        </h1>
+        <div className={`max-h-60 overflow-y-auto mb-4 border rounded p-3 ${cardBgClasses} transition-colors duration-300`}>
           {chatMessages.map((msg, index) => (
-            <div key={index} style={{ margin: "0.5rem 0" }}>
+            <div key={index} className={`my-2 ${textColorClasses}`}>
               {msg}
             </div>
           ))}
         </div>
-        <div style={{ display: "flex" }}>
-          <input
-            type="text"
-            placeholder="Type your message..."
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            style={{ flex: 1, marginRight: "0.5rem", padding: "0.5rem" }}
-          />
-          <button onClick={handleSend} style={{ padding: "0.5rem 1rem" }}>
-            Send
-          </button>
-        </div>
-
+      </div>
+      <div className="flex">
+        <input
+          type="text"
+          placeholder="Type your message..."
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          className="flex-1 mr-2 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <button
+          onClick={handleSend}
+          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
+        >
+          Send
+        </button>
+      </div>
     </div>
   );
 }
