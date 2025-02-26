@@ -35,7 +35,7 @@
 | Date            | Time  | Topic |
 |----------------|------|-----------------------------------------------|
 | **Thu, Feb 20** | 8 P.M | Introductory Meeting | 
-| **Wed, Feb 26** | 9 P.M | Work Day -- Reserved Meeting room to colab
+| **Wed, Feb 26** | 9 A.M | Work Day -- Reserved Meeting room to colab
 | **Sun, Feb 23** | 8 P.M | Establish & Finalize Very Basic Prototype *(subject to change)*|
 
 **DO NOT PUSH API KEY TO GITLABS - KEY ON DISCORD**
