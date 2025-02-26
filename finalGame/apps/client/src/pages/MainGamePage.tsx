@@ -1,18 +1,29 @@
 import { useTRPC } from "../utils/trpc";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 
 export default function MainGamePage() {
   const trpc = useTRPC();
-  const query = useQuery(trpc.mainGame.queryOptions());
+  //const query = useQuery(trpc.mainGame.queryOptions());
   const [inputValue, setInputValue] = useState("");
   const [chatMessages, setChatMessages] = useState<string[]>([]);
 
+  const mutation = useMutation(trpc.generateResponse.mutationOptions());
+
   const handleSend = () => {
     if (inputValue.trim() !== "") {
-      // Append the user's message to the chat log
       setChatMessages((prev) => [...prev, inputValue]);
-      // Maybe call chatbot here? Not sure about how it works yet...
+      // Call the mutate method with the prompt directly
+      mutation.mutate({ prompt: inputValue }, {
+        onSuccess: (data) => {
+          // Handle success, e.g., update chat messages with the response
+          setChatMessages((prev) => [...prev, data]);
+        },
+        onError: (error) => {
+          // Handle error
+          console.error("Error:", error);
+        },
+      });
       setInputValue("");
     }
   };
@@ -21,7 +32,6 @@ export default function MainGamePage() {
     <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
       <div style={{ flex: 1, padding: "1rem" }}>
         <h1>WOAH A TEXT BOX</h1>
-        {query.data}
       </div>
         <div
           style={{
