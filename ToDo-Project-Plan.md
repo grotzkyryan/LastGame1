@@ -14,22 +14,20 @@
 
 
 **Maybe**
-- [ ] Discuss **Middleware?**
+- [ ] Explore the feasibility of partitioning storage buckets for each game with Prisma
 
 ## Front-End Team
 **Members:** Parker, Ryan, DJ
 
-- **Focus** Start making dynamic game pages (main menu, game screen)
+- **Focus** Start making dynamic game pages, and look decent
 
 -  [Done] **Basic Dymanic Game Pages** *(Parker, Ryan, DJ)*
 -  [In Progress] **Enhance the CSS and design of the Game Pages** *(Parker, Ryan, DJ)*
 -  [In Progress] **Intregrate starting values (ex. character names) in the database** *(Parker, Ryan, DJ)*
--  [] **React Components?** *(TBD)*
-
-
 
 **Maybe**
-- [ ] Discuss **Middleware?**
+
+-  [] **React Components?** *(TBD)*
 
 ## Meetings
 | Date            | Time  | Topic |
