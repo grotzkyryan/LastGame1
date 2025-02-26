@@ -9,7 +9,7 @@
 - [Done] Obtain **Gemini 2.0 API Key** *(Hans)
 - [Done] **Implement working Gemini 2.0 integration in stack** *(Eh The Moo Htoo)*
 - [In Progress] **User Authentication** *(Carter, Zane)*
-- [In Progress] ** Implement Prisma as game database ** *(Zane)*
+- [In Progress] **Implement Prisma as game database** *(Zane)*
 - [In Progress] ** Train Gemini 2.0  ** *(Eh the Moo Htoo)*
 
 
