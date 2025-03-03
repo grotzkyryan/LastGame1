@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTRPC } from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
 import { useTheme } from '../ThemeContext'; // adjust path as needed
@@ -8,11 +8,37 @@ export default function GameSettings() {
   const trpc = useTRPC();
   const { data, isLoading, isError } = useQuery(trpc.gameSettings.queryOptions());
 
-  // Define theme-based classes for container, card, and text
+  // Define theme-based classes
   const containerClasses = theme === 'light' ? 'bg-gray-100' : 'bg-gray-900';
   const cardClasses = theme === 'light' ? 'bg-white' : 'bg-gray-800';
   const textClasses = theme === 'light' ? 'text-gray-800' : 'text-gray-200';
   const labelClasses = theme === 'light' ? 'text-gray-700' : 'text-gray-300';
+
+  // Local state for settings
+  const [difficulty, setDifficulty] = useState('Easy');
+  const [volume, setVolume] = useState(50);
+
+  // On mount (or when query data loads), check localStorage first
+  useEffect(() => {
+    const storedDifficulty = localStorage.getItem('gameSettings-difficulty');
+    const storedVolume = localStorage.getItem('gameSettings-volume');
+
+    if (storedDifficulty) {
+      setDifficulty(storedDifficulty);
+    }
+
+    if (storedVolume) {
+      setVolume(Number(storedVolume));
+    } 
+  }, [data]);
+
+  // Save changes to localStorage when the button is clicked
+  const handleSave = () => {
+    localStorage.setItem('gameSettings-difficulty', difficulty);
+    localStorage.setItem('gameSettings-volume', volume.toString());
+    // Optionally, store the theme as well if needed:
+    localStorage.setItem('gameSettings-theme', theme);
+  };
 
   if (isLoading) {
     return (
@@ -42,11 +68,13 @@ export default function GameSettings() {
             </label>
             <select
               id="difficulty"
+              value={difficulty}
+              onChange={(e) => setDifficulty(e.target.value)}
               className="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option>Easy</option>
-              <option>Medium</option>
-              <option>Hard</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
             </select>
           </div>
           {/* Volume Slider */}
@@ -59,8 +87,11 @@ export default function GameSettings() {
               type="range"
               min="0"
               max="100"
+              value={volume}
+              onChange={(e) => setVolume(Number(e.target.value))}
               className="w-full"
             />
+            <p className={`${textClasses}`}>Volume: {volume}</p>
           </div>
           {/* Theme Selection */}
           <div>
@@ -90,13 +121,12 @@ export default function GameSettings() {
           </div>
           {/* Save Button */}
           <div>
-            <button className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600 transition-colors">
+            <button 
+              onClick={handleSave}
+              className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600 transition-colors"
+            >
               Save Settings
             </button>
-          </div>
-          {/* Debug Info / Placeholder Data */}
-          <div className="mt-4 p-2 border border-dashed border-gray-300 rounded text-sm text-gray-600">
-            <pre>{JSON.stringify(data, null, 2)}</pre>
           </div>
         </div>
       </div>

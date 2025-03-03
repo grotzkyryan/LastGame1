@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useTRPC } from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
+import myLogo from "../assets/LastGameLogo.png"; // Use default import
 
 export default function IndexPage() {
   const trpc = useTRPC();
@@ -13,8 +14,14 @@ export default function IndexPage() {
     <div className="min-h-screen bg-base-200 flex items-center justify-center p-4">
       <div className="card w-96 bg-base-100 shadow-xl">
         <div className="card-body">
+
+        <img
+            src={myLogo}
+            alt="Logo"
+            className="w-24 h-24 mx-auto mb-4" // Adjust size and margins as needed
+          />
           <h1 className="text-3xl font-bold text-center mb-6">
-            Welcome to Our App
+            Welcome to Last Game
           </h1>
           <div className="form-control mb-4">
             <label className="label">
@@ -45,11 +52,6 @@ export default function IndexPage() {
               Go to Main Menu
             </Link>
           </div>
-          {query.data && (
-            <div className="text-center mt-4 text-sm text-gray-600">
-              {query.data}
-            </div>
-          )}
         </div>
       </div>
     </div>
