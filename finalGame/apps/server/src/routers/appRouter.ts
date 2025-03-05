@@ -1,9 +1,18 @@
+<<<<<<< HEAD
 // Importing required libraries and modules
 import { t } from "../trpc"; // TRPC for type-safe APIs
 import { z } from "zod"; // Zod for schema validation
 import { env, loadEnv } from "../env"; // Environment variables
 import { TRPCError } from "@trpc/server"; // Error handling for TRPC
 import { GoogleGenerativeAI } from "@google/generative-ai"; // Google Generative AI SDK
+=======
+import { t } from "../trpc";
+import { z } from "zod";
+import { env, loadEnv } from "../env";
+import { TRPCError } from "@trpc/server";
+import { GoogleGenerativeAI } from "@google/generative-ai";
+import prisma from "../../lib/prisma";
+>>>>>>> origin/master
 
 // Load environment variables
 loadEnv(); 
@@ -36,6 +45,32 @@ export const appRouter = t.router({
         });
       }
     }),
+<<<<<<< HEAD
+=======
+  sayHi: t.procedure.query(() => {
+    return "Hi";
+  }),
+  getUsers: t.procedure.query(async () => {
+    return await prisma.user.findMany();
+  }),
+  makeUser: t.procedure
+    .input(
+      z.object({
+        username: z.string(),
+        email: z.string().email(),
+        password: z.string(),
+      }),
+    )
+    .mutation(async ({ input }) => {
+      await prisma.user.create({
+        data: {
+          username: input.username,
+          email: input.email,
+          password: input.password,
+        },
+      });
+    }),
+>>>>>>> origin/master
 });
 
 // Function to call the Gemini model from the router, used mainly for testing
@@ -54,6 +89,10 @@ export async function callGeminiFromRouter(prompt: string): Promise<string | nul
   }
 }
 
+<<<<<<< HEAD
 // Type definition for AppRouter
 // This type definition is used to define the shape of the appRouter
 export type AppRouter = typeof appRouter;
+=======
+export type AppRouter = typeof appRouter;
+>>>>>>> origin/master

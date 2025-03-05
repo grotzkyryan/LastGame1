@@ -71,4 +71,8 @@ export async function callGemini() {
   console.log("Test 1: Response:", response2);
 
   console.log("\nStatic Gemini API tests completed.");
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/master
