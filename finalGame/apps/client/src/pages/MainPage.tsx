@@ -12,7 +12,7 @@ export default function MainMenuPage() {
   const mainMenuData = {
     title: "Last Game",
     items: [
-      { label: "New Game", path: "/new_game" },
+      { label: "New Game", path: "/create_campaign" },
       { label: "Load Game", path: "/load_game" },
       { label: "Settings", path: "/settings" },
       { label: "Help", path: "/help" },

@@ -11,6 +11,8 @@ import GameSettings from './pages/Settings';
 import GameHelpPage from './pages/Help';
 import IndexPage from './pages';
 import { ThemeProvider } from './ThemeContext'; // Adjust the import path as needed
+import CreateAccountPage from './pages/createAccount';
+import CreateCampaignPage from './pages/createCampaign';
 
 function makeQueryClient() {
   return new QueryClient({
@@ -60,6 +62,8 @@ function App() {
               <Route path="/load_game" element={<MainGamePageLoaded />} />
               <Route path="/settings" element={<GameSettings />} />
               <Route path="/help" element={<GameHelpPage />} />
+              <Route path="/create_account" element={<CreateAccountPage />} />
+              <Route path="/create_campaign" element={<CreateCampaignPage />} />
             </Routes>
           </BrowserRouter>
         </ThemeProvider>

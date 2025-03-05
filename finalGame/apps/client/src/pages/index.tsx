@@ -47,6 +47,11 @@ export default function IndexPage() {
               className="input input-bordered"
             />
           </div>
+          <div className="mt-4 text-center underline ${textClasses}}">
+            <Link to="/create_account">
+              Don't have an account? Create an account
+            </Link>
+          </div>
           <div className="card-actions justify-center">
             <Link to="/main_menu" className="btn btn-primary w-full">
               Go to Main Menu
