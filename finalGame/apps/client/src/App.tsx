@@ -9,7 +9,10 @@ import MainGamePage from './pages/MainGamePage';
 import MainGamePageLoaded from './pages/loadMainGame';
 import GameSettings from './pages/Settings';
 import GameHelpPage from './pages/Help';
-
+import IndexPage from './pages';
+import { ThemeProvider } from './ThemeContext'; // Adjust the import path as needed
+import CreateAccountPage from './pages/createAccount';
+import CreateCampaignPage from './pages/createCampaign';
 
 function makeQueryClient() {
   return new QueryClient({
@@ -30,9 +33,6 @@ function getQueryClient() {
     return makeQueryClient();
   } else {
     // Browser: make a new query client if we don't already have one
-    // This is very important, so we don't re-make a new client if React
-    // suspends during the initial render. This may not be needed if we
-    // have a suspense boundary BELOW the creation of the query client
     if (!browserQueryClient) browserQueryClient = makeQueryClient();
     return browserQueryClient;
   }
@@ -53,15 +53,20 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<MainMenuPage />} />
-            <Route path="/new_game" element={<MainGamePage />} />
-            <Route path="/load_game" element={<MainGamePageLoaded />} />
-            <Route path="/settings" element={<GameSettings />} />
-            <Route path="/help" element={<GameHelpPage />} />
-          </Routes>
-        </BrowserRouter>
+        <ThemeProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<IndexPage />} />
+              <Route path="/main_menu" element={<MainMenuPage />} />
+              <Route path="/new_game" element={<MainGamePage />} />
+              <Route path="/load_game" element={<MainGamePageLoaded />} />
+              <Route path="/settings" element={<GameSettings />} />
+              <Route path="/help" element={<GameHelpPage />} />
+              <Route path="/create_account" element={<CreateAccountPage />} />
+              <Route path="/create_campaign" element={<CreateCampaignPage />} />
+            </Routes>
+          </BrowserRouter>
+        </ThemeProvider>
       </TRPCProvider>
     </QueryClientProvider>
   );

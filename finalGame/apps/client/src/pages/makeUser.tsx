@@ -10,7 +10,7 @@ export default function MakeUser() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: { preventDefault: () => void; }) => {
     event.preventDefault();
     userMaker.mutate({
       username: username,
