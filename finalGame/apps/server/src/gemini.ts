@@ -36,6 +36,3 @@ export async function callGemini() {
 
   console.log("\nStatic Gemini API tests completed.");
 }
-
-
-
