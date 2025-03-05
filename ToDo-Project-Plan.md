@@ -6,34 +6,34 @@
 - **Focus** Text box that works. Full A.I Client. Some sort of Authentication
 
 - [Done] **Finalize Stack** *(Carter, Zane)*
-**Add Read me to Stack**
 - [Done] Obtain **Gemini 2.0 API Key** *(Hans)
+- [Done] **Implement working Gemini 2.0 integration in stack** *(Eh The Moo Htoo)*
+- [In Progress] **User Authentication** *(Carter, Zane)*
+- [In Progress] **Implement Prisma as game database** *(Zane)*
+- [In Progress] ** Train Gemini 2.0  ** *(Eh the Moo Htoo)*
 
--  [In Progress] **User Authentication** *(Carter, Zane)*
--  [In Progress] **Implement working Gemini 2.0 integration in stack** *(Hans, Eh The Moo Htoo)*
 
 **Maybe**
-- [ ] Define in Stack **Integration Points**
-- [ ] Discuss **Middleware?**
+- [ ] Explore the feasibility of partitioning storage buckets for each game with Prisma
 
 ## Front-End Team
 **Members:** Parker, Ryan, DJ
 
-- **Focus** Start making dynamic game pages (main menu, game screen)
+- **Focus** Start making dynamic game pages, and look decent
 
--  [] **Basic Dymanic Game Pages** *(Parker, Ryan, DJ)*
--  [] **React Components?** *(TBD)*
-
+-  [Done] **Basic Dymanic Game Pages** *(Parker, Ryan, DJ)*
+-  [In Progress] **Enhance the CSS and design of the Game Pages** *(Parker, Ryan, DJ)*
+-  [In Progress] **Intregrate starting values (ex. character names) in the database** *(Parker, Ryan, DJ)*
 
 **Maybe**
-- [ ] Discuss **Middleware?**
+
+-  [] **React Components?** *(TBD)*
 
 ## Meetings
 | Date            | Time  | Topic |
 |----------------|------|-----------------------------------------------|
 | **Thu, Feb 20** | 8 P.M | Introductory Meeting | 
-| **Sat, Feb 22** | 8 P.M | Front-End Team Discussion *(subject to change)* |
+| **Wed, Feb 26** | 9 A.M | Work Day -- Reserved Meeting room to colab
 | **Sun, Feb 23** | 8 P.M | Establish & Finalize Very Basic Prototype *(subject to change)*|
-
 
 **DO NOT PUSH API KEY TO GITLABS - KEY ON DISCORD**
