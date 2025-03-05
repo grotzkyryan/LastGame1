@@ -8,20 +8,10 @@ import { GoogleGenerativeAI } from "@google/generative-ai"; // Google Generative
 // Load environment variables
 loadEnv(); 
 
-// Initialize the Google Generative AI model with the GEMINI_KEY
-// Fetch GEMINI_KEY from environment variables
-const GEMINI_KEY = env.GEMINI_KEY; 
-// Create an instance of GoogleGenerativeAI
-const genAI = new GoogleGenerativeAI(GEMINI_KEY); 
-// Specify the model to use
-const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" }); 
+const GEMINI_KEY = env.GEMINI_KEY;
+const genAI = new GoogleGenerativeAI(GEMINI_KEY);
+const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" }); // Or your desired model
 
-
-
-
-
-// Define the appRouter with procedures
-// This router will handle incoming requests and return responses
 export const appRouter = t.router({
   // Procedure to generate a response based on a prompt
   generateResponse: t.procedure
