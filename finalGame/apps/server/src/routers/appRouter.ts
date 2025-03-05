@@ -3,6 +3,7 @@ import { z } from "zod";
 import { env, loadEnv } from "../env";
 import { TRPCError } from "@trpc/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import prisma from "../../lib/prisma";
 
 loadEnv();
 
@@ -46,6 +47,26 @@ export const appRouter = t.router({
   sayHi: t.procedure.query(() => {
     return "Hi";
   }),
+  getUsers: t.procedure.query(async () => {
+    return await prisma.user.findMany();
+  }),
+  makeUser: t.procedure
+    .input(
+      z.object({
+        username: z.string(),
+        email: z.string().email(),
+        password: z.string(),
+      }),
+    )
+    .mutation(async ({ input }) => {
+      await prisma.user.create({
+        data: {
+          username: input.username,
+          email: input.email,
+          password: input.password,
+        },
+      });
+    }),
 });
 
 export async function callGeminiFromRouter(prompt: string): Promise<string | null> {
