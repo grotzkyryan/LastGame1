@@ -1,21 +1,43 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useTRPC } from "../utils/trpc";
-import { useQuery } from "@tanstack/react-query";
 import myLogo from "../assets/LastGameLogo.png"; // Use default import
 
 export default function IndexPage() {
-  const trpc = useTRPC();
-  const query = useQuery(trpc.sayHi.queryOptions());
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const loginRes = await fetch("/api/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        username,
+        password,
+      }),
+    });
+
+    if (!loginRes.ok) {
+      const data = await loginRes.json();
+      console.error(data);
+      alert(data.message);
+
+      return;
+    }
+
+    // Navigate to the main menu after successful login.
+    navigate("/main_menu");
+  };
 
   return (
     <div className="min-h-screen bg-base-200 flex items-center justify-center p-4">
       <div className="card w-96 bg-base-100 shadow-xl">
-        <div className="card-body">
-
-        <img
+        <form onSubmit={handleSubmit} className="card-body">
+          <img
             src={myLogo}
             alt="Logo"
             className="w-24 h-24 mx-auto mb-4" // Adjust size and margins as needed
@@ -53,11 +75,11 @@ export default function IndexPage() {
             </Link>
           </div>
           <div className="card-actions justify-center">
-            <Link to="/main_menu" className="btn btn-primary w-full">
-              Go to Main Menu
-            </Link>
+            <button type="submit" className="btn btn-primary w-full">
+              Login
+            </button>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   );

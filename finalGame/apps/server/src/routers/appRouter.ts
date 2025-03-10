@@ -1,9 +1,9 @@
-import { t } from "../trpc";
+import { publicProcedure, t } from "../trpc";
 import { z } from "zod";
 import { env, loadEnv } from "../env";
 import { TRPCError } from "@trpc/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import prisma from "../../lib/prisma";
+import prisma from "../lib/prisma";
 
 loadEnv();
 
@@ -18,7 +18,7 @@ interface GeminiResponse {
   candidates: Array<{
     content: {
       parts: Array<{
-        text: string;  // The generated text response
+        text: string; // The generated text response
       }>;
     };
   }>;
@@ -26,7 +26,7 @@ interface GeminiResponse {
 
 // Define the tRPC router with its procedures
 export const appRouter = t.router({
-  generateResponse: t.procedure
+  generateResponse: publicProcedure
     .input(z.object({ prompt: z.string() }))
     .mutation(async ({ input }) => {
       try {
@@ -42,29 +42,32 @@ export const appRouter = t.router({
         });
       }
     }),
-  sayHi: t.procedure.query(() => {
+  sayHi: publicProcedure.query(() => {
     return "Hi";
   }),
-  gameSettings: t.procedure.query(() => {
+  gameSettings: publicProcedure.query(() => {
     return "";
   }),
-  gameHelp: t.procedure.query(() => {
+  gameHelp: publicProcedure.query(() => {
     return "";
   }),
-  loadMainGame: t.procedure.query(() => {
+  loadMainGame: publicProcedure.query(() => {
     return "";
   }),
 
-  getUsers: t.procedure.query(async () => {
+  getUsers: publicProcedure.query(async () => {
     return await prisma.user.findMany();
   }),
-  makeUser: t.procedure
+  getCurrentUser: publicProcedure.query(({ ctx }) => {
+    return ctx.user;
+  }),
+  makeUser: publicProcedure
     .input(
       z.object({
         username: z.string(),
         email: z.string().email(),
         password: z.string(),
-      }),
+      })
     )
     .mutation(async ({ input }) => {
       await prisma.user.create({
@@ -77,9 +80,13 @@ export const appRouter = t.router({
     }),
 });
 
-export async function callGeminiFromRouter(prompt: string): Promise<string | null> {
+export async function callGeminiFromRouter(
+  prompt: string
+): Promise<string | null> {
   try {
-    const result = await appRouter.createCaller({}).generateResponse({ prompt });
+    const result = await appRouter
+      .createCaller({})
+      .generateResponse({ prompt });
     return result;
   } catch (error: any) {
     console.error("callGeminiFromRouter Error:", error);
