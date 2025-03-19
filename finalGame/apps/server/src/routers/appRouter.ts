@@ -1,12 +1,12 @@
 /**
  * - Added a lazy-loading function `loadGeminiClient()` to dynamically import
- * 
+ *
  *   the `@google/generative-ai` library on demand.
- * 
+ *
  * - This defers loading the AI client until the first actual use in `generateResponse` (or `callGeminiFromRouter`).
- * 
+ *
  * - Retained existing logic and procedures without altering overall application flow.
- * 
+ *
  * - This approach helps reduce initial memory usage if AI calls are not frequent.
  */
 
@@ -17,17 +17,20 @@ import { TRPCError } from "@trpc/server";
 import prisma from "../lib/prisma";
 import type { GoogleGenerativeAI } from "@google/generative-ai";
 
-loadEnv(); 
+loadEnv();
 
 let genAIInstance: GoogleGenerativeAI | null = null;
-let geminiModel: ReturnType<GoogleGenerativeAI["getGenerativeModel"]> | null = null;
+let geminiModel: ReturnType<GoogleGenerativeAI["getGenerativeModel"]> | null =
+  null;
 
 /*** Lazy-load the GoogleGenerativeAI library on-demand. This prevents loading heavy dependencies when they're not needed. */
 async function loadGeminiClient() {
   if (!genAIInstance || !geminiModel) {
     const { GoogleGenerativeAI } = await import("@google/generative-ai");
     genAIInstance = new GoogleGenerativeAI(env.GEMINI_KEY);
-    geminiModel = genAIInstance.getGenerativeModel({ model: "gemini-2.0-flash" });
+    geminiModel = genAIInstance.getGenerativeModel({
+      model: "gemini-2.0-flash",
+    });
   }
 }
 
@@ -51,9 +54,6 @@ export const appRouter = t.router({
         });
       }
     }),
-  sayHi: publicProcedure.query(() => {
-    return "Hi";
-  }),
 
   gameSettings: publicProcedure.query(() => {
     return "";
@@ -81,7 +81,7 @@ export const appRouter = t.router({
         username: z.string(),
         email: z.string().email(),
         password: z.string(),
-      })
+      }),
     )
     .mutation(async ({ input }) => {
       await prisma.user.create({
@@ -94,10 +94,12 @@ export const appRouter = t.router({
     }),
 });
 /** Helper function if you want to call Gemini for other place --> Also uses the lazy-load approach.
- * 
+ *
  * Leaving this here if we want to use it for other game features. HG
  */
-export async function callGeminiFromRouter(prompt: string): Promise<string | null> {
+export async function callGeminiFromRouter(
+  prompt: string,
+): Promise<string | null> {
   try {
     await loadGeminiClient(); // Ensure AI client is loaded
     return await appRouter.createCaller({}).generateResponse({ prompt });
