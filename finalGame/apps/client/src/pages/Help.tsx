@@ -13,21 +13,7 @@ export default function GameHelpPage() {
   const cardClasses = theme === 'light' ? 'bg-white' : 'bg-gray-800';
   const textClasses = theme === 'light' ? 'text-gray-800' : 'text-gray-200';
 
-  if (isLoading) {
-    return (
-      <div className={`${containerClasses} min-h-screen flex items-center justify-center transition-colors duration-300`}>
-        <p className={`text-xl ${textClasses}`}>Loading help...</p>
-      </div>
-    );
-  }
 
-  if (isError) {
-    return (
-      <div className={`${containerClasses} min-h-screen flex items-center justify-center transition-colors duration-300`}>
-        <p className="text-xl text-red-500">Error loading help.</p>
-      </div>
-    );
-  }
 
   return (
     <div className={`${containerClasses} min-h-screen flex items-center justify-center p-4 transition-colors duration-300`}>

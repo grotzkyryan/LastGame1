@@ -1,2 +1,22 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+
+@keyframes scrollPageJump {
+    0% {
+      transform: translateY(0);
+    }
+    90% {
+      transform: translateY(100vh);
+    }
+    /* Jump instantly to above the viewport */
+    90.1% {
+      transform: translateY(-100vh);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  
+  
+  

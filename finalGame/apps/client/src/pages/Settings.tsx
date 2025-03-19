@@ -40,21 +40,7 @@ export default function GameSettings() {
     localStorage.setItem('gameSettings-theme', theme);
   };
 
-  if (isLoading) {
-    return (
-      <div className={`${containerClasses} min-h-screen flex items-center justify-center transition-colors duration-300`}>
-        <p className={`text-xl ${textClasses}`}>Loading settings...</p>
-      </div>
-    );
-  }
 
-  if (isError) {
-    return (
-      <div className={`${containerClasses} min-h-screen flex items-center justify-center transition-colors duration-300`}>
-        <p className="text-xl text-red-500">Error loading settings.</p>
-      </div>
-    );
-  }
 
   return (
     <div className={`${containerClasses} min-h-screen flex items-center justify-center p-4 transition-colors duration-300`}>
