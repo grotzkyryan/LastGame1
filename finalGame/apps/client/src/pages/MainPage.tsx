@@ -21,7 +21,7 @@ export default function MainMenuPage() {
   };
 
   return (
-    <div className={`min-h-screen ${containerClasses} flex items-center justify-center p-4 transition-colors duration-300`}>
+    <div className={`min-h-screen ${containerClasses} flex items-center justify-center border-9 border-yellow-500 transition-colors duration-300`}>
       {/* Wrap image and card in a vertical flex container */}
       <div className="flex flex-col items-center">
         <img
