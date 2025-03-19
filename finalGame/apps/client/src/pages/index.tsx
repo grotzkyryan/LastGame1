@@ -741,7 +741,7 @@ m-895 -1883 c0 -2 -8 -10 -17 -17 -16 -13 -17 -12 -4 4 13 16 21 21 21 13z"/>
 
 
       {/* Content container (stack above the frame) */}
-      <div className="relative z-10 w-full max-w-md p-8">
+      <div className="relative z-10 w-full max-w-md p-8 relative z-10 w-full max-w-md p-8 border-2 border-yellow-300 rounded-md">
         {/* Logo at the top (optional) */}
         <div className="flex justify-center mb-4">
           <img
