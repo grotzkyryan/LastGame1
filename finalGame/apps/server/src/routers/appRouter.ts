@@ -132,18 +132,17 @@ export const appRouter = t.router({
 
   //Campaign handlers
   makeCampaign: protectedProcedure
-  .input(z.object({ character: z.string(), setting: z.string() }))
-  .mutation(async ({ ctx, input }) => {
-    const user = ctx.user;
-    await prisma.campaign.create({
-      data: {
-        character: input.character,
-        setting: input.setting,
-        userId: user.id,
-      },
-    });
-  }),
-
+    .input(z.object({ character: z.string(), setting: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      const user = ctx.user;
+      await prisma.campaign.create({
+        data: {
+          character: input.character,
+          setting: input.setting,
+          userId: user.id,
+        },
+      });
+    }),
 });
 /** Helper function if you want to call Gemini for other place --> Also uses the lazy-load approach.
  *
