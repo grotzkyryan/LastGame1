@@ -2,6 +2,7 @@ import { useTRPC } from "../utils/trpc";
 import { useMutation } from "@tanstack/react-query";
 import { useState, useRef, useEffect } from "react";
 import { useTheme } from "../ThemeContext"; // adjust path if needed
+import NavDrawer from "../components/NavDrawer";
 
 // Define a type for chat messages
 interface ChatMessage {
@@ -92,6 +93,7 @@ export default function MainGamePage() {
 
   return (
     <div className={`flex flex-col h-screen ${containerClasses} p-4 transition-colors duration-300`}>
+      <NavDrawer />
       <div className="flex-1 p-4 overflow-auto">
         {/* Chat container with auto-scroll */}
         <div

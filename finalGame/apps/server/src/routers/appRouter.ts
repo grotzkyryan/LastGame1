@@ -1,27 +1,45 @@
-import { t } from "../trpc";
+/**
+ * - Added a lazy-loading function `loadGeminiClient()` to dynamically import
+ * 
+ *   the `@google/generative-ai` library on demand.
+ * 
+ * - This defers loading the AI client until the first actual use in `generateResponse` (or `callGeminiFromRouter`).
+ * 
+ * - Retained existing logic and procedures without altering overall application flow.
+ * 
+ * - This approach helps reduce initial memory usage if AI calls are not frequent.
+ */
+
+import { publicProcedure, t } from "../trpc";
 import { z } from "zod";
 import { env, loadEnv } from "../env";
 import { TRPCError } from "@trpc/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
-import prisma from "../../lib/prisma";
+import prisma from "../lib/prisma";
+import type { GoogleGenerativeAI } from "@google/generative-ai";
 
-loadEnv();
+loadEnv(); 
 
-const GEMINI_KEY = env.GEMINI_KEY;
-const genAI = new GoogleGenerativeAI(GEMINI_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" }); // Or your desired model
+let genAIInstance: GoogleGenerativeAI | null = null;
+let geminiModel: ReturnType<GoogleGenerativeAI["getGenerativeModel"]> | null = null;
 
-// Get API key from environment variables and construct the Gemini API endpoint
+/*** Lazy-load the GoogleGenerativeAI library on-demand. This prevents loading heavy dependencies when they're not needed. */
+async function loadGeminiClient() {
+  if (!genAIInstance || !geminiModel) {
+    const { GoogleGenerativeAI } = await import("@google/generative-ai");
+    genAIInstance = new GoogleGenerativeAI(env.GEMINI_KEY);
+    geminiModel = genAIInstance.getGenerativeModel({ model: "gemini-2.0-flash" });
+  }
+}
 
-
-
-// Define the tRPC router with its procedures
 export const appRouter = t.router({
-  generateResponse: t.procedure
+  // Example of a route that uses lazy-loading for AI usage
+  generateResponse: publicProcedure
     .input(z.object({ prompt: z.string() }))
     .mutation(async ({ input }) => {
       try {
-        const result = await model.generateContent(input.prompt);
+        await loadGeminiClient();
+        // Once loaded, reuse geminiModel for subsequent requests
+        const result = await geminiModel!.generateContent(input.prompt);
         const response = result.response;
         const text = response.text();
         return text;
@@ -33,29 +51,37 @@ export const appRouter = t.router({
         });
       }
     }),
-  sayHi: t.procedure.query(() => {
+  sayHi: publicProcedure.query(() => {
     return "Hi";
   }),
-  gameSettings: t.procedure.query(() => {
-    return "";
-  }),
-  gameHelp: t.procedure.query(() => {
-    return "";
-  }),
-  loadMainGame: t.procedure.query(() => {
+
+  gameSettings: publicProcedure.query(() => {
     return "";
   }),
 
-  getUsers: t.procedure.query(async () => {
+  gameHelp: publicProcedure.query(() => {
+    return "";
+  }),
+
+  loadMainGame: publicProcedure.query(() => {
+    return "";
+  }),
+
+  getUsers: publicProcedure.query(async () => {
     return await prisma.user.findMany();
   }),
-  makeUser: t.procedure
+
+  getCurrentUser: publicProcedure.query(({ ctx }) => {
+    return ctx.user;
+  }),
+
+  makeUser: publicProcedure
     .input(
       z.object({
         username: z.string(),
         email: z.string().email(),
         password: z.string(),
-      }),
+      })
     )
     .mutation(async ({ input }) => {
       await prisma.user.create({
@@ -67,15 +93,17 @@ export const appRouter = t.router({
       });
     }),
 });
-
+/** Helper function if you want to call Gemini for other place --> Also uses the lazy-load approach.
+ * 
+ * Leaving this here if we want to use it for other game features. HG
+ */
 export async function callGeminiFromRouter(prompt: string): Promise<string | null> {
   try {
-    const result = await appRouter.createCaller({}).generateResponse({ prompt });
-    return result;
+    await loadGeminiClient(); // Ensure AI client is loaded
+    return await appRouter.createCaller({}).generateResponse({ prompt });
   } catch (error: any) {
     console.error("callGeminiFromRouter Error:", error);
     return null;
   }
 }
-
 export type AppRouter = typeof appRouter;

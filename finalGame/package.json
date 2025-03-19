@@ -16,8 +16,5 @@
   ],
   "devDependencies": {
     "concurrently": "^9.1.2"
-  },
-  "dependencies": {
-    "@trpc/client": "^10.45.2"
   }
 }

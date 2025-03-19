@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useTRPC } from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
@@ -7,10 +7,35 @@ import { useQuery } from "@tanstack/react-query";
 import myLogo from "../assets/LastGameLogo.png"; 
 
 export default function IndexPage() {
-  const trpc = useTRPC();
-  const query = useQuery(trpc.sayHi.queryOptions());
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const loginRes = await fetch("/api/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        username,
+        password,
+      }),
+    });
+
+    if (!loginRes.ok) {
+      const data = await loginRes.json();
+      console.error(data);
+      alert(data.message);
+
+      return;
+    }
+
+    // Navigate to the main menu after successful login.
+    navigate("/main_menu");
+  };
 
   return (
     <div className="relative min-h-screen bg-black flex items-center justify-center">
