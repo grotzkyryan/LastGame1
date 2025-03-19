@@ -1,6 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
 import { useTheme } from '../ThemeContext';
-import { useNavigate } from 'react-router-dom';
 import { useTRPC } from '../utils/trpc';
 import { useState } from 'react';
 
@@ -28,7 +27,7 @@ export default function CreateCampaignPage() {
 
   return (
     <div className={`${containerClasses} min-h-screen flex items-center justify-center p-4 transition-colors duration-300`}>
-      <div className={`${cardClasses} rounded-lg shadow-lg p-8 w-full max-w-md transition-colors duration-300 text-center`}>
+      <div className={`${cardClasses} rounded-lg shadow p-8 w-full max-w-md transition-colors duration-300 text-center`}>
         <h1 className={`text-3xl font-bold mb-6 ${textClasses}`}>
           Create Campaign
         </h1>

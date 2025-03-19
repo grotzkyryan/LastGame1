@@ -141,7 +141,7 @@ export const appRouter = t.router({
           setting: input.setting,
           userId: user.id,
         },
-      }),
+      });
     }),
 });
 /** Helper function if you want to call Gemini for other place --> Also uses the lazy-load approach.
