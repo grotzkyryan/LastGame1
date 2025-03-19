@@ -1,19 +1,29 @@
-import { Link } from "react-router-dom";
+import { useMutation } from '@tanstack/react-query';
 import { useTheme } from '../ThemeContext';
 import { useNavigate } from 'react-router-dom';
+import { useTRPC } from '../utils/trpc';
+import { useState } from 'react';
 
 export default function CreateCampaignPage() {
   const { theme } = useTheme();
-  const navigate = useNavigate();
+  const trpc = useTRPC();
+  const campaignMaker = useMutation(trpc.makeCampaign.mutationOptions());
+
+  const [setting, setSetting] = useState("");
+  const [character, setCharacter] = useState("");
+
 
   // Theme-based classes
   const containerClasses = theme === 'light' ? 'bg-gray-100' : 'bg-gray-900';
   const cardClasses = theme === 'light' ? 'bg-white' : 'bg-gray-800';
   const textClasses = theme === 'light' ? 'text-gray-800' : 'text-gray-200';
 
-  const handleCreateCampaign = () => {
-    // Your campaign creation logic goes here.
-    console.log('Campaign created!');
+  const handleSubmit = async (event: { preventDefault: () => void; }) => {
+    event.preventDefault();
+    campaignMaker.mutate({
+      setting: setting,
+      character: character,
+      });
   };
 
   return (
@@ -22,12 +32,23 @@ export default function CreateCampaignPage() {
         <h1 className={`text-3xl font-bold mb-6 ${textClasses}`}>
           Create Campaign
         </h1>
-        <Link 
-          to="/new_game"
-          onClick={handleCreateCampaign}
-          className="w-full py-2 px-4 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors duration-300">
-          Create Campaign
-        </Link>
+        <form onSubmit={handleSubmit}>
+          <fieldset className="fieldset w-xs bg-base-200 border border-base-300 p-4 rounded-box">
+            <legend className="fieldset-legend">Campaign Details</legend>
+            
+            <label className="fieldset-label">Setting / Locale</label>
+            <input type="text" className="input" placeholder="Setting / Locale" id="setting"
+            value={setting}
+            onChange={(e) => setSetting(e.target.value)}
+            />
+            
+            <label className="fieldset-label">Who are you?</label>
+            <input type="text" className="input" placeholder="Main Character" id="character"
+            value={character}
+            onChange={(e) => setCharacter(e.target.value)}/>
+            <button type="submit" className="btn btn-accent mt-4">Create Campaign</button>
+          </fieldset>
+        </form>
       </div>
     </div>
   );
