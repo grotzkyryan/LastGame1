@@ -10,7 +10,7 @@
  * - This approach helps reduce initial memory usage if AI calls are not frequent.
  */
 
-import { publicProcedure, t } from "../trpc";
+import { protectedProcedure, publicProcedure, t } from "../trpc";
 import { z } from "zod";
 import { env, loadEnv } from "../env";
 import { TRPCError } from "@trpc/server";
@@ -75,22 +75,18 @@ export const appRouter = t.router({
     return ctx.user;
   }),
 
-  makeUser: publicProcedure
-    .input(
-      z.object({
-        username: z.string(),
-        email: z.string().email(),
-        password: z.string(),
-      }),
-    )
-    .mutation(async ({ input }) => {
-      await prisma.user.create({
+  //Campaign handlers
+  makeCampaign: protectedProcedure
+    .input(z.object({ character: z.string(), setting: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      const user = ctx.user;
+      await prisma.campaign.create({
         data: {
-          username: input.username,
-          email: input.email,
-          password: input.password,
+          character: input.character,
+          setting: input.setting,
+          userId: user.id,
         },
-      });
+      }),
     }),
 });
 /** Helper function if you want to call Gemini for other place --> Also uses the lazy-load approach.
