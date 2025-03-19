@@ -97,7 +97,9 @@ export const appRouter = t.router({
       `;
 
         // Once loaded, reuse geminiModel for subsequent requests
-        const result = await geminiModel!.generateContent(strictInstructions + "\n\n" + input.prompt);
+        const result = await geminiModel!.generateContent(
+          strictInstructions + "\n\n" + input.prompt,
+        );
         const response = result.response;
         const text = response.text();
         return text;
@@ -135,6 +137,13 @@ export const appRouter = t.router({
     .input(z.object({ character: z.string(), setting: z.string() }))
     .mutation(async ({ ctx, input }) => {
       const user = ctx.user;
+      if (!ctx.user) {
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "User not authenticated",
+        });
+      }
+      console.log("Authenticated user:", ctx.user);
       await prisma.campaign.create({
         data: {
           character: input.character,
