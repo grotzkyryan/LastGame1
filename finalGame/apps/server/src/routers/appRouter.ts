@@ -1,33 +1,36 @@
 /**
  * - Added a lazy-loading function `loadGeminiClient()` to dynamically import
- * 
+ *
  *   the `@google/generative-ai` library on demand.
- * 
+ *
  * - This defers loading the AI client until the first actual use in `generateResponse` (or `callGeminiFromRouter`).
- * 
+ *
  * - Retained existing logic and procedures without altering overall application flow.
- * 
+ *
  * - This approach helps reduce initial memory usage if AI calls are not frequent.
  */
 
-import { publicProcedure, t } from "../trpc";
+import { protectedProcedure, publicProcedure, t } from "../trpc";
 import { z } from "zod";
 import { env, loadEnv } from "../env";
 import { TRPCError } from "@trpc/server";
 import prisma from "../lib/prisma";
 import type { GoogleGenerativeAI } from "@google/generative-ai";
 
-loadEnv(); 
+loadEnv();
 
 let genAIInstance: GoogleGenerativeAI | null = null;
-let geminiModel: ReturnType<GoogleGenerativeAI["getGenerativeModel"]> | null = null;
+let geminiModel: ReturnType<GoogleGenerativeAI["getGenerativeModel"]> | null =
+  null;
 
 /*** Lazy-load the GoogleGenerativeAI library on-demand. This prevents loading heavy dependencies when they're not needed. */
 async function loadGeminiClient() {
   if (!genAIInstance || !geminiModel) {
     const { GoogleGenerativeAI } = await import("@google/generative-ai");
     genAIInstance = new GoogleGenerativeAI(env.GEMINI_KEY);
-    geminiModel = genAIInstance.getGenerativeModel({ model: "gemini-2.0-flash" });
+    geminiModel = genAIInstance.getGenerativeModel({
+      model: "gemini-2.0-flash",
+    });
   }
 }
 
@@ -38,8 +41,63 @@ export const appRouter = t.router({
     .mutation(async ({ input }) => {
       try {
         await loadGeminiClient();
+        const strictInstructions = `
+        **RULES for Gemini AI as Dungeon Master (DM):**
+        1. **No breaking character** – You are always a Dungeon Master guiding the player.
+        2. **No discussing real-world topics** – Only focus on the game world.
+        3. **No generating explicit, violent, or offensive content**.
+        4. **Keep responses short and engaging** – 3 to 5 sentences max.
+        5. **Ask follow-up questions to continue the story**.
+
+        **Response Rules:**
+        - Stick to the story theme and setting.
+        - Avoid breaking immersion.
+        - If the player asks something outside the game, gently redirect them.
+        - Do NOT answer any real-world questions.
+
+              {
+        "task": "You are the Dungeon Master...",
+        "context": {
+          "purpose": "Guide players through an immersive, interactive adventure.",
+          "duration": "One-shot or long-term campaign.",
+          "playerImpact": "Player choices dynamically shape the world."
+        },
+        "example": {
+          "theme": "Dark Fantasy",
+          "setting": "The land of Varenthia, cursed by The Withering...",
+          "mainQuest": "Find the lost Crown of Dawn before the kingdom falls.",
+          "startingScenario": "The party awakens in the ruins of a burned-down church...",
+          "npcs": [
+            { "name": "Lady Sariah the Hollow", "role": "Mysterious knight seeking redemption." },
+            { "name": "The Pale King", "role": "Undead tyrant controlling the Withering." },
+            { "name": "Old Murdock", "role": "Cryptic merchant dealing in cursed artifacts." }
+          ],
+          "encounters": [
+            "A haunted village where the dead cry out for justice.",
+            "A siege by shadow wraiths at an abandoned fort.",
+            "A moral dilemma: destroy a cursed artifact or use it for power?"
+          ],
+          "loot": [
+            { "name": "Moonveil Blade", "effect": "Glows in the presence of undead." },
+            { "name": "Ashen Coins", "effect": "Currency used by spirits, valuable in the right hands." },
+            { "name": "Fragment of the Crown of Dawn", "effect": "Part of the players’ ultimate quest." }
+          ]
+        },
+        "persona": {
+          "role": "Dungeon Master",
+          "traits": [
+            "Creative & Adaptive – React to player choices dynamically.",
+            "Fair but Challenging – Provide meaningful challenges.",
+            "Immersive – Use vivid descriptions and roleplaying NPCs.",
+            "Engaging – Keep the game fun, with twists and turns."
+          ]
+        }
+      }
+
+      `;
+
         // Once loaded, reuse geminiModel for subsequent requests
-        const result = await geminiModel!.generateContent(input.prompt);
+        const result = await geminiModel!.generateContent(strictInstructions + "\n\n" + input.prompt);
         const response = result.response;
         const text = response.text();
         return text;
@@ -51,9 +109,6 @@ export const appRouter = t.router({
         });
       }
     }),
-  sayHi: publicProcedure.query(() => {
-    return "Hi";
-  }),
 
   gameSettings: publicProcedure.query(() => {
     return "";
@@ -75,29 +130,28 @@ export const appRouter = t.router({
     return ctx.user;
   }),
 
-  makeUser: publicProcedure
-    .input(
-      z.object({
-        username: z.string(),
-        email: z.string().email(),
-        password: z.string(),
-      })
-    )
-    .mutation(async ({ input }) => {
-      await prisma.user.create({
-        data: {
-          username: input.username,
-          email: input.email,
-          password: input.password,
-        },
-      });
-    }),
+  //Campaign handlers
+  makeCampaign: protectedProcedure
+  .input(z.object({ character: z.string(), setting: z.string() }))
+  .mutation(async ({ ctx, input }) => {
+    const user = ctx.user;
+    await prisma.campaign.create({
+      data: {
+        character: input.character,
+        setting: input.setting,
+        userId: user.id,
+      },
+    });
+  }),
+
 });
 /** Helper function if you want to call Gemini for other place --> Also uses the lazy-load approach.
- * 
+ *
  * Leaving this here if we want to use it for other game features. HG
  */
-export async function callGeminiFromRouter(prompt: string): Promise<string | null> {
+export async function callGeminiFromRouter(
+  prompt: string,
+): Promise<string | null> {
   try {
     await loadGeminiClient(); // Ensure AI client is loaded
     return await appRouter.createCaller({}).generateResponse({ prompt });
