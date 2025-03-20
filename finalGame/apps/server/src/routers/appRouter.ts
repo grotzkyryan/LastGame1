@@ -152,6 +152,14 @@ export const appRouter = t.router({
         },
       });
     }),
+  getCampaigns: protectedProcedure.query(async ({ ctx }) => {
+    const user = ctx.user;
+    return await prisma.campaign.findMany({
+      where: {
+        userId: user.id,
+      },
+    });
+  }),
 });
 /** Helper function if you want to call Gemini for other place --> Also uses the lazy-load approach.
  *
