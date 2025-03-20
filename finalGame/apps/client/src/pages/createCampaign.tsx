@@ -2,11 +2,13 @@ import { useMutation } from "@tanstack/react-query";
 import { useTheme } from "../ThemeContext";
 import { useTRPC } from "../utils/trpc";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function CreateCampaignPage() {
   const { theme } = useTheme();
   const trpc = useTRPC();
   const campaignMaker = useMutation(trpc.makeCampaign.mutationOptions());
+  const navigate = useNavigate();  // To redirect after campaign creation
 
   const [setting, setSetting] = useState("");
   const [character, setCharacter] = useState("");
@@ -18,10 +20,19 @@ export default function CreateCampaignPage() {
 
   const handleSubmit = async (event: { preventDefault: () => void }) => {
     event.preventDefault();
-    campaignMaker.mutate({
-      setting: setting,
-      character: character,
-    });
+    
+    try {
+      // Make the campaign request
+      await campaignMaker.mutateAsync({
+        setting: setting,
+        character: character,
+      });
+
+      // After successful campaign creation, redirect to the campaign list
+      navigate("/campaign_list"); // Redirect to the campaign list page
+    } catch (error) {
+      console.error("Error creating campaign:", error);
+    }
   };
 
   return (
@@ -57,6 +68,7 @@ export default function CreateCampaignPage() {
               value={character}
               onChange={(e) => setCharacter(e.target.value)}
             />
+            {/* Submit button */}
             <button type="submit" className="btn btn-accent mt-4">
               Create Campaign
             </button>

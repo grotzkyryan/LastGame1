@@ -160,6 +160,8 @@ export const appRouter = t.router({
       },
     });
   }),
+
+  
 });
 /** Helper function if you want to call Gemini for other place --> Also uses the lazy-load approach.
  *

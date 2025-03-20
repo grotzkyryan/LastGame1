@@ -13,6 +13,7 @@ import IndexPage from './pages';
 import { ThemeProvider } from './ThemeContext'; // Adjust the import path as needed
 import CreateAccountPage from './pages/createAccount';
 import CreateCampaignPage from './pages/createCampaign';
+import CampaignListPage from './pages/showCampaigns';
 
 function makeQueryClient() {
   return new QueryClient({
@@ -64,6 +65,7 @@ function App() {
               <Route path="/help" element={<GameHelpPage />} />
               <Route path="/create_account" element={<CreateAccountPage />} />
               <Route path="/create_campaign" element={<CreateCampaignPage />} />
+              <Route path="campaign_list" element={<CampaignListPage />} />
             </Routes>
           </BrowserRouter>
         </ThemeProvider>
