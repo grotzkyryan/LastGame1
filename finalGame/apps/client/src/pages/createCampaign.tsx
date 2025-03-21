@@ -34,42 +34,44 @@ export default function CreateCampaignPage() {
       console.error("Error creating campaign:", error);
     }
   };
-
   return (
-    <div
-      className={`${containerClasses} min-h-screen flex items-center justify-center p-4 transition-colors duration-300`}
-    >
-      <div
-        className={`${cardClasses} rounded-lg shadow p-8 w-full max-w-md transition-colors duration-300 text-center`}
-      >
-        <h1 className={`text-3xl font-bold mb-6 ${textClasses}`}>
+    <div className="min-h-screen bg-black flex items-center justify-center p-4">
+      <div className="relative z-10 w-full max-w-md p-8 border-2 border-yellow-300 rounded-md text-center">
+        <h1 className="text-3xl font-bold mb-6 text-yellow-300 font-[cursive]">
           Create Campaign
         </h1>
         <form onSubmit={handleSubmit}>
-          <fieldset className="fieldset w-xs bg-base-200 border border-base-300 p-4 rounded-box">
-            <legend className="fieldset-legend">Campaign Details</legend>
+          <fieldset className="bg-black border border-yellow-300 p-4 rounded-md">
+            <legend className="text-yellow-200 mb-2">Campaign Details</legend>
 
-            <label className="fieldset-label">Setting / Locale</label>
+            <label htmlFor="setting" className="block mb-1 text-yellow-200">
+              Setting / Locale
+            </label>
             <input
               type="text"
-              className="input"
-              placeholder="Setting / Locale"
               id="setting"
+              placeholder="Setting / Locale"
               value={setting}
               onChange={(e) => setSetting(e.target.value)}
+              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
             />
 
-            <label className="fieldset-label">Who are you?</label>
+            <label htmlFor="character" className="block mb-1 mt-4 text-yellow-200">
+              Who are you?
+            </label>
             <input
               type="text"
-              className="input"
-              placeholder="Main Character"
               id="character"
+              placeholder="Main Character"
               value={character}
               onChange={(e) => setCharacter(e.target.value)}
+              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
             />
-            {/* Submit button */}
-            <button type="submit" className="btn btn-accent mt-4">
+
+            <button
+              type="submit"
+              className="btn w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2 mt-4"
+            >
               Create Campaign
             </button>
           </fieldset>

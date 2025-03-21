@@ -42,21 +42,23 @@ export default function GameSettings() {
 
 
 
-  return (
-    <div className={`${containerClasses} min-h-screen flex items-center justify-center p-4 transition-colors duration-300`}>
-      <div className={`${cardClasses} rounded-lg shadow-lg p-8 w-full max-w-md transition-colors duration-300`}>
-        <h1 className={`text-2xl font-bold mb-6 text-center ${textClasses}`}>Game Settings</h1>
+return (
+    <div className="min-h-screen bg-black flex items-center justify-center p-4 transition-colors duration-300">
+      <div className="rounded-lg shadow-lg p-8 w-full max-w-md border-2 border-yellow-300">
+        <h1 className="text-center text-2xl font-bold mb-6 text-yellow-300 font-[cursive]">
+          Game Settings
+        </h1>
         <div className="space-y-6">
           {/* Difficulty Selector */}
           <div>
-            <label htmlFor="difficulty" className={`${labelClasses} block mb-2`}>
+            <label htmlFor="difficulty" className="block mb-2 text-yellow-200">
               Difficulty
             </label>
             <select
               id="difficulty"
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value)}
-              className="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
             >
               <option value="Easy">Easy</option>
               <option value="Medium">Medium</option>
@@ -65,7 +67,7 @@ export default function GameSettings() {
           </div>
           {/* Volume Slider */}
           <div>
-            <label htmlFor="volume" className={`${labelClasses} block mb-2`}>
+            <label htmlFor="volume" className="block mb-2 text-yellow-200">
               Volume
             </label>
             <input
@@ -77,19 +79,19 @@ export default function GameSettings() {
               onChange={(e) => setVolume(Number(e.target.value))}
               className="w-full"
             />
-            <p className={`${textClasses}`}>Volume: {volume}</p>
+            <p className="text-yellow-200">Volume: {volume}</p>
           </div>
           {/* Theme Selection */}
           <div>
-            <label className={`${labelClasses} block mb-2`}>Theme</label>
+            <label className="block mb-2 text-yellow-200">Theme</label>
             <div className="flex space-x-3">
               <button 
                 onClick={() => setTheme('light')}
                 className={`flex-1 py-2 rounded transition-colors ${
                   theme === 'light'
-                    ? 'bg-blue-500 hover:bg-blue-600'
-                    : 'bg-gray-500 hover:bg-gray-600'
-                } text-white`}
+                    ? 'bg-yellow-500 hover:bg-yellow-600 text-black'
+                    : 'bg-gray-500 hover:bg-gray-600 text-white'
+                }`}
               >
                 Light
               </button>
@@ -97,9 +99,9 @@ export default function GameSettings() {
                 onClick={() => setTheme('dark')}
                 className={`flex-1 py-2 rounded transition-colors ${
                   theme === 'dark'
-                    ? 'bg-blue-500 hover:bg-blue-600'
-                    : 'bg-gray-500 hover:bg-gray-600'
-                } text-white`}
+                    ? 'bg-yellow-500 hover:bg-yellow-600 text-black'
+                    : 'bg-gray-500 hover:bg-gray-600 text-white'
+                }`}
               >
                 Dark
               </button>
@@ -109,7 +111,7 @@ export default function GameSettings() {
           <div>
             <button 
               onClick={handleSave}
-              className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600 transition-colors"
+              className="w-full bg-yellow-500 hover:bg-yellow-600 text-black py-2 rounded transition-colors"
             >
               Save Settings
             </button>
