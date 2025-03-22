@@ -83,6 +83,23 @@ export default function MainGamePage() {
   // Themed text color
   const textColorClasses = theme === "light" ? "text-gray-800" : "text-gray-200";
 
+  // Setting up Stats type with associated variables to pass in spans later
+  type Stats = {
+    level: number;
+    health: number;
+    energy: number;
+    difficulty: "Easy" | "Medium" | "Hard";
+    danger: "Low" | "Moderate" | "High";
+  }
+
+  const campaignStats: Stats = {
+    level: 26,
+    health: 98,
+    energy: 42, 
+    difficulty: "Medium", 
+    danger: "Low"
+  };
+
   return (
     <div className="h-screen w-screen flex flex-col bg-black overflow-hidden">
       {/* Optional NavDrawer */}
@@ -105,31 +122,31 @@ export default function MainGamePage() {
             <span className="block font-semibold text-sm uppercase opacity-75">
               Player Level
             </span>
-            <span className="text-green-400">Lv. 26</span>
+            <span className="text-green-400">Lv. {campaignStats.level}</span>
           </div>
           <div className="mb-4">
             <span className="block font-semibold text-sm uppercase opacity-75">
               Health
             </span>
-            <span className="text-green-400">98/100</span>
+            <span className="text-green-400">{campaignStats.health}/100</span>
           </div>
           <div className="mb-4">
             <span className="block font-semibold text-sm uppercase opacity-75">
               Energy
             </span>
-            <span className="text-red-400">42/100</span>
+            <span className="text-red-400">{campaignStats.energy}/100</span>
           </div>
           <div className="mb-4">
             <span className="block font-semibold text-sm uppercase opacity-75">
               Difficulty
             </span>
-            <span className="text-yellow-400">Normal</span>
+            <span className="text-yellow-400">{campaignStats.difficulty}</span>
           </div>
           <div className="mb-4">
             <span className="block font-semibold text-sm uppercase opacity-75">
               Danger
             </span>
-            <span className="text-yellow-400">Low</span>
+            <span className="text-yellow-400">{campaignStats.danger}</span>
           </div>
         </div>
 
