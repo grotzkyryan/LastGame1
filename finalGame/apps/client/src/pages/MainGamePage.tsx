@@ -12,6 +12,11 @@ interface ChatMessage {
   text: string;
 }
 
+interface GameOption {
+  id: string;
+  text: string;
+}
+
 interface LocationState {
   campaignId: string;
   character: string;
@@ -27,11 +32,56 @@ export default function MainGamePage() {
   // Chat state and refs
   const [inputValue, setInputValue] = useState("");
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+  // New state variables for narrative context and dynamic options
+  const [gameContext, setGameContext] = useState("");
+  const [gameOptions, setGameOptions] = useState<GameOption[]>([]);
   const nextId = useRef(0);
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
   // TRPC mutation
   const mutation = useMutation(trpc.generateResponse.mutationOptions());
+
+  // Utility function to extract JSON from a markdown code block
+  function extractJsonFromResponse(response: string): string {
+    const regex = /```json\s*([\s\S]*?)\s*```/;
+    const match = regex.exec(response);
+    if (match) {
+      return match[1];
+    }
+    return response;
+  }
+
+  // Helper to parse the response and update state
+  const handleResponse = (response: string, placeholderId: number) => {
+    // Remove any markdown formatting
+    const cleanResponse = extractJsonFromResponse(response);
+    console.log("Cleaned JSON response:", cleanResponse);
+    try {
+      const parsed = JSON.parse(cleanResponse);
+      if (parsed.context && parsed.options) {
+        setGameContext(parsed.context);
+        setGameOptions(parsed.options);
+        setChatMessages((prev) =>
+          prev.map((msg) =>
+            msg.id === placeholderId ? { ...msg, text: parsed.context } : msg
+          )
+        );
+      } else {
+        setChatMessages((prev) =>
+          prev.map((msg) =>
+            msg.id === placeholderId ? { ...msg, text: cleanResponse } : msg
+          )
+        );
+      }
+    } catch (e) {
+      console.error("Error parsing response JSON:", e);
+      setChatMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === placeholderId ? { ...msg, text: cleanResponse } : msg
+        )
+      );
+    }
+  };
 
   // Initial game setup when component mounts
   useEffect(() => {
@@ -50,13 +100,7 @@ export default function MainGamePage() {
         { prompt: initialPrompt },
         {
           onSuccess: (response) => {
-            setChatMessages([
-              {
-                id: placeholderId,
-                sender: "ai",
-                text: response
-              }
-            ]);
+            handleResponse(response, placeholderId);
           },
           onError: (error) => {
             setChatMessages([
@@ -82,7 +126,7 @@ export default function MainGamePage() {
     }
   }, [chatMessages]);
 
-  // Send message logic
+  // Send text input from the player
   const handleSend = () => {
     if (inputValue.trim() === "") return;
 
@@ -101,16 +145,11 @@ export default function MainGamePage() {
     };
     setChatMessages((prev) => [...prev, placeholderMessage]);
 
-    const prompt = inputValue;
     mutation.mutate(
-      { prompt },
+      { prompt: inputValue },
       {
         onSuccess: (data) => {
-          setChatMessages((prev) =>
-            prev.map((msg) =>
-              msg.id === placeholderId ? { ...msg, text: data } : msg
-            )
-          );
+          handleResponse(data, placeholderId);
         },
         onError: (error) => {
           console.error("Error:", error);
@@ -128,6 +167,50 @@ export default function MainGamePage() {
     setInputValue("");
   };
 
+  // Handle when a game option is selected
+  const handleOptionSelect = (option: GameOption) => {
+    const diceRoll = Math.floor(Math.random() * 40) + 1;
+    const newPrompt = `Context: ${gameContext}\nSelected Option: ${option.text}\nDice Roll: ${diceRoll}\nWhat happens next?`;
+
+    // Add the player's decision to the chat
+    const userDecisionMessage: ChatMessage = {
+      id: nextId.current++,
+      sender: "user",
+      text: `I choose: ${option.text} (Dice Roll: ${diceRoll})`
+    };
+    setChatMessages((prev) => [...prev, userDecisionMessage]);
+
+    // Clear the current options
+    setGameOptions([]);
+
+    const placeholderId = nextId.current++;
+    const placeholderMessage: ChatMessage = {
+      id: placeholderId,
+      sender: "ai",
+      text: "Dungeon Master is typing...",
+    };
+    setChatMessages((prev) => [...prev, placeholderMessage]);
+
+    mutation.mutate(
+      { prompt: newPrompt },
+      {
+        onSuccess: (data) => {
+          handleResponse(data, placeholderId);
+        },
+        onError: (error) => {
+          console.error("Error:", error);
+          setChatMessages((prev) =>
+            prev.map((msg) =>
+              msg.id === placeholderId
+                ? { ...msg, text: "Error retrieving response" }
+                : msg
+            )
+          );
+        },
+      }
+    );
+  };
+
   // Themed text color
   const textColorClasses = theme === "light" ? "text-gray-800" : "text-gray-200";
 
@@ -138,7 +221,6 @@ export default function MainGamePage() {
 
       {/* Top bar (icons, etc.) */}
       <div className="flex items-center justify-end px-4 py-2 text-white space-x-4">
-        {/* Replace with your real icons or placeholders */}
         <i className="fas fa-signal" />
         <i className="fas fa-cog" />
         <i className="fas fa-battery-half" />
@@ -146,7 +228,6 @@ export default function MainGamePage() {
 
       {/* Main layout: left stats, center parchment, right panel */}
       <div className="flex flex-1 overflow-hidden">
-
         {/* LEFT COLUMN: Player Stats */}
         <div className="w-1/5 min-w-[180px] px-4 py-6 text-white">
           <div className="mb-4">
@@ -187,19 +268,10 @@ export default function MainGamePage() {
             className="w-full h-full bg-cover bg-center relative"
             style={{ backgroundImage: `url(${parchment})` }}
           >
-            {/* 
-              Chat content over the parchment
-              We can place an absolutely-positioned container if you want text 
-              to scroll inside the parchment area. 
-            */}
+            {/* Chat content over the parchment */}
             <div
               ref={chatContainerRef}
-              className={`
-                absolute inset-0
-                overflow-auto
-                p-6
-                ${textColorClasses}
-              `}
+              className={`absolute inset-0 overflow-auto p-6 ${textColorClasses}`}
             >
               {chatMessages.map((msg) => (
                 <div key={msg.id} className="mb-2">
@@ -235,19 +307,30 @@ export default function MainGamePage() {
                 </div>
               ))}
             </div>
+            {/* Render dynamic game options as buttons */}
+            {gameOptions.length > 0 && (
+              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex flex-wrap justify-center gap-2">
+                {gameOptions.map((option) => (
+                  <button
+                    key={option.id}
+                    onClick={() => handleOptionSelect(option)}
+                    className="bg-blue-600 hover:bg-blue-700 text-white rounded px-4 py-2"
+                  >
+                    {option.text}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
         {/* RIGHT COLUMN: Request Guide + Input */}
         <div className="w-1/5 min-w-[180px] px-4 py-6 flex flex-col justify-between">
-          {/* Button at the top */}
           <div className="mb-4 flex justify-end">
             <button className="bg-blue-600 hover:bg-blue-700 text-white rounded px-4 py-2">
               Request Guide Assistance
             </button>
           </div>
-
-          {/* Input at the bottom */}
           <div>
             <input
               type="text"
@@ -260,12 +343,7 @@ export default function MainGamePage() {
                   handleSend();
                 }
               }}
-              className="
-                w-full p-2 
-                bg-gray-800 text-white 
-                rounded 
-                focus:outline-none focus:ring-2 focus:ring-blue-500
-              "
+              className="w-full p-2 bg-gray-800 text-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
         </div>

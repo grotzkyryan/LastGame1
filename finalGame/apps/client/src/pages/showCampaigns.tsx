@@ -14,7 +14,6 @@ export default function CampaignListPage() {
     const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
     const cardClasses = theme === "light" ? "bg-white hover:bg-gray-50" : "bg-gray-800 hover:bg-gray-700";
     const textClasses = theme === "light" ? "text-gray-800" : "text-gray-200";
-    const navigate = useNavigate();
   
     // Handle loading state
     if (isLoading) {
@@ -47,16 +46,10 @@ export default function CampaignListPage() {
     console.log(campaigns); // Log campaigns to check if they contain all items
 
     return (
-      <div className="min-h-screen bg-black p-4">
+      <div className={`${containerClasses} min-h-screen p-4 transition-colors duration-300`}>
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-3xl font-bold mb-6 text-yellow-300">My Campaigns</h1>
-          {isLoading ? (
-            <p className="text-yellow-200">Loading campaigns...</p>
-          ) : error ? (
-            <p className="text-yellow-200">
-              Error fetching campaigns: {error.message}
-            </p>
-          ) : campaigns && campaigns.length > 0 ? (
+          <h1 className={`text-3xl font-bold mb-6 ${textClasses}`}>My Campaigns</h1>
+          {campaigns && campaigns.length > 0 ? (
             <div className="grid grid-cols-1 gap-4">
               {campaigns.map((campaign) => (
                 <div 
@@ -67,20 +60,20 @@ export default function CampaignListPage() {
                   <h2 className={`text-2xl font-semibold ${textClasses}`}>
                     {campaign.name || "Untitled Campaign"}
                   </h2>
-                  <p className="text-yellow-200">
+                  <p className={textClasses}>
                     <strong>Setting:</strong> {campaign.setting}
                   </p>
-                  <p className="text-yellow-200">
+                  <p className={textClasses}>
                     <strong>Character:</strong> {campaign.character}
                   </p>
-                  <p className="text-yellow-200 text-sm">
+                  <p className={`${textClasses} text-sm`}>
                     Created: {new Date(campaign.createdAt).toLocaleString()}
                   </p>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-yellow-200">You have no campaigns yet.</p>
+            <p className={textClasses}>You have no campaigns yet.</p>
           )}
         </div>
       </div>
