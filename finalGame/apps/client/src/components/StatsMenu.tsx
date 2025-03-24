@@ -1,24 +1,76 @@
 import { useTRPC } from "../utils/trpc";
 
-export default function StatsMenu(){
+export default function StatsMenu() {
+  // If you have a query that fetches actual stats from the server, you could do:
+  // const { data: statsData } = useTRPC().stats.getAll.useQuery();
+  // For now, let's use placeholder values that match your screenshot:
 
-    const trpc = useTRPC();
+  const statsData = {
+    health: 80,
+    maxHealth: 100,
+    energy: 60,
+    maxEnergy: 100,
+    dexterity: 5,
+    strength: 8,
+    wisdom: 6,
+    charisma: 4,
+    intelligence: 9,
+  };
 
-    const getStats = (): Map<String, Number> => {
-        // get stats from api, put into map to later be iterated over in react; see commented out code below for example 
-        let stats = new Map();
-        stats.set("Strength", 2);
-        return stats
-    }
+  return (
+    <div className="max-w-sm mx-auto p-6 bg-[#fdf5e6] text-black rounded-md font-[cursive]">
+      {/* Title */}
+      <h2 className="text-center text-4xl mb-4">Stats</h2>
 
-    return (
-        <div className="flex w-full flex-col">
-            <div className="text-center text-3xl m-5">Stats</div>
-            <div className="card bg-base-300 rounded-box grid h-20 place-items-center">
-            {/* {getStats.forEach((value: Number, key: String) => {
-                <p>{key}: {value.toString()}</p>
-            })} */}
-            </div>
+      {/* Health Bar */}
+      <div className="mb-4">
+        <div className="text-xl">Health</div>
+        <div className="relative w-full h-2 bg-blue-200 rounded">
+          <div
+            className="absolute top-0 left-0 h-2 bg-blue-600 rounded"
+            style={{
+              width: `${(statsData.health / statsData.maxHealth) * 100}%`,
+            }}
+          ></div>
         </div>
-    )
+      </div>
+
+      {/* Energy Bar */}
+      <div className="mb-4">
+        <div className="text-xl">Energy</div>
+        <div className="relative w-full h-2 bg-blue-200 rounded">
+          <div
+            className="absolute top-0 left-0 h-2 bg-blue-600 rounded"
+            style={{
+              width: `${(statsData.energy / statsData.maxEnergy) * 100}%`,
+            }}
+          ></div>
+        </div>
+      </div>
+
+      {/* Stats List */}
+      <div className="mt-4 space-y-2 text-2xl">
+        <div className="flex justify-between">
+          <span>Dexterity</span>
+          <span>{statsData.dexterity}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Strength</span>
+          <span>{statsData.strength}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Wisdom</span>
+          <span>{statsData.wisdom}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Charisma</span>
+          <span>{statsData.charisma}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Intelligence</span>
+          <span>{statsData.intelligence}</span>
+        </div>
+      </div>
+    </div>
+  );
 }

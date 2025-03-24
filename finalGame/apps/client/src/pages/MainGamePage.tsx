@@ -6,6 +6,12 @@ import { useLocation } from "react-router-dom";
 import NavDrawer from "../components/NavDrawer";
 import parchment from "../assets/parchment.jpg"; 
 
+
+
+import WifiIcon from "@mui/icons-material/Wifi";
+import SettingsIcon from "@mui/icons-material/Settings";
+import BatteryFullIcon from "@mui/icons-material/BatteryFull";
+
 interface ChatMessage {
   id: number;
   sender: "user" | "ai";
@@ -319,8 +325,8 @@ export default function MainGamePage() {
                       <button
                         key={option.id}
                         onClick={() => handleOptionSelect(option)}
-                        className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-5 py-2.5 transition-colors duration-200 shadow-md hover:shadow-lg"
-                      >
+                        className="                    block w-auto text-center bg-yellow-500 text-xl text-red-700 font-[cursive] py-2 rounded shadow-md hover:bg-yellow-400 transition-colors
+                      ">
                         {option.text}
                       </button>
                     ))}
