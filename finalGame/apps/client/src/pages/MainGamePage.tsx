@@ -265,60 +265,67 @@ export default function MainGamePage() {
         {/* CENTER COLUMN: Large Parchment Area (Chat) */}
         <div className="flex-1 relative flex flex-col items-center justify-center">
           <div
-            className="w-full h-full bg-cover bg-center relative"
+            className="w-full h-full bg-cover bg-center relative flex flex-col"
             style={{ backgroundImage: `url(${parchment})` }}
           >
-            {/* Chat content over the parchment */}
-            <div
-              ref={chatContainerRef}
-              className={`absolute inset-0 overflow-auto p-6 ${textColorClasses}`}
-            >
-              {chatMessages.map((msg) => (
-                <div key={msg.id} className="mb-2">
-                  {msg.sender === "ai" ? (
-                    <div className="italic text-gray-800">
-                      {msg.text === "Dungeon Master is typing..." && (
-                        <svg
-                          className="inline-block animate-spin h-5 w-5 text-blue-500 mr-2"
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                        >
-                          <circle
-                            className="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            strokeWidth="4"
-                          ></circle>
-                          <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8v8z"
-                          ></path>
-                        </svg>
-                      )}
-                      {msg.text}
-                    </div>
-                  ) : (
-                    <div className="font-semibold text-blue-900">{msg.text}</div>
-                  )}
-                </div>
-              ))}
-            </div>
-            {/* Render dynamic game options as buttons */}
-            {gameOptions.length > 0 && (
-              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex flex-wrap justify-center gap-2">
-                {gameOptions.map((option) => (
-                  <button
-                    key={option.id}
-                    onClick={() => handleOptionSelect(option)}
-                    className="bg-blue-600 hover:bg-blue-700 text-white rounded px-4 py-2"
-                  >
-                    {option.text}
-                  </button>
+            {/* Chat content area with fixed height */}
+            <div className="flex-1 overflow-hidden relative">
+              <div
+                ref={chatContainerRef}
+                className={`absolute inset-0 overflow-y-auto px-6 pt-6 mb-24 ${textColorClasses}`}
+              >
+                {chatMessages.map((msg) => (
+                  <div key={msg.id} className="mb-2">
+                    {msg.sender === "ai" ? (
+                      <div className="italic text-gray-800">
+                        {msg.text === "Dungeon Master is typing..." && (
+                          <svg
+                            className="inline-block animate-spin h-5 w-5 text-blue-500 mr-2"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                          >
+                            <circle
+                              className="opacity-25"
+                              cx="12"
+                              cy="12"
+                              r="10"
+                              stroke="currentColor"
+                              strokeWidth="4"
+                            ></circle>
+                            <path
+                              className="opacity-75"
+                              fill="currentColor"
+                              d="M4 12a8 8 0 018-8v8z"
+                            ></path>
+                          </svg>
+                        )}
+                        {msg.text}
+                      </div>
+                    ) : (
+                      <div className="font-semibold text-blue-900">{msg.text}</div>
+                    )}
+                  </div>
                 ))}
+              </div>
+            </div>
+
+            {/* Game options in a fixed position with distinct background */}
+            {gameOptions.length > 0 && (
+              <div className="sticky bottom-0 left-0 right-0 mt-auto">
+                <div className="bg-[#f4e4bc] border-t-2 border-[#d4b48c] p-4 shadow-inner">
+                  <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
+                    {gameOptions.map((option) => (
+                      <button
+                        key={option.id}
+                        onClick={() => handleOptionSelect(option)}
+                        className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-5 py-2.5 transition-colors duration-200 shadow-md hover:shadow-lg"
+                      >
+                        {option.text}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             )}
           </div>
