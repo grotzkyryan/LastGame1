@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useTRPC } from "../utils/trpc";
 import { useMutation } from "@tanstack/react-query";
 import { useTheme } from "../ThemeContext"; 
+import { useLocation } from "react-router-dom";
 import NavDrawer from "../components/NavDrawer";
 import parchment from "../assets/parchment.jpg"; 
 
@@ -11,15 +12,65 @@ interface ChatMessage {
   text: string;
 }
 
+interface LocationState {
+  campaignId: string;
+  character: string;
+  setting: string;
+}
+
 export default function MainGamePage() {
   const { theme } = useTheme();
   const trpc = useTRPC();
+  const location = useLocation();
+  const campaignData = location.state as LocationState;
 
   // Chat state and refs
   const [inputValue, setInputValue] = useState("");
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const nextId = useRef(0);
   const chatContainerRef = useRef<HTMLDivElement>(null);
+
+  // TRPC mutation
+  const mutation = useMutation(trpc.generateResponse.mutationOptions());
+
+  // Initial game setup when component mounts
+  useEffect(() => {
+    if (campaignData) {
+      const initialPrompt = `You are a Dungeon Master. The setting is: ${campaignData.setting}. The player character is: ${campaignData.character}. Please start the game by describing the scene and asking what the player would like to do.`;
+      
+      const placeholderId = nextId.current++;
+      const placeholderMessage: ChatMessage = {
+        id: placeholderId,
+        sender: "ai",
+        text: "Dungeon Master is setting up the game...",
+      };
+      setChatMessages([placeholderMessage]);
+
+      mutation.mutate(
+        { prompt: initialPrompt },
+        {
+          onSuccess: (response) => {
+            setChatMessages([
+              {
+                id: placeholderId,
+                sender: "ai",
+                text: response
+              }
+            ]);
+          },
+          onError: (error) => {
+            setChatMessages([
+              {
+                id: placeholderId,
+                sender: "ai",
+                text: "Error: Failed to start the game. Please try again."
+              }
+            ]);
+          },
+        }
+      );
+    }
+  }, [campaignData]);
 
   // Scroll to bottom on new messages
   useEffect(() => {
@@ -30,9 +81,6 @@ export default function MainGamePage() {
       });
     }
   }, [chatMessages]);
-
-  // TRPC mutation
-  const mutation = useMutation(trpc.generateResponse.mutationOptions());
 
   // Send message logic
   const handleSend = () => {

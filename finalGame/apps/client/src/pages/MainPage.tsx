@@ -13,7 +13,7 @@ export default function MainMenuPage() {
     title: "The Ultimate Last Game",
     items: [
       { label: "New Game", path: "/create_campaign" },
-      { label: "Load Game", path: "/load_game" },
+      { label: "Load Game", path: "/campaign_list" },
       { label: "Settings", path: "/settings" },
       { label: "Help", path: "/help" },
       { label: "Quit", path: "/quit" },
