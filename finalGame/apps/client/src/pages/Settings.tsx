@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTRPC } from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
 import { useTheme } from '../ThemeContext'; // adjust path as needed
@@ -7,6 +8,7 @@ export default function GameSettings() {
   const { theme, setTheme } = useTheme();
   const trpc = useTRPC();
   const { data, isLoading, isError } = useQuery(trpc.gameSettings.queryOptions());
+  const navigate = useNavigate();
 
   // Define theme-based classes
   const containerClasses = theme === 'light' ? 'bg-gray-100' : 'bg-gray-900';
@@ -38,6 +40,8 @@ export default function GameSettings() {
     localStorage.setItem('gameSettings-volume', volume.toString());
     // Optionally, store the theme as well if needed:
     localStorage.setItem('gameSettings-theme', theme);
+
+    navigate(-1); // Go back to the previous page
   };
 
 
