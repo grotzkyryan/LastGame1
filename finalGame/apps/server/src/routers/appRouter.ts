@@ -90,7 +90,7 @@ export const appRouter = t.router({
 
         // Once loaded, reuse geminiModel for subsequent requests
         const result = await geminiModel!.generateContent(
-          strictInstructions + "\n\n" + input.prompt,
+          strictInstructions + "\n\n" + input.prompt
         );
         const response = result.response;
         const text = response.text();
@@ -112,9 +112,94 @@ export const appRouter = t.router({
     return "";
   }),
 
-  loadMainGame: publicProcedure.query(() => {
-    return "";
-  }),
+  loadMainGame: protectedProcedure
+    .input(z.object({ campaignId: z.number() }))
+    .query(async ({ input, ctx }) => {
+      await loadGeminiClient();
+      const { campaignId } = input;
+      const { id } = ctx.user;
+
+      const campaign = await prisma.campaign.findUnique({
+        where: {
+          id: campaignId,
+          userId: id,
+        },
+      });
+
+      if (!campaign) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Campaign not found",
+        });
+      }
+
+      const events = await prisma.event.findMany({
+        where: {
+          campaignId,
+        },
+        orderBy: {
+          timeStamp: "asc",
+        },
+      });
+
+      if (!events.length) {
+        const result = await geminiModel!.generateContent(
+          `You are a Dungeon Master. The setting is: ${campaign.setting}. The player character is: ${campaign.character}. Please start the game by describing the scene and asking what the player would like to do.`
+        );
+        const response = result.response;
+        const text = response.text();
+
+        const newEvent = await prisma.event.create({
+          data: {
+            description: text,
+            campaignId,
+          },
+        });
+
+        events.push(newEvent);
+      }
+
+      return { campaign, events };
+    }),
+
+  saveGame: protectedProcedure
+    .input(
+      z.object({
+        campaignId: z.number(),
+        messages: z.array(
+          z.object({ id: z.number(), sender: z.string(), text: z.string() })
+        ),
+      })
+    )
+    .mutation(async ({ input }) => {
+      await loadGeminiClient();
+      const { campaignId, messages } = input;
+
+      if (!messages.length) {
+        return {
+          success: true,
+        };
+      }
+
+      const result = await geminiModel!.generateContent(
+        "You are a Dungeon Master. Generate a summary for the campaign based on the following messages: " +
+          "\n\n" +
+          JSON.stringify(messages)
+      );
+      const response = result.response;
+      const text = response.text();
+
+      await prisma.event.create({
+        data: {
+          description: text,
+          campaignId,
+        },
+      });
+
+      return {
+        success: true,
+      };
+    }),
 
   getUsers: publicProcedure.query(async () => {
     return await prisma.user.findMany();
@@ -152,15 +237,13 @@ export const appRouter = t.router({
       },
     });
   }),
-
-  
 });
 /** Helper function if you want to call Gemini for other place --> Also uses the lazy-load approach.
  *
  * Leaving this here if we want to use it for other game features. HG
  */
 export async function callGeminiFromRouter(
-  prompt: string,
+  prompt: string
 ): Promise<string | null> {
   try {
     await loadGeminiClient(); // Ensure AI client is loaded
