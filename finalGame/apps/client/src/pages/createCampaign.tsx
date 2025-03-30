@@ -29,7 +29,7 @@ export default function CreateCampaignPage() {
       });
 
       // After successful campaign creation, redirect to the campaign list
-      navigate("/campaign_list"); // Redirect to the campaign list page
+      navigate("/create_character"); // Redirect to the campaign list page
     } catch (error) {
       console.error("Error creating campaign:", error);
     }
