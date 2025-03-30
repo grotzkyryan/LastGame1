@@ -17,6 +17,19 @@
       transform: translateY(0);
     }
   }
+
+  .bg-gray-100 {
+    background-color: #f3f4f6;
+    color: #000000; /* Black text */
+  }
   
+  .bg-gray-900 {
+    background-color: #111827; /* Dark background */
+    color: #ffffff; /* White text */
+  }
+
+  option {
+    color:#000000;
+  }
   
   
