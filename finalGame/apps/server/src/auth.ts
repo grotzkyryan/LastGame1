@@ -102,5 +102,16 @@ export const addAuth = (app: Express) => {
     res.status(201).json(user);
   });
 
+  app.get("/api/logout", (req, res) => {
+    req.logout((err) => {
+      if (err) {
+        console.error("Logout error:", err);
+        res.status(500).json({ message: "Logout failed" });
+        return;
+      }
+      return res.redirect("/login");
+    });
+  });
+
   app.use(passport.session());
 };
