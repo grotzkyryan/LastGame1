@@ -33,6 +33,20 @@ export default function CampaignListPage() {
         </div>
       );
     }
+
+
+    const handleCampaignClick = (campaign: any) => {
+      navigate('/new_game', {
+        state: {
+          campaignId: campaign.id,
+          name: campaign.name, // new optional field from the database
+          character: campaign.character,
+          setting: campaign.setting,
+          // Optionally, pass additional fields like campaign.characterModel if needed
+        }
+      });
+    };
+    
   
     console.log(campaigns); // Log campaigns to check if they contain all items
 
@@ -52,10 +66,10 @@ export default function CampaignListPage() {
                 <div
                   key={campaign.id}
                   className="bg-black p-4 border-2 border-yellow-300 rounded-lg shadow cursor-pointer hover:bg-yellow-900"
-                  onClick={() => navigate("/new_game", { state: { campaign } })}
+                  onClick={() => handleCampaignClick(campaign)}
                 >
                   <h2 className="text-2xl font-semibold text-yellow-200">
-                    {campaign.name || "Untitled Campaign"}
+                    {campaign.name}
                   </h2>
                   <p className="text-yellow-200">
                     <strong>Setting:</strong> {campaign.setting}
@@ -67,6 +81,12 @@ export default function CampaignListPage() {
                     Created: {new Date(campaign.createdAt).toLocaleString()}
                   </p>
                 </div>
+
+
+
+
+
+
               ))}
             </div>
           ) : (

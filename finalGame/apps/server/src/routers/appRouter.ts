@@ -147,25 +147,34 @@ export const appRouter = t.router({
   }),
 
   // Campaign handlers
-  makeCampaign: protectedProcedure
-    .input(z.object({ character: z.string(), setting: z.string() }))
-    .mutation(async ({ ctx, input }) => {
-      const user = ctx.user;
-      if (!user) {
-        throw new TRPCError({
-          code: "UNAUTHORIZED",
-          message: "User not authenticated",
-        });
-      }
-      console.log("Authenticated user:", user);
-      await prisma.campaign.create({
-        data: {
-          character: input.character,
-          setting: input.setting,
-          userId: user.id,
-        },
+// Campaign handlers
+makeCampaign: protectedProcedure
+  .input(
+    z.object({
+      name: z.string().optional(), // new optional field
+      character: z.string(),
+      setting: z.string(),
+    })
+  )
+  .mutation(async ({ ctx, input }) => {
+    const user = ctx.user;
+    if (!user) {
+      throw new TRPCError({
+        code: "UNAUTHORIZED",
+        message: "User not authenticated",
       });
-    }),
+    }
+    console.log("Authenticated user:", user);
+    await prisma.campaign.create({
+      data: {
+        name: input.name, // new field from the input (may be undefined)
+        character: input.character,
+        setting: input.setting,
+        userId: user.id,
+      },
+    });
+  }),
+
   getCampaigns: protectedProcedure.query(async ({ ctx }) => {
     const user = ctx.user;
     return await prisma.campaign.findMany({
