@@ -183,6 +183,12 @@ export const appRouter = t.router({
       await loadGeminiClient();
       const { campaignId, messages } = input;
 
+      if (!messages.length) {
+        return {
+          success: true,
+        };
+      }
+
       const result = await geminiModel!.generateContent(
         "You are a Dungeon Master. Generate a summary for the campaign based on the following messages: " +
           "\n\n" +
