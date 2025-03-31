@@ -1,7 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useTRPC } from "../utils/trpc";
-import { useQuery } from "@tanstack/react-query";
 
 // Make sure you have these assets in your project (adjust paths as needed)
 import myLogo from "../assets/LastGameLogo.png";
@@ -38,8 +36,8 @@ export default function IndexPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-black flex items-center justify-center">
-      <div className="relative min-h-screen bg-black flex items-center justify-center">
+    <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="flex items-center justify-center">
           <svg
             className="w-24 h-24 fill-current text-yellow-300"
@@ -767,7 +765,7 @@ m-895 -1883 c0 -2 -8 -10 -17 -17 -16 -13 -17 -12 -4 4 13 16 21 21 21 13z"
       </div>
 
       {/* Content container (stack above the frame) */}
-      <div className="relative z-10 w-full max-w-md p-8 relative z-10 w-full max-w-md p-8 border-2 border-yellow-300 rounded-md">
+      <div className="relative z-10 w-full max-w-md p-8 border-2 border-yellow-300 rounded-md">
         {/* Logo at the top (optional) */}
         <div className="flex justify-center mb-4">
           <img src={myLogo} alt="Logo" className="w-24 h-24" />
@@ -778,9 +776,9 @@ m-895 -1883 c0 -2 -8 -10 -17 -17 -16 -13 -17 -12 -4 4 13 16 21 21 21 13z"
           The Ultimate Last Game
         </h1>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="flex flex-col items-center">
           {/* Username field */}
-          <div className="form-control mb-4">
+          <div className="form-control mb-4 w-5/6">
             <label className="label">
               <span className="label-text text-yellow-200">Username</span>
             </label>
@@ -794,7 +792,7 @@ m-895 -1883 c0 -2 -8 -10 -17 -17 -16 -13 -17 -12 -4 4 13 16 21 21 21 13z"
           </div>
 
           {/* Password field */}
-          <div className="form-control mb-4">
+          <div className="form-control mb-4 w-5/6">
             <label className="label">
               <span className="label-text text-yellow-200">Password</span>
             </label>
@@ -818,7 +816,7 @@ m-895 -1883 c0 -2 -8 -10 -17 -17 -16 -13 -17 -12 -4 4 13 16 21 21 21 13z"
           </div>
 
           {/* Login button */}
-          <div className="card-actions justify-center mt-6">
+          <div className="card-actions justify-center mt-6 w-full">
             <button
               type="submit"
               className="btn w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2"

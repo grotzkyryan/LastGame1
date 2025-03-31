@@ -44,8 +44,6 @@ export default function GameSettings() {
     navigate(-1); // Go back to the previous page
   };
 
-
-
   return (
     <div className={`${containerClasses} min-h-screen flex items-center justify-center p-4 transition-colors duration-300`}>
       <div className={`${cardClasses} rounded-lg shadow-lg p-8 w-full max-w-md transition-colors duration-300`}>

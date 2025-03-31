@@ -59,11 +59,11 @@ export default function CreateCampaignPage() {
               onChange={(e) => setSetting(e.target.value)}
             />
 
-            <label className="fieldset-label">Who are you?</label>
+            <label className="fieldset-label">Describe who you are (the main character).</label>
             <input
               type="text"
               className="input"
-              placeholder="Main Character"
+              placeholder="My name is ...  and I ...."
               id="character"
               value={character}
               onChange={(e) => setCharacter(e.target.value)}

@@ -246,7 +246,7 @@ export default function MainGamePage() {
                       {msg.text}
                     </div>
                   ) : (
-                    <div className="font-semibold text-blue-900">
+                      <div className="font-semibold text-right text-blue-900">
                       {msg.text}
                     </div>
                   )}
