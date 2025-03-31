@@ -67,66 +67,59 @@ export default function CreateAccountPage() {
   };
 
   return (
-    <div
-      className={`${containerClasses} min-h-screen flex items-center justify-center p-4 transition-colors duration-300`}
-    >
-      <div
-        className={`${cardClasses} rounded-lg shadow-lg p-8 w-full max-w-md transition-colors duration-300`}
-      >
-        <h1 className={`text-2xl font-bold mb-6 text-center ${textClasses}`}>
+    <div className="min-h-screen bg-black flex items-center justify-center p-4">
+      <div className="relative z-10 w-full max-w-md p-8 border-2 border-yellow-300 rounded-md">
+        <h1 className="text-center text-4xl font-bold text-yellow-300 mb-6 font-[cursive]">
           Create Account
         </h1>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="username" className={`block mb-1 ${textClasses}`}>
+            <label htmlFor="username" className="block mb-1 text-yellow-200">
               Username
             </label>
             <input
               type="text"
               id="username"
-              className="w-full px-3 py-2 border rounded"
+              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
             />
           </div>
           <div>
-            <label htmlFor="email" className={`block mb-1 ${textClasses}`}>
+            <label htmlFor="email" className="block mb-1 text-yellow-200">
               Email
             </label>
             <input
               type="email"
               id="email"
-              className="w-full px-3 py-2 border rounded"
+              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>
           <div>
-            <label htmlFor="password" className={`block mb-1 ${textClasses}`}>
+            <label htmlFor="password" className="block mb-1 text-yellow-200">
               Password
             </label>
             <input
               type="password"
               id="password"
-              className="w-full px-3 py-2 border rounded"
+              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
             />
           </div>
           <div>
-            <label
-              htmlFor="confirmPassword"
-              className={`block mb-1 ${textClasses}`}
-            >
+            <label htmlFor="confirmPassword" className="block mb-1 text-yellow-200">
               Confirm Password
             </label>
             <input
               type="password"
               id="confirmPassword"
-              className="w-full px-3 py-2 border rounded"
+              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
@@ -134,7 +127,12 @@ export default function CreateAccountPage() {
           </div>
 
           <div className="mt-4 text-center">
-            <button className="btn btn-primary w-full">Create Account</button>
+            <button
+              type="submit"
+              className="btn w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2"
+            >
+              Create Account
+            </button>
           </div>
         </form>
       </div>
