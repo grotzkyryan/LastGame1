@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { useTRPC } from "../utils/trpc";
-import { useMutation } from "@tanstack/react-query";
-import { useTheme } from "../ThemeContext"; 
-import { useLocation } from "react-router-dom";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useTheme } from "../ThemeContext";
+import { useLocation, useNavigate } from "react-router-dom";
 import NavDrawer from "../components/NavDrawer";
 import parchment from "../assets/parchment.jpg"; 
 import StatsMenu from "../components/StatsMenu";
@@ -47,6 +47,7 @@ export default function MainGamePage() {
   const { theme } = useTheme();
   const trpc = useTRPC();
   const location = useLocation();
+  const navigate = useNavigate();
   const campaignData = location.state as LocationState;
 
   // Chat state and refs
@@ -135,6 +136,24 @@ export default function MainGamePage() {
       );
     }
   }, [campaignData]);
+  // Load campaign data
+  const { data } = useQuery(
+    trpc.loadMainGame.queryOptions({
+      campaignId: Number(campaignData.campaignId),
+    })
+  );
+
+  // Save campaign data
+  const saveMutation = useMutation(
+    trpc.saveGame.mutationOptions({
+      onSuccess: () => {
+        navigate("/campaign_list");
+      },
+      onError: (error) => {
+        console.error("Error saving game:", error);
+      },
+    })
+  );
 
   // Scroll to bottom on new messages
   useEffect(() => {
@@ -232,7 +251,8 @@ export default function MainGamePage() {
   };
 
   // Themed text color
-  const textColorClasses = theme === "light" ? "text-gray-800" : "text-gray-200";
+  const textColorClasses =
+    theme === "light" ? "text-gray-800" : "text-gray-200";
 
   // Setting up Stats type with associated variables to pass in spans later
   type Stats = {
@@ -241,14 +261,14 @@ export default function MainGamePage() {
     energy: number;
     difficulty: "Easy" | "Medium" | "Hard";
     danger: "Low" | "Moderate" | "High";
-  }
+  };
 
   const campaignStats: Stats = {
     level: 26,
     health: 98,
-    energy: 42, 
-    difficulty: "Medium", 
-    danger: "Low"
+    energy: 42,
+    difficulty: "Medium",
+    danger: "Low",
   };
 
   return (
@@ -266,8 +286,50 @@ export default function MainGamePage() {
       <div className="flex flex-1 overflow-hidden">
         {/* LEFT COLUMN: Player Stats */}
         <div className="w-1/5 min-w-[180px] px-4 py-6 text-white">
-      </div>
-
+          <div className="mb-4">
+            <span className="block font-semibold text-sm uppercase opacity-75">
+              Player Level
+            </span>
+            <span className="text-green-400">Lv. {campaignStats.level}</span>
+          </div>
+          <div className="mb-4">
+            <span className="block font-semibold text-sm uppercase opacity-75">
+              Health
+            </span>
+            <span className="text-green-400">{campaignStats.health}/100</span>
+          </div>
+          <div className="mb-4">
+            <span className="block font-semibold text-sm uppercase opacity-75">
+              Energy
+            </span>
+            <span className="text-red-400">{campaignStats.energy}/100</span>
+          </div>
+          <div className="mb-4">
+            <span className="block font-semibold text-sm uppercase opacity-75">
+              Difficulty
+            </span>
+            <span className="text-yellow-400">{campaignStats.difficulty}</span>
+          </div>
+          <div className="mb-4">
+            <span className="block font-semibold text-sm uppercase opacity-75">
+              Danger
+            </span>
+            <span className="text-yellow-400">{campaignStats.danger}</span>
+          </div>
+          <div className="mt-4">
+            <button
+              className="btn"
+              onClick={() =>
+                saveMutation.mutate({
+                  campaignId: Number(campaignData.campaignId),
+                  messages: chatMessages,
+                })
+              }
+            >
+              Save and Exit
+            </button>
+          </div>
+        </div>
 
         {/* CENTER COLUMN: Large Parchment Area (Chat) */}
         <div className="flex-1 relative flex flex-col items-center justify-center">
@@ -275,46 +337,60 @@ export default function MainGamePage() {
             className="w-full h-full bg-cover bg-center relative flex flex-col"
             style={{ backgroundImage: `url(${parchment})` }}
           >
-            {/* Chat content area with fixed height */}
-            <div className="flex-1 overflow-hidden relative">
-              <div
-                ref={chatContainerRef}
-                className={`absolute inset-0 overflow-y-auto px-6 pt-6 mb-24 ${textColorClasses}`}
-              >
-                {chatMessages.map((msg) => (
-                  <div key={msg.id} className="mb-2">
-                    {msg.sender === "ai" ? (
-                      <div className="italic text-gray-800">
-                        {msg.text === "Dungeon Master is typing..." && (
-                          <svg
-                            className="inline-block animate-spin h-5 w-5 text-blue-500 mr-2"
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                          >
-                            <circle
-                              className="opacity-25"
-                              cx="12"
-                              cy="12"
-                              r="10"
-                              stroke="currentColor"
-                              strokeWidth="4"
-                            ></circle>
-                            <path
-                              className="opacity-75"
-                              fill="currentColor"
-                              d="M4 12a8 8 0 018-8v8z"
-                            ></path>
-                          </svg>
-                        )}
-                        {msg.text}
-                      </div>
-                    ) : (
-                      <div className="font-semibold text-blue-900">{msg.text}</div>
-                    )}
-                  </div>
-                ))}
-              </div>
+            {/* 
+              Chat content over the parchment
+              We can place an absolutely-positioned container if you want text 
+              to scroll inside the parchment area. 
+            */}
+            <div
+              ref={chatContainerRef}
+              className={`
+                absolute inset-0
+                overflow-auto
+                p-6
+                ${textColorClasses}
+              `}
+            >
+              {data?.events.map((event) => (
+                <div className="italic text-gray-800 mb-2" key={event.id}>
+                  {event.description}
+                </div>
+              ))}
+              {chatMessages.map((msg) => (
+                <div key={msg.id} className="mb-2">
+                  {msg.sender === "ai" ? (
+                    <div className="italic text-gray-800">
+                      {msg.text === "Dungeon Master is typing..." && (
+                        <svg
+                          className="inline-block animate-spin h-5 w-5 text-blue-500 mr-2"
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                        >
+                          <circle
+                            className="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            strokeWidth="4"
+                          ></circle>
+                          <path
+                            className="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8v8z"
+                          ></path>
+                        </svg>
+                      )}
+                      {msg.text}
+                    </div>
+                  ) : (
+                      <div className="font-semibold text-right text-blue-900">
+                      {msg.text}
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
 
             {/* Game options in a fixed position with distinct background */}

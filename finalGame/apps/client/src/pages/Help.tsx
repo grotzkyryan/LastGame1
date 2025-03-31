@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTRPC } from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
 import { useTheme } from '../ThemeContext';

@@ -52,7 +52,7 @@ export default function IndexPage() {
         </div>
       </div>
       {/* Content container (stack above the frame) */}
-      <div className="relative z-10 w-full max-w-md p-8 relative z-10 w-full max-w-md p-8 border-2 border-yellow-300 rounded-md">
+      <div className="relative z-10 w-full max-w-md p-8 border-2 border-yellow-300 rounded-md">
         {/* Logo at the top (optional) */}
         <div className="flex justify-center mb-4">
           <img src={myLogo} alt="Logo" className="w-24 h-24" />
@@ -63,9 +63,9 @@ export default function IndexPage() {
           The Ultimate Last Game
         </h1>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="flex flex-col items-center">
           {/* Username field */}
-          <div className="form-control mb-4">
+          <div className="form-control mb-4 w-5/6">
             <label className="label">
               <span className="label-text text-yellow-200">Username</span>
             </label>
@@ -79,7 +79,7 @@ export default function IndexPage() {
           </div>
 
           {/* Password field */}
-          <div className="form-control mb-4">
+          <div className="form-control mb-4 w-5/6">
             <label className="label">
               <span className="label-text text-yellow-200">Password</span>
             </label>
@@ -103,7 +103,7 @@ export default function IndexPage() {
           </div>
 
           {/* Login button */}
-          <div className="card-actions justify-center mt-6">
+          <div className="card-actions justify-center mt-6 w-full">
             <button
               type="submit"
               className="btn w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2"
@@ -127,7 +127,6 @@ export default function IndexPage() {
 
         </div>
       </div>
-
     </div>
     
   );
