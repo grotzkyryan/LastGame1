@@ -14,14 +14,54 @@ export default function CreateCampaignPage() {
   const [setting, setSetting] = useState("");
   const [character, setCharacter] = useState("");
   const [name, setName] = useState("");
+  const [stats, setStats] = useState({
+    Strength: 0,
+    Dexterity: 0,
+    Constitution: 0,
+    Intelligence: 0,
+    Wisdom: 0,
+    Charisma: 0
+  });
+  const totalPoints = 20;
+  const usedPoints = Object.values(stats).reduce((sum,stat) => sum + stat, 0);
+  const remainingPoints = totalPoints - usedPoints;
+
+  // Function to update stats
+  const allocatePoints = (stat: keyof typeof stats, change: number) => {
+    setStats((prevStats) => {
+      const newStatValue = prevStats[stat] + change;
+
+      // prevent negative stats and exceeding total allocation
+      if (newStatValue < 0 || usedPoints + change > totalPoints) {
+        return prevStats;
+      }
+
+      return {
+        ...prevStats,
+        [stat]: newStatValue
+      }
+    })
+  }
 
   // Theme-based classes
   const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
   const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
   const textClasses = theme === "light" ? "text-gray-800" : "text-gray-200";
 
+  const handleStatChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setStats({
+      ...stats,
+      [e.target.name]: parseInt(e.target.value) || 0
+    });
+  };
+
   const handleSubmit = async (event: { preventDefault: () => void }) => {
     event.preventDefault();
+
+    if (remainingPoints !== 0) {
+      alert("You must allocate all 20 points");
+      return;
+    }
     
     try {
       // Make the campaign request including nested character creation
@@ -33,6 +73,10 @@ export default function CreateCampaignPage() {
         characterModel: {
           create: {
             name: character,
+            stats: {
+              create: { ...stats, hp: 10, xp: 0, level: 1 }, // Default values for HP, XP, Level
+            }
+
             // description: description,
           }
         }
@@ -45,6 +89,9 @@ export default function CreateCampaignPage() {
       console.error("Error creating campaign:", error);
     }
   };
+
+
+
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <div className="relative z-10 w-full max-w-md p-8 border-2 border-yellow-300 rounded-md text-center">
@@ -91,6 +138,36 @@ export default function CreateCampaignPage() {
               className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
             />
 
+            <label htmlFor="stats" className="block mb-1 mt-4 text-yellow-200">
+              Character Stats
+            </label>
+            <p className="text-yellow-200">Remaining Points: {remainingPoints}</p>
+            <div className="grid grid-cols-1 gap-4">
+            {Object.keys(stats).map((stat) => (
+              <div key={stat} className="flex justify-between items-center text-yellow-200 mb-2">
+                <span>{stat}:</span>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    className="px-2 py-1 bg-red-500 text-white rounded"
+                    onClick={() => allocatePoints(stat as keyof typeof stats, -1)}
+                    disabled={stats[stat as keyof typeof stats] <= 0}
+                  >
+                    -
+                  </button>
+                  <span className="px-3 py-1 border border-yellow-300 rounded">{stats[stat as keyof typeof stats]}</span>
+                  <button
+                    type="button"
+                    className="px-2 py-1 bg-green-500 text-white rounded"
+                    onClick={() => allocatePoints(stat as keyof typeof stats, 1)}
+                    disabled={remainingPoints <= 0}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            ))}
+            </div>    
             {/* <label htmlFor="description" className="block mb-1 mt-4 text-yellow-200">
               Character Description
             </label>
