@@ -226,7 +226,47 @@ export const appRouter = t.router({
     });
   }),
 
+  makeStat: publicProcedure
+  .input(
+    z.object({
+      characterId: z.string(),
+      stats: z.object({
+        strength: z.number().min(1).max(30),
+        dexterity: z.number().min(1).max(30),
+        intelligence: z.number().min(1).max(30),
+        constitution: z.number().min(1).max(30),
+        wisdom: z.number().min(1).max(30),
+        charisma: z.number().min(1).max(30),
+        hp: z.number().min(1).max(1000),
+        xp: z.number().min(1).max(1000000),
+        level: z.number().min(1).max(20),
+      }),
+    })
+  )
+  .mutation(async ({ ctx, input }) => {
+    const user = ctx.user;
+    if (!user) {
+      throw new TRPCError({
+        code: "UNAUTHORIZED",
+        message: "User not authenticated",
+      });
+    }
 
+    return await prisma.stats.create({
+      data: {
+        characterId: Number(input.characterId),
+        Strength: Number(input.stats.strength),
+        Dexterity: Number(input.stats.dexterity),
+        Intelligence: Number(input.stats.intelligence),
+        Constitution: Number(input.stats.constitution),
+        Wisdom: Number(input.stats.wisdom),
+        Charisma: Number(input.stats.charisma),
+        hp: Number(input.stats.hp),
+        xp: Number(input.stats.xp),
+        level: Number(input.stats.level)
+      },
+    });
+  }),
 });
 
 /** 
