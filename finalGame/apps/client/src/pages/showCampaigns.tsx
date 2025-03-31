@@ -42,7 +42,7 @@ export default function CampaignListPage() {
           name: campaign.name, // new optional field from the database
           character: campaign.character,
           setting: campaign.setting,
-          // Optionally, pass additional fields like campaign.characterModel if needed
+          characterModel: campaign.characterModel,
         }
       });
     };
@@ -75,8 +75,8 @@ export default function CampaignListPage() {
                     <strong>Setting:</strong> {campaign.setting}
                   </p>
                   <p className="text-yellow-200">
-                    <strong>Character:</strong> {campaign.character}
-                  </p>
+  <strong>Character:</strong> {campaign.characterModel ? campaign.characterModel.name : campaign.character}
+</p>
                   <p className="text-yellow-200 text-sm">
                     Created: {new Date(campaign.createdAt).toLocaleString()}
                   </p>

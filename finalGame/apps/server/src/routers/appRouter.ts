@@ -146,15 +146,57 @@ export const appRouter = t.router({
     return ctx.user;
   }),
 
-  // Campaign handlers
-// Campaign handlers
-makeCampaign: protectedProcedure
+  getCampaigns: publicProcedure.query(async ({ ctx }) => {
+    const user = ctx.user;
+    if (!user) {
+      throw new TRPCError({
+        code: "UNAUTHORIZED",
+        message: "User not authenticated",
+      });
+    }
+    return await prisma.campaign.findMany({
+      where: { userId: user.id },
+      include: { characterModel: { include: { stats: true } } },
+    });
+  }),
+
+  getStats: publicProcedure
+  .input(z.object({ characterId: z.number() }))
+  .query(async ({ ctx, input }) => {
+    // Assuming your Stats model is linked via characterId
+    const statsRecord = await prisma.stats.findUnique({
+      where: { characterId: input.characterId },
+    });
+    console.log("Found stats record:", statsRecord);
+    return statsRecord;
+  }),
+
+  
+
+  makeCampaign: publicProcedure
   .input(
     z.object({
-      name: z.string().optional(), // new optional field
-      character: z.string(),
-      setting: z.string(),
+      name: z.string().optional(),       // Campaign name (optional)
+      setting: z.string(),               // Campaign setting
+      character: z.string(),             // A summary field for the campaign
+      characterDetails: z.object({       // Nested character data
+        name: z.string(),
+        description: z.string(),
+        stats: z.object({
+          hp: z.number(),
+          xp: z.number(),
+          level: z.number(),
+          Strength: z.number(),
+          Dexterity: z.number(),
+          Constitution: z.number(),
+          Intelligence: z.number(),
+          Wisdom: z.number(),
+          Charisma: z.number(),
+        }),
+      }),
     })
+
+    
   )
   .mutation(async ({ ctx, input }) => {
     const user = ctx.user;
@@ -164,25 +206,27 @@ makeCampaign: protectedProcedure
         message: "User not authenticated",
       });
     }
-    console.log("Authenticated user:", user);
-    await prisma.campaign.create({
+    return await prisma.campaign.create({
       data: {
-        name: input.name, // new field from the input (may be undefined)
-        character: input.character,
+        name: input.name,
         setting: input.setting,
+        character: input.character,
         userId: user.id,
+        // Nested creation of the associated character and its stats:
+        characterModel: {
+          create: {
+            name: input.characterDetails.name,
+            description: input.characterDetails.description,
+            stats: {
+              create: input.characterDetails.stats,
+            },
+          },
+        },
       },
     });
   }),
 
-  getCampaigns: protectedProcedure.query(async ({ ctx }) => {
-    const user = ctx.user;
-    return await prisma.campaign.findMany({
-      where: {
-        userId: user.id,
-      },
-    });
-  }),
+
 });
 
 /** 

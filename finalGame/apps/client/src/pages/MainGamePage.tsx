@@ -5,7 +5,7 @@ import { useTheme } from "../ThemeContext";
 import { useLocation } from "react-router-dom";
 import NavDrawer from "../components/NavDrawer";
 import parchment from "../assets/parchment.jpg"; 
-
+import StatsMenu from "../components/StatsMenu";
 
 
 import WifiIcon from "@mui/icons-material/Wifi";
@@ -27,7 +27,21 @@ interface LocationState {
   campaignId: string;
   character: string;
   setting: string;
+  characterModel?: {
+    name: string;
+    description: string;
+    id: number;
+    stats?: {
+      Strength: number;
+      Dexterity: number;
+      Constitution: number;
+      Intelligence: number;
+      Wisdom: number;
+      Charisma: number;
+    };
+  };
 }
+
 
 export default function MainGamePage() {
   const { theme } = useTheme();
@@ -240,8 +254,7 @@ export default function MainGamePage() {
   return (
     <div className="h-screen w-screen flex flex-col bg-black overflow-hidden">
       {/* Optional NavDrawer */}
-      <NavDrawer />
-
+      <NavDrawer statsId={campaignData.characterModel?.id} />
       {/* Top bar (icons, etc.) */}
       <div className="flex items-center justify-end px-4 py-2 text-white space-x-4">
         <i className="fas fa-signal" />
@@ -253,37 +266,8 @@ export default function MainGamePage() {
       <div className="flex flex-1 overflow-hidden">
         {/* LEFT COLUMN: Player Stats */}
         <div className="w-1/5 min-w-[180px] px-4 py-6 text-white">
-          <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">
-              Player Level
-            </span>
-            <span className="text-green-400">Lv. {campaignStats.level}</span>
-          </div>
-          <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">
-              Health
-            </span>
-            <span className="text-green-400">{campaignStats.health}/100</span>
-          </div>
-          <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">
-              Energy
-            </span>
-            <span className="text-red-400">{campaignStats.energy}/100</span>
-          </div>
-          <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">
-              Difficulty
-            </span>
-            <span className="text-yellow-400">{campaignStats.difficulty}</span>
-          </div>
-          <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">
-              Danger
-            </span>
-            <span className="text-yellow-400">{campaignStats.danger}</span>
-          </div>
-        </div>
+      </div>
+
 
         {/* CENTER COLUMN: Large Parchment Area (Chat) */}
         <div className="flex-1 relative flex flex-col items-center justify-center">
