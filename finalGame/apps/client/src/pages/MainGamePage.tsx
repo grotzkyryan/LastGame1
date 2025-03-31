@@ -41,7 +41,7 @@ export default function MainGamePage() {
     })
   );
 
-  // save campaign data
+  // Save campaign data
   const saveMutation = useMutation(
     trpc.saveGame.mutationOptions({
       onSuccess: () => {
