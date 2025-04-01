@@ -1,6 +1,13 @@
+_(AI Generation has been used in this document)_
+
 # 1. Functional Requirements
 
-_(AI Generation has been used in this section)_
+
+MoSCoW: Each requirement is prefaced with a letter that corresponds to the MoSCoW analysis for our requirements.
+M - a must-have function that we want in version 1.0.
+S - a should-have function that, if we have time, could make it in to the first version. Not required for a MVP.
+C - a could-have: quality-of-life, but not necessary to the final product.
+W - a won't-have describes something that we definitely don't have time for - maybe in future iterations, if desired.
 
 ### 1.1 Gameplay
 
@@ -8,39 +15,47 @@ _(AI Generation has been used in this section)_
 
 - M - **AI Dungeon Master:** Users interact through a terminal, where the AI creates and guides a D&D campaign based on user input.
 
-- M - **Data Management:** The AI generates NPCs, enemies, locations, and items, storing this information to avoid inconsistent or "hallucinated" details.
+- **Data Management:** The AI generates various objects for the game (listed below), storing this information to avoid inconsistent or "hallucinated" details.
+  - S - NPCs
+  - W - enemies 
+  - M - locations
+  - C - items
 
 - M - **Dice Roll Mechanics:** Skill-based actions require a simulated dice roll (1-20) to determine success. The AI decides when dice rolls are necessary.
 
-- S - **Multiplayer Options:** Campaigns can be played solo, with AI companions, locally with friends, or online with other players.
+- W - **Multiplayer Options:** Campaigns can be played solo, with AI companions, locally with friends, or online with other players.
 
-- M - **Dynamic Difficulty:** The AI adjusts the challenge level in real-time based on player performance, ensuring the experience remains engaging and balanced.
+- **Difficulty:** The AI adjusts the challenge level in real-time based on player performance, ensuring the experience remains engaging and balanced.
+  - C - As a manual setting by the user
+  - W - Set dynamically the the AI "dungeon master"
+
 
 ### 1.2 User Interface
 
-- M - **Character Sheet Access:** Users can view their character stats, inventory, and abilities.
+- **Character Sheet Access:** Users can view the following attributes:
+  - M - character stats
+  - C - inventory
+  - W - abilities.
 
 - C - **Event logging:** The system maintains a campaign log, tracking significant events and decisions for reference during gameplay.
 
-- M - **Dynamic Backgrounds:** The AI generates visual backgrounds based on the current campaign setting.
+- W - **Dynamic Backgrounds:** The AI generates visual backgrounds based on the current campaign setting.
 
-- C - **Generated Sprites:** The AI creates visual sprites for NPCs, enemies, and items encountered during the campaign.
+- W - **Generated Sprites:** The AI creates visual sprites for NPCs, enemies, and items encountered during the campaign.
 
-- M - **Narration with Voice Acting:** Text-to-speech functionality provides narration for immersive storytelling.
+- S - **Narration with Voice Acting:** Text-to-speech functionality provides narration for immersive storytelling.
 
 - C - **Mood-Driven Music:** The AI produces background music influenced by genre, location, and campaign mood.
 
 ### 1.3 User Authentication
 
-- M - **Account System:** Users can create accounts to save their campaigns and enable online multiplayer.
+- M - **Account System:** Users can create accounts to save their campaigns.
 
 - S - **Automatic Saving:** Campaigns are saved at predefined intervals or at moments determined optimal by the AI.
 
 # 2. Nonfunctional Requirements
 
-_(AI Generation has been used in this section)_
-
-### 2.1 Non-Functional Requirements for the Customer app
+### 2.1 Non-Functional Requirements for the Customer app (client)
 
 **2.1.1 Performance:**
 
@@ -76,11 +91,11 @@ _(AI Generation has been used in this section)_
 
 - W - The app should support multiple languages, with English as the default, and allow users to select their preferred language.
 
-**2.1.6 Updates and maintenance**
+**2.1.6 Updates and Maintenance**
 
 - M - The app should support automatic updates to ensure users always have the latest features and bug fixes.
 
-- C - The app must notify users of significant updates and provide an option to delay installation.
+- C - The app must notify users of significant updates.
 
 ### 2.2 Non-Functional Requirements for the Server
 
@@ -94,13 +109,13 @@ _(AI Generation has been used in this section)_
 
 **2.2.2 Reliability**
 
-- C - The server must maintain 99.9% uptime, ensuring that game sessions are always available, except for scheduled maintenance.
+- M - The server must maintain 99.9% uptime, ensuring that game sessions are always available, except for scheduled maintenance.
 
 - C - The server must have redundancy and failover mechanisms in place to ensure high availability and minimal downtime.
 
 **2.2.3 Performance**
 
-- M - The server must handle AI Dungeon Mater requests and respond to player actions within 2-5 seconds, even during peak load times.
+- M - The server must handle AI Dungeon Master requests and respond to player actions within 2-5 seconds, even during peak load times.
 
 - C - The server should implement load balancing to ensure consistent performance across multiple game sessions.
 
@@ -124,101 +139,77 @@ _(AI Generation has been used in this section)_
 
 - W - Ensure that AI models running on the server can be updated without disrupting active game sessions.
 
-- C - AI-generated content must undergo testing to ensure it aligns with predefined guidelines and does not produce inappropriate or harmful outputs.
+- M - AI-generated content must undergo testing to ensure it aligns with predefined guidelines and does not produce inappropriate or harmful outputs.
 
-_(AI Generation has been used in this section)_
+# 3 Business Requirements
 
-# 3. Business Requirements
+**3.2 Accessibility and Inclusivity (High Priority)**
 
-**3.1 New Player Acquistion / Retention (High Priority)**
-
-C - As a new player, I want to quickly understand and enjoy the game, preferably through a natural onboarding process.
-
-- Success Criteria: _80%_ of new players complete the onboarding process within 15 minutes.
-- Measurement: Track completion rates and time spent in onboarding tutorials, also make tutorials available to users at all times
-
-S - As a newcomer to D&D, I want access to clear, concise rule explanations so that I can learn the game basics quickly and refer back as I see fit.
-
-- Success Criteria : Create an in-game glossary and rule guide that is accessible at any time from any menu in the game, including during gameplay.
-
-**3.2 Community Building and Engagement(High Priority)**
-
-W - As a player, I want to have the ability to connect with others as I play; I want to share experiences and build lasting relationships with other users.
-
-- Success Criteria : Implement in-game chat, and a friend system
-- Measurement: Number of friend connections made on average per-player
-
-W - As an experienced player, I want to mentor new players so that I can help grow the community and improve my own leadership skills.
-
-- Success Criteria : Develop mentor-mentee matching system with reputation rewards.
-- Measurement : Number of successful mentorship relationships, surveying by the mentors discussing their satisfaction levels.
-
-W - As a creative player, I want to create/share my custom content with the game's community so I can contribute to its ecosystem
-
-- Success Criteria : _25%_ of active players create and share at least one piece of custom content within the first six months.
-
-**3.3 Accessibility and Inclusivity (High Priority)**
-
-W - As a player with disabilities, I want to be able to access all the game features so I can enjoy the game to the fullest extent without limitations.
+S - As a player with disabilities, I want to be able to access all the game features so I can enjoy the game to the fullest extent without limitations.
 
 - Success Criteria: Achieve WCAG 2.2 Level AA compliance across all the platform features
 - Measurement : Regular accessibility audits as well as user testing with diverse ability groups
 
-**3.4 Server Maintenance (High Priority)**
+**3.1 New Player Acquistion / Retention (High Priority)**
 
-W - As a business owner, I want to have a robust server maintenance strategy with frequent checks so we can identify/address potential issues as needed, so we can make sure disruptions of players' games are to a minimum and maintain player satisfaction.
+- C - As a new player, I want to quickly understand and enjoy the game, preferably through a natural onboarding process.
 
-- Success Criteria: Implement a scheduled maintenance program with minimal impact on the peak playing hours. We should provide clear communication to players
-  about upcoming maintenance, with at least a day of notice.
+  - Success Criteria: _90%_ of new players make 10 gameplay decisions in less than 30 minutes of starting a new campaign.
+  - Measurement: Track completion rates and time spent in onboarding tutorials, also make tutorials available to users at all times.
 
-- Measurement: Track player feedback related to server performance and maintenance, rating their satisfaction. Monitor number of player complaints
-  related to any unexpected downtime that may occur.
+- S - As a newcomer to D&D, I want access to clear, concise rule explanations so that I can learn the game basics quickly and refer back as I see fit.
 
-**3.5 Analytics (Medium Priority)**
+  - Success Criteria : Create an in-game glossary and rule guide that is accessible at any time from any menu in the game, including during gameplay.
 
-W - As a game dev, I want to track how often users engage with different features so we can assess their popularity and effectiveness
+**3.3 Community Building and Engagement**
 
-- Success Criteria: Implement system to anonymously collect usage data for all of the game features.
-- Measurement : Track frequency of user for each game feature, calculate the percentage of active users engaging with each of the features. Monitor
+- W - As a player, I want to have the ability to connect with others as I play; I want to share experiences and build lasting relationships with other users.
+
+  - Success Criteria : Implement in-game chat, and a friend system
+  - Measurement: Number of friend connections made on average per-player
+
+**3.4 Server Maintenance**
+
+- W - As a business owner, I want to have a robust server maintenance strategy with frequent checks so we can identify/address potential issues as needed, so we can make sure disruptions of players' games are to a minimum and maintain player satisfaction.
+
+  - Success Criteria: Implement a scheduled maintenance program with minimal impact on the peak playing hours. We should provide clear communication to players about upcoming maintenance, with at least a day of notice.
+  - Measurement: Track player feedback related to server performance and maintenance, rating their satisfaction. Monitor number of player complaints related to any unexpected downtime that may occur.
+
+**3.5 Analytics**
+
+- W - As a game dev, I want to track how often users engage with different features so we can assess their popularity and effectiveness
+
+  - Success Criteria: Implement system to anonymously collect usage data for all of the game features.
+  - Measurement : Track frequency of user for each game feature, calculate the percentage of active users engaging with each of the features. Monitor
   changes in feature usage over time to identify growing or declining trends.
 
-W - As a product manager, I want to use feature usage data to inform development priorities so that we can focus on improving the most impactful aspects
-of the game.
+- W - As a product manager, I want to use feature usage data to inform development priorities so that we can focus on improving the most impactful aspects of the game.
 
-- Success Criteria : Establish a process to review analytics data and incorporate insights. Prioritize feature improvements/developments based on this usage data/feedback.
+  - Success Criteria : Establish a process to review analytics data and incorporate insights. Prioritize feature improvements/developments based on this usage data/feedback.
 
-**3.7 Business Growth**
+**3.7 Data-Driven Decision Making (Low Priority)**
 
-W - As a business, we want to expand our user base so that we can increase market share and revenue.
+- W - As a business, we want to stay ahead of market trends so that we can maintain a competitive edge.
 
-- Success Criteria: Achieve a 20% year-over-year growth in active users for the first three years.
-- Measurement : Track user acquisition rates, retention rates, and market penetration metrics.
+  - Success Criteria: Conduct quarterly market analysis and implement features per year based on trends and user feedback
+  - Measurement: Feature adoption rates, competitive analysis scores.
 
-**3.8 Data-Driven Decision Making (Low Priority)**
+- C - As a player, I want my feedback to be heard and implemented so that the game evolves to meet player needs.
 
-W - As a business, we want to stay ahead of market trends so that we can maintain a competitive edge.
+  - Success Criteria: Establish a transparent feedback system, allowing users to participate in regular community polls and a public roadmap.
+  - Measurement : Number of implemented suggestions, give out community satisfaction surveys to track if user needs are met.
 
-- Success Criteria: Conduct quarterly market analysis and implement features per year based on trends and user feedback
-- Measurement: Feature adoption rates, competitive analysis scores.
+- W - As a business, we want to collect and analyze user data so we can make informed decisions for the game's development and marketing.
 
-C - As a player, I want my feedback to be heard and implemented so that the game evolves to meet player needs.
+  - Success Criteria: Implement a comprehensive analytics system that tracks key performance indicators across all aspects of the platform.
+  - Measurement : Data completeness and accuracy audits, ROI on data-driven decisions.
 
-- Success Criteria: Establish a transparent feedback system, allowing users to participate in regular community polls and a public roadmap.
-- Measurement : Number of implemented suggestions, give out community satisfaction surveys to track if user needs are met.
+**3.8 Brand Development and Marketing (Low Priority)**
 
-W - As a business, we want to collect and analyze user data so we can make informed decisions for the game's development and the marketing.
+- C - As a business, we want to establish a strong brand identity so we can build recognition and establish loyalty within the market.
 
-- Success Criteria: Implement a comprehensive analytics system that tracks key performance indicators across all aspects of the platform.
-
-- Measurement : Data completeness and accuracy audits, ROI on data-driven decisions.
-
-**3.9 Brand Development and Marketing (Low Priority)**
-
-S - As a business, we want to establish a strong brand identity so we can build recognition and establish loyalty within the market.
-
-- Success Criteria: Develop a consistent brand voice and visual identity across all platforms and marketing
-
-- Measurement : Brand recognition surveys, social media engagement metrics
+  - Success Criteria: Develop a consistent brand voice and visual identity across all platforms and marketing\
+  - Measurement : Brand recognition surveys, social media engagement metrics
 
 # 4. User Requirements
 
@@ -226,41 +217,41 @@ Describe how the system will be used by end-users. May capture what the eventual
 
 **4.1 Game Log In Page**
 
-As a high-quality video game, we want to have a solid entry page with player data saved to make gameplay more adaptable and a better custom fit for the user.
+We want to have a solid entry page with player data saved to make gameplay more adaptable and a better custom fit for the user.
 
 - M - As a user, I start by logging into existing account with saved data for the AI to draw on again.
 
 - C - If I forget my password, then I want to be able to use either my phone number or email to obtain a temporary password or set up a password reset.
 
-- M - If it is my first time playing this game, I would start by entering in a username and an associated password.
+- M - If it is my first time playing this game, I would start by making an account with a username and associated password.
 
 **4.2 Loading Screens**
 
 As this game continues we want our users to feel engaged and communicated with during the transition periods of the game.
 
-- C - With that in mind and as a user, I would say that there needs to be a few different, designated loading pages rather than just one static page.
+- W - With that in mind and as a user, there needs to be a few different, designated loading pages rather than just one static page.
 
-- I would need for there to be some sort of familiar background within the loading page.
+- I would want there to be some sort of familiar scene (that aligns with the scenarios of my campaign) as a background within the loading page.
 
-- I would enjoy if there was some sort of gameplay advice that is directly suggested by the AI after it has observed and gathered enough data to accurately assess player skill.
+- I would enjoy if there was some sort of gameplay advice that is directly suggested by the AI after it has observed and gathered enough data to accurately assess player skill and comfortability levels.
 
 **4.3 Home Page**
 
-Once the main load up process has finished, there needs to be a main home page for the user to navigate through to provide a cutting-edge gameplay experience.
+Once the main loading process has finished, there needs to be a main home page for the user to navigate through to provide a cutting-edge gameplay experience.
 
-- C - As an avid gamer, I would want the navigation to include my current progress on the game and what achievements/medals I have earned from my gameplay.
+- W - As an avid gamer, I would want the navigation to include my current progress on the game and what achievements/medals I have earned from my gameplay.
 
-- C - I would need a way to choose whether I was playing solo or inviting others to my host world.
+- W - I would need a way to choose whether I was playing solo or inviting others to my host world.
 
-- W - I would need an in-game function that allows me to choose the difficulty setting of the game as well.
+- C - I would need an in-game function that allows me to choose the difficulty setting of the game as well.
 
 - W - I would want an avatar customizer button that takes you to a page that allows you to change your avatar name and appearance.
 
-- M - When I die, I would need an option to start a new campaign or continue from last save.
+- S - When I die, I would need an option to start a new campaign or continue from last save.
 
 **4.4 Pause Menu**
 
-All great users play amazing games that have pause menus that allow for more advanced customization and nice background music to go with it.
+Many users play amazing games that have pause menus that allow for more advanced customization.
 
 - M - I would want a pause menu that I could select at any given time.
 
@@ -268,37 +259,31 @@ All great users play amazing games that have pause menus that allow for more adv
 
 - S - There should also be a way for me to change the voice type of the AI text-to-speech, or even to mute it. And there should be an option for me to toggle the game music and normal sound off for more user preferences to be delivered to the game.
 
-- M - If any changes in the pause menu are made, there should be a save button that automatically pops up for selection. That way the AI can remember those preferences for subsequent log-ins and gameplay.
-
-- M - I need a quit or a log out button within the pause menu that ensures my progress is saved, so that I can easily exit the game and not need to backtrack to the main page to save my progress.
+- M - If any changes in the pause menu are made, the changes should be saved for future sessions.
 
 **4.5 In-Game Experience**
 
-This page is the most complex as it is ever changing in the background and renders the game in real time for the current player.
-
-- M - I would want either a voice or typing input handler for the AI to receive direct user feedback and rerender the game in real time after user confirmation on their command/query to the AI.
+This page is the most complex as it is constantly changing based on the player's inputs.
 
 - W - During the beginning of a new session, there should be prompts inquiring what genre and gameplay type is desired by the user at that given time. And if the previous gameplay type and genre are the ones I would like to keep then I should skip the selection by clicking on a skip button or not providing any answer.
 
-- W - I need the game to have graphics where my avatar moves 2-dimensionally. My avatar needs to go forward(up), backward(down), left, and right for the bare minimum movement.
-
 - M - I would like a health bar over my avatar and over other players whether they are NPCs or real friends joining me in playing.
 
-- M - I need there to be options for when I run into most monsters/challenges where I can choose whether to engage or escape from them. There will be some where I am required to fight against them because of using all of my escapes too quickly and not letting them recharge for a cooldown or for monsters with special abilities.
+- W - I want there to be options when I run into most challenges where I can choose whether to engage or not. There will be some where I am required to engage because of some system or attributes of the quest/enemy.
 
-- W - I would want a copy ability where if I see a generated character's appearance or a friend's avatar's appearance I like, I can have my character's skin be identical to the other player.
+- W - I want the game to have graphics where my avatar moves 2-dimensionally. My avatar needs to go forward(up), backward(down), left, and right for the bare minimum movement.
 
-- W - I would need a way to track my progress in game by either a points system calculated by how difficult the task or by following a linear-path game from start to finish.
+- W - I would need a way to track my progress in game: for example, a points system calculated by how difficult the task or by following a linear-path game from start to finish.
 
-- C - I would like to add weapon or food trades into the game between either myself and my friends playing or us and the NPCs that are AI-generated.
+- C - I would like to be able to trade weapons or other items between either my friends playing or the AI-generated NPCs.
 
-- M - I would like to have the option to sleep in the game to avoid the higher dangers that would come with night in the gameplay.
+- M - I would want either a voice or typing input handler for the AI to receive direct user feedback and rerender the game in real time after user confirmation on their command/query to the AI.
 
-- W - I want there to be certain missions that dictate how many people are recommended in order to pass/complete said objective. By doing this, I have a good estimate of what I need realistically achieve the goal, while also giving me the option to make it more of a challenge by not bringing a party equal to the recommended number generated by the AI in advance.
+- M - I would like to have the option to sleep in the game, possibly to avoid the higher dangers of night-time.
+
+- W - I want there to be certain quests that dictate a recommended level or how many people are recommended in order to pass/complete it. With this, I have a good estimate of what I need to realistically complete it, while also giving me the option to make it more of a challenge by purposefully engaging without having met the recommendations generated by the AI.
 
 # 5. Identification of User Classes
-
-_(AI Generation has been used in this section)_
 
 - **New Player:** A new player is just starting their D&D journey, often feeling overwhelmed by the rules. They seek guidance and support, valuing straightforward character creation and easy-to-understand gameplay to explore the game without intimidation.
 - **D&D Player:** A D&D player actively participates in campaigns, enjoying storytelling and role-playing. They have a foundational understanding of the game and invest time in character development, seeking meaningful interactions and memorable experiences within the game world.
@@ -308,11 +293,9 @@ _(AI Generation has been used in this section)_
 
 # 6. User Stories
 
-_(AI Generation has been used in this section)_
-
 ### New Player Use Case Stories
 
-- As a new player, I want to receive guided tutorials on gameplay mechanics so that I can learn how to play D&D without feeling overwhelmed.
+- As a new player, I want to receive assistance on gameplay mechanics so that I can learn how to play without feeling overwhelmed.
 - As a new player, I want to have access to pre-made characters and campaigns so that I can jump into the game quickly and enjoy the experience without extensive preparation.
 - As a new player, I want to ask the AI for rule clarifications during gameplay so that I can understand the game better and make informed decisions.
 - As a new player, I want to play this game without needing to know about its mechanics.
@@ -342,11 +325,11 @@ _(AI Generation has been used in this section)_
 
 ### Developer Use Case Stories
 
-- As a developer, I want people to experience the fun of D&D online.
+- As a developer, I want people to experience the fun of fantasy adventure games.
 - As a developer, I want to be able to easily add new features.
 - As a developer, I want to experiment with different AI models for character and story generation so that I can identify the most effective approaches for enhancing gameplay.
 - As a developer, I want to receive real-time analytics on player engagement with AI features so that I can make data-driven decisions to enhance the game’s design and functionality.
-- As a developer, I want to create and modify game mechanics through code so that I can implement new features and ensure they integrate well with existing systems.
+- As a developer, I want to create and modify game mechanics so that I can implement new features and ensure they integrate well with existing systems.
 - As a developer, I want to document the AI's decision-making processes so that I can better understand its behavior and make informed adjustments to improve player experience.
 
 # 7. Use Case Diagrams

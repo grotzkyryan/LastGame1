@@ -1,9 +1,13 @@
-import BusinessCenterIcon from "@mui/icons-material/BusinessCenterOutlined";
-import Help from "@mui/icons-material/HelpOutlined";
-import StatsMenu from "./StatsMenu";
-import HelpMenu from "./HelpMenu";
+import BusinessCenterIcon from '@mui/icons-material/BusinessCenterOutlined';
+import Help from '@mui/icons-material/HelpOutlined';
+import StatsMenu from './StatsMenu';
+import HelpMenu from './HelpMenu';
 
-export default function NavDrawer() {
+interface NavDrawerProps {
+  statsId?: number; // Make it optional if not always available
+}
+
+export default function NavDrawer({ statsId }: NavDrawerProps) {
   return (
     <div className="drawer">
       <input id="help-drawer" type="checkbox" className="drawer-toggle" />
@@ -15,25 +19,17 @@ export default function NavDrawer() {
             {/* Page content */}
             <div className="navbar bg-base-100 shadow-sm">
               <div className="flex-1">
-                <span className="text-2xl font-bold text-amber-900 m-2">
-                  LastGame
-                </span>
+                <span className="text-2xl font-bold text-amber-900 m-2">LastGame</span>
               </div>
               <div className="flex-none">
-                <ul className="menu menu-horizontal px-1 gap-2">
+                <ul className="menu menu-horizontal px-1">
                   <li>
-                    <label
-                      htmlFor="stats-drawer"
-                      className="btn btn-primary drawer-button"
-                    >
+                    <label htmlFor="stats-drawer" className="btn btn-primary drawer-button">
                       <BusinessCenterIcon />
                     </label>
                   </li>
                   <li>
-                    <label
-                      htmlFor="help-drawer"
-                      className="btn btn-primary drawer-button"
-                    >
+                    <label htmlFor="help-drawer" className="btn btn-primary drawer-button">
                       <Help />
                     </label>
                   </li>
@@ -42,27 +38,22 @@ export default function NavDrawer() {
             </div>
           </div>
           <div className="drawer-side">
-            <label
-              htmlFor="stats-drawer"
-              aria-label="close sidebar"
-              className="drawer-overlay"
-            ></label>
+            <label htmlFor="stats-drawer" aria-label="close sidebar" className="drawer-overlay"></label>
             <div className="menu bg-base-200 text-base-content min-h-full w-80 p-4">
-              {/* Sidebar content components here: inventory, settings, or stats */}
-              <StatsMenu />
+              {statsId ? (
+                <StatsMenu characterId={statsId} />
+              ) : (
+                <p className="text-yellow-200">No character stats available.</p>
+              )}
             </div>
           </div>
         </div>
-        {/* end Stats drawer */}
+        {/* End Stats drawer */}
       </div>
       <div className="drawer-side">
-        <label
-          htmlFor="help-drawer"
-          aria-label="close sidebar"
-          className="drawer-overlay"
-        ></label>
+        <label htmlFor="help-drawer" aria-label="close sidebar" className="drawer-overlay"></label>
         <div className="menu bg-base-200 text-base-content min-h-full w-80 p-4">
-          {/* Sidebar content components here: inventory, settings, or stats */}
+          {/* Sidebar content components here: inventory, settings, etc. */}
           <HelpMenu />
         </div>
       </div>
