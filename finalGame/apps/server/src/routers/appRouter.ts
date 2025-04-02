@@ -267,7 +267,45 @@ export const appRouter = t.router({
     return statsRecord;
   }),
 
-  
+  updateXP: publicProcedure
+  .input(z.object({
+    characterId: z.number(),
+    xp: z.number()
+  }))
+  .mutation(async ({ input }) => {
+    const { characterId, xp } = input;
+    console.log("Updating XP for characterId:", characterId);
+
+    // First check if the stats record exists
+    const existingStats = await prisma.stats.findUnique({
+      where: {
+        characterId
+      }
+    });
+    console.log("Existing stats:", existingStats);
+
+    if (!existingStats) {
+      console.error("No stats record found for characterId:", characterId);
+      throw new TRPCError({
+        code: "NOT_FOUND",
+        message: `No stats record found for characterId: ${characterId}`
+      });
+    }
+
+    const updatedStats = await prisma.stats.update({
+      where: {
+        characterId
+      },
+      data: {
+        xp: {
+          increment: xp
+        }
+      }
+    });
+
+    console.log("Updated stats:", updatedStats);
+    return updatedStats;
+  }),
 
   makeCampaign: publicProcedure
   .input(

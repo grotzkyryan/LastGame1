@@ -32,6 +32,7 @@ interface LocationState {
     description: string;
     id: number;
     stats?: {
+      xp: number;
       Strength: number;
       Dexterity: number;
       Constitution: number;
@@ -216,6 +217,12 @@ export default function MainGamePage() {
   function rollDice(numDice: number, sides: number): number {
       return Math.floor(Math.random() * sides) + 1;
   }
+
+  const statsQuery = useQuery(trpc.getStats.queryOptions({
+    characterId: Number(campaignData.characterModel?.id)
+  }));
+
+  const updateXP = useMutation(trpc.updateXP.mutationOptions());
   // Handle when a game option is selected
   const handleOptionSelect = (option: GameOption) => {
     const stats = campaignData?.characterModel?.stats;
@@ -223,12 +230,10 @@ export default function MainGamePage() {
     let diceRoll = null;
     let totalRoll = null;
     let xp = null;
-    let difficulty = null;
     if (stats && (option.text.includes("Charisma") || option.text.includes("Persuasion") || option.text.includes("Intimidation") || option.text.includes("Deception") || option.text.includes("Performance"))) {
       modifier = calculateAbilityModifier(stats.Charisma);
       diceRoll = rollDice(1, 20);
       totalRoll = diceRoll + modifier;
-      difficulty = option.text.slice(option.text.indexOf(" ") + 1);
     }
     else if (stats && (option.text.includes("Dexterity") || option.text.includes("Stealth") || option.text.includes("Acrobatics") || option.text.includes("Sleight of Hand"))) {
       modifier = calculateAbilityModifier(stats.Dexterity)
@@ -264,15 +269,25 @@ export default function MainGamePage() {
       const difficultyMatch = option.text.match(/DC\s*(\d+)/);
       const difficulty = difficultyMatch ? Number(difficultyMatch[1]) : 0;
       console.log("The difficulty is " + difficulty);
-      if (totalRoll >= difficulty) {
+
+      if (totalRoll != null && totalRoll >= difficulty) {
         console.log("Success");
         xp = xp;
         console.log("You earned " + xp + "XP");
+        updateXP.mutateAsync({
+          characterId: Number(campaignData.characterModel?.id),
+          xp: xp
+        });
       } else {
         console.log("Failure");
         xp = xp / 2;
         console.log("You earned " + xp + "XP");
+        updateXP.mutateAsync({
+          characterId: Number(campaignData.characterModel?.id),
+          xp: xp,
+        });
       }
+      statsQuery.refetch();
     }
     const newPrompt = `Context: ${gameContext}\nSelected Option: ${option.text}\nDice Roll: ${totalRoll}\nWhat happens next?`;
 
@@ -384,6 +399,12 @@ export default function MainGamePage() {
               Danger
             </span>
             <span className="text-yellow-400">{campaignStats.danger}</span>
+          </div>
+          <div className="mb-4">
+            <span className="block font-semibold text-sm uppercase opacity-75">
+              XP
+            </span>
+            <span className="text-green-400">{statsQuery.data?.xp}</span>
           </div>
           <div className="mt-4">
             <button
