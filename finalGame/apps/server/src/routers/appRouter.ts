@@ -155,94 +155,9 @@ export const appRouter = t.router({
     return "";
   }),
 
-  loadMainGame: protectedProcedure
-    .input(z.object({ campaignId: z.number() }))
-    .query(async ({ input, ctx }) => {
-      await loadGeminiClient();
-      const { campaignId } = input;
-      const { id } = ctx.user;
-
-      const campaign = await prisma.campaign.findUnique({
-        where: {
-          id: campaignId,
-          userId: id,
-        },
-      });
-
-      if (!campaign) {
-        throw new TRPCError({
-          code: "NOT_FOUND",
-          message: "Campaign not found",
-        });
-      }
-
-      const events = await prisma.event.findMany({
-        where: {
-          campaignId,
-        },
-        orderBy: {
-          timeStamp: "asc",
-        },
-      });
-
-      if (!events.length) {
-        const result = await geminiModel!.generateContent(
-          `You are a Dungeon Master. The setting is: ${campaign.setting}. The player character is: ${campaign.character}. Please start the game by describing the scene and asking what the player would like to do.`
-        );
-        const response = result.response;
-        const text = response.text();
-
-        const newEvent = await prisma.event.create({
-          data: {
-            description: text,
-            campaignId,
-          },
-        });
-
-        events.push(newEvent);
-      }
-
-      return { campaign, events };
-    }),
-
-  saveGame: protectedProcedure
-    .input(
-      z.object({
-        campaignId: z.number(),
-        messages: z.array(
-          z.object({ id: z.number(), sender: z.string(), text: z.string() })
-        ),
-      })
-    )
-    .mutation(async ({ input }) => {
-      await loadGeminiClient();
-      const { campaignId, messages } = input;
-
-      if (!messages.length) {
-        return {
-          success: true,
-        };
-      }
-
-      const result = await geminiModel!.generateContent(
-        "You are a Dungeon Master. Generate a summary for the campaign based on the following messages: " +
-          "\n\n" +
-          JSON.stringify(messages)
-      );
-      const response = result.response;
-      const text = response.text();
-
-      await prisma.event.create({
-        data: {
-          description: text,
-          campaignId,
-        },
-      });
-
-      return {
-        success: true,
-      };
-    }),
+  loadMainGame: publicProcedure.query(() => {
+    return "";
+  }),
 
   getUsers: publicProcedure.query(async () => {
     return await prisma.user.findMany();
@@ -332,47 +247,7 @@ export const appRouter = t.router({
     });
   }),
 
-  makeStat: publicProcedure
-  .input(
-    z.object({
-      characterId: z.string(),
-      stats: z.object({
-        strength: z.number().min(1).max(30),
-        dexterity: z.number().min(1).max(30),
-        intelligence: z.number().min(1).max(30),
-        constitution: z.number().min(1).max(30),
-        wisdom: z.number().min(1).max(30),
-        charisma: z.number().min(1).max(30),
-        hp: z.number().min(1).max(1000),
-        xp: z.number().min(1).max(1000000),
-        level: z.number().min(1).max(20),
-      }),
-    })
-  )
-  .mutation(async ({ ctx, input }) => {
-    const user = ctx.user;
-    if (!user) {
-      throw new TRPCError({
-        code: "UNAUTHORIZED",
-        message: "User not authenticated",
-      });
-    }
 
-    return await prisma.stats.create({
-      data: {
-        characterId: Number(input.characterId),
-        Strength: Number(input.stats.strength),
-        Dexterity: Number(input.stats.dexterity),
-        Intelligence: Number(input.stats.intelligence),
-        Constitution: Number(input.stats.constitution),
-        Wisdom: Number(input.stats.wisdom),
-        Charisma: Number(input.stats.charisma),
-        hp: Number(input.stats.hp),
-        xp: Number(input.stats.xp),
-        level: Number(input.stats.level)
-      },
-    });
-  }),
 });
 
 /** 
@@ -380,7 +255,7 @@ export const appRouter = t.router({
  * Also uses the lazy-load approach.
  */
 export async function callGeminiFromRouter(
-  prompt: string
+  prompt: string,
 ): Promise<string | null> {
   try {
     await loadGeminiClient(); // Ensure AI client is loaded.
