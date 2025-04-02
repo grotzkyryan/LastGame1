@@ -15,15 +15,15 @@ export type ActionType = "attack" | "skill" | "save" | "ability" | "generic"
 // Context for determining roll difficulty
 export interface RollContext {
   actionType: ActionType
-  difficulty?: numb
-  advantage?: boolean 
-  disadvantage?: boolean 
+  difficulty?: number
+  advantage?: boolean
+  disadvantage?: boolean
+  modifier?: number
 }
 
 //Roll a d20 die and determine success based on context
 export function rollD20(context: RollContext = { actionType: "generic" }): DiceRollResult {
-
-    let roll1 = Math.floor(Math.random() * 20) + 1
+  let roll1 = Math.floor(Math.random() * 20) + 1
 
   // Handle advantage/disadvantage
   if (context.advantage || context.disadvantage) {
@@ -52,9 +52,7 @@ export function rollD20(context: RollContext = { actionType: "generic" }): DiceR
   }
 }
 
-
- //Component to display a dice roll result with animation
-
+//Component to display a dice roll result with animation
 export const DiceRollDisplay: React.FC<{
   result?: DiceRollResult
   onRollComplete?: (result: DiceRollResult) => void
@@ -221,4 +219,3 @@ export function getRollContext(action: string): RollContext {
 
   return context
 }
-
