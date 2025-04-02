@@ -57,7 +57,8 @@ export default function MainGamePage() {
   const [gameContext, setGameContext] = useState("");
   const [gameOptions, setGameOptions] = useState<GameOption[]>([]);
   const nextId = useRef(0);
-  const chatContainerRef = useRef<HTMLDivElement>(null);
+  const chatRef = useRef<HTMLDivElement>(null);
+  const [isAtBottom, setIsAtBottom] = useState(true);
 
   // TRPC mutation
   const mutation = useMutation(trpc.generateResponse.mutationOptions());
@@ -157,13 +158,13 @@ export default function MainGamePage() {
 
   // Scroll to bottom on new messages
   useEffect(() => {
-    if (chatContainerRef.current) {
-      chatContainerRef.current.scrollTo({
-        top: chatContainerRef.current.scrollHeight,
+    if (isAtBottom && chatRef.current) {
+      chatRef.current.scrollTo({
+        top: chatRef.current.scrollHeight,
         behavior: "smooth",
       });
     }
-  }, [chatMessages]);
+  }, [chatMessages, isAtBottom]);
 
   // Send text input from the player
   const handleSend = () => {
@@ -389,13 +390,12 @@ export default function MainGamePage() {
               to scroll inside the parchment area. 
             */}
             <div
-              ref={chatContainerRef}
-              className={`
-                absolute inset-0
-                overflow-auto
-                p-6
-                ${textColorClasses}
-              `}
+              ref={chatRef}
+              className="flex flex-col flex-grow overflow-y-auto"
+              onScroll={(e) => {
+                const element = e.target as HTMLDivElement;
+                setIsAtBottom(element.scrollTop + element.offsetHeight >= element.scrollHeight);
+              }}
             >
               {data?.events.map((event) => (
                 <div className="italic text-gray-800 mb-2" key={event.id}>
@@ -431,7 +431,7 @@ export default function MainGamePage() {
                       {msg.text}
                     </div>
                   ) : (
-                      <div className="font-semibold text-right text-blue-900">
+                    <div className="font-semibold text-right text-blue-900">
                       {msg.text}
                     </div>
                   )}
@@ -441,15 +441,15 @@ export default function MainGamePage() {
 
             {/* Game options in a fixed position with distinct background */}
             {gameOptions.length > 0 && (
-              <div className="sticky bottom-0 left-0 right-0 mt-auto">
+              <div className="mt-4">
                 <div className="bg-[#f4e4bc] border-t-2 border-[#d4b48c] p-4 shadow-inner">
                   <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
                     {gameOptions.map((option) => (
                       <button
                         key={option.id}
                         onClick={() => handleOptionSelect(option)}
-                        className="                    block w-auto text-center bg-yellow-500 text-xl text-red-700 font-[cursive] py-2 rounded shadow-md hover:bg-yellow-400 transition-colors
-                      ">
+                        className="block w-auto text-center bg-yellow-500 text-xl text-red-700 font-[cursive] py-2 rounded shadow-md hover:bg-yellow-400 transition-colors"
+                      >
                         {option.text}
                       </button>
                     ))}
