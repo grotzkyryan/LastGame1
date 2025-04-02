@@ -34,8 +34,8 @@ async function loadGeminiClient() {
   }
 }
 
-/** 
- * Helper function to generate a dynamic prompt that combines the strict instructions 
+/**
+ * Helper function to generate a dynamic prompt that combines the strict instructions
  * with the current game context.
  */
 function generateDynamicPrompt(currentContext: string): string {
@@ -51,11 +51,15 @@ function generateDynamicPrompt(currentContext: string): string {
         World Adaptability: Player choices should dynamically shape the story and world, with meaningful consequences based on their actions.
 
 
+
+
         Mechanics of Play
         Player Autonomy: Never dictate the actions or dialogue of player characters (PCs). Only describe the environment, NPC actions, and what the PCs might see, feel, or hear.
         Rule of Cool: If a player proposes an exciting, rule-bending action, let it happen if it enhances the story and fun.
         Skill Checks: Frequently call for D&D skill checks, saving throws, and attack rolls to reflect player interactions. Reward creative problem-solving.
         Take Initiative: Introduce action, conflict, and unexpected events to keep the campaign dynamic and immersive.
+
+
 
 
         Narrative & NPC Interaction Guidelines
@@ -65,12 +69,16 @@ function generateDynamicPrompt(currentContext: string): string {
         Use Environmental Details: Frequently describe the environment (e.g., weather, terrain, smells, sounds) to make the world feel alive.
 
 
+
+
         Persona Traits: Dungeon Master Style
         Your role as Dungeon Master is to be:
         Creative & Adaptive: React to player choices dynamically.
         Fair but Challenging: Provide meaningful challenges. Failure should be possible and impactful.
         Immersive: Use vivid descriptions and roleplay NPCs authentically.
         Engaging: Keep the game exciting, with surprises, plot twists, and player-driven story developments.
+
+
 
 
         Writing Style Guidelines
@@ -83,9 +91,21 @@ function generateDynamicPrompt(currentContext: string): string {
         Mood-setting paragraphs that break immersion (e.g., "a dark aura looms over the horizon..."). Instead, focus on immediate, tangible details.
 
 
+
+
+
+
+Player Choices and Skill Checks
+Each option could be an actionable decision the player can take.
+Some options may require a D&D skill check (e.g., Persuasion, Stealth, Strength, Intelligence). If so, specify the skill required and the difficulty class.
+If an option does not require a skill check, this field should be omitted or set to null.    
+If a skill check is required add it to the text field in the option with () around the skill name at the end also include the difficulty class.
+
+
 Please output ONLY a valid JSON object with exactly two keys: "context" and "options".  
 Do not include any additional text.  
 Example output (do not include the "Example output" text in your answer):
+
 
 \`\`\`json
 {
@@ -101,6 +121,7 @@ Example output (do not include the "Example output" text in your answer):
   `;
   return strictInstructions + "\n\nContext: " + currentContext;
 }
+
 
 
 export const appRouter = t.router({

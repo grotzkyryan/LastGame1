@@ -206,21 +206,66 @@ export default function MainGamePage() {
     setInputValue("");
   };
 
+  // Ability modifier calculation
+  function calculateAbilityModifier(score: number): number {
+    return Math.floor(score / 2) - 5;
+  }
+ 
+  // dice roll
+  function rollDice(numDice: number, sides: number): number {
+      return Math.floor(Math.random() * sides) + 1;
+  }
   // Handle when a game option is selected
   const handleOptionSelect = (option: GameOption) => {
-    const diceRoll = Math.floor(Math.random() * 40) + 1;
-    const newPrompt = `Context: ${gameContext}\nSelected Option: ${option.text}\nDice Roll: ${diceRoll}\nWhat happens next?`;
+    const stats = campaignData?.characterModel?.stats;
+    let modifier = null;
+    let diceRoll = null;
+    let totalRoll = null;
+    if (stats && (option.text.includes("Charisma") || option.text.includes("Persuasion") || option.text.includes("Intimidation") || option.text.includes("Deception") || option.text.includes("Performance"))) {
+      modifier = calculateAbilityModifier(stats.Charisma);
+      diceRoll = rollDice(1, 20);
+      totalRoll = diceRoll + modifier;
+    }
+    else if (stats && (option.text.includes("Dexterity") || option.text.includes("Stealth") || option.text.includes("Acrobatics") || option.text.includes("Sleight of Hand"))) {
+      modifier = calculateAbilityModifier(stats.Dexterity)
+      diceRoll = rollDice(1, 20);
+      totalRoll = diceRoll + modifier;
+    }
+    else if (stats && (option.text.includes("Strength") || option.text.includes("Athletics") || option.text.includes("Swim") || option.text.includes("Climb") || option.text.includes("Jump") || option.text.includes("Grapple"))) {
+      modifier = calculateAbilityModifier(stats.Strength)
+      diceRoll = rollDice(1, 20);
+      totalRoll = diceRoll + modifier;
+    }
+    else if (stats && (option.text.includes("History") || option.text.includes("Geography") || option.text.includes("Arcana") || option.text.includes("Investigation") || option.text.includes("Nature") || option.text.includes("Religion") || option.text.includes("Intelligence"))) {
+      modifier = calculateAbilityModifier(stats.Intelligence)
+      diceRoll = rollDice(1, 20);
+      totalRoll = diceRoll + modifier;
+    }
+    else if (stats && (option.text.includes("Wisdom") || option.text.includes("Animal Handling") || option.text.includes("Perception") || option.text.includes("Survival") || option.text.includes("Insight") || option.text.includes("Medicine"))) {
+      modifier = calculateAbilityModifier(stats.Wisdom);
+      diceRoll = rollDice(1, 20);
+      totalRoll = diceRoll + modifier;
+    }
+    else if (stats && option.text.includes("Constitution")) {
+      modifier = calculateAbilityModifier(stats.Constitution)
+      diceRoll = rollDice(1, 20);
+      totalRoll = diceRoll + modifier;
+    }
+    const newPrompt = `Context: ${gameContext}\nSelected Option: ${option.text}\nDice Roll: ${totalRoll}\nWhat happens next?`;
+
 
     // Add the player's decision to the chat
     const userDecisionMessage: ChatMessage = {
       id: nextId.current++,
       sender: "user",
-      text: `I choose: ${option.text} (Dice Roll: ${diceRoll})`
+      text: `I choose: ${option.text}\n(Dice Roll: ${diceRoll})\n${modifier ? `Modifier: ${modifier}` : ''}\nfinal roll point: ${totalRoll}`
     };
     setChatMessages((prev) => [...prev, userDecisionMessage]);
 
+
     // Clear the current options
     setGameOptions([]);
+
 
     const placeholderId = nextId.current++;
     const placeholderMessage: ChatMessage = {
@@ -229,6 +274,7 @@ export default function MainGamePage() {
       text: "Dungeon Master is typing...",
     };
     setChatMessages((prev) => [...prev, placeholderMessage]);
+
 
     mutation.mutate(
       { prompt: newPrompt },
