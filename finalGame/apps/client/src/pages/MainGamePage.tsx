@@ -105,21 +105,35 @@ export default function MainGamePage() {
     }
   };
 
-  // Initial game setup when component mounts
+  // Load campaign data
+  const { data } = useQuery(
+    trpc.loadMainGame.queryOptions({
+      campaignId: Number(campaignData.campaignId),
+    })
+  );
+
   useEffect(() => {
-    if (campaignData) {
-      const initialPrompt = `You are a Dungeon Master. The setting is: ${campaignData.setting}. The player character is: ${campaignData.character}. Please start the game by describing the scene and asking what the player would like to do.`;
-      
+    // Ensure campaignData and saved summary (data.events[0]) are available
+    if (campaignData && data && data.events && data.events.length > 0) {
+
+      console.log()
+      // Get the saved summary from the first event
+      const savedSummary = data.events[data.events.length-1].description;
+      console.log(savedSummary);
+      // Build a prompt that instructs the AI to generate only options based on the saved summary.
+      // The context remains the saved summary.
+      const optionsPrompt = `You are a Dungeon Master. Given the following campaign summary: "${savedSummary}", please output ONLY a valid JSON object with exactly two keys: "context" and "options". The "context" key must be exactly the provided campaign summary, and the "options" key should be an array of exactly four objects. Each object must have an "id" (a unique identifier) and a "text" (describing a possible next action) property. Do not modify the context.`;
+  
       const placeholderId = nextId.current++;
       const placeholderMessage: ChatMessage = {
         id: placeholderId,
         sender: "ai",
-        text: "Dungeon Master is setting up the game...",
+        text: "Loading campaign...",
       };
       setChatMessages([placeholderMessage]);
-
+  
       mutation.mutate(
-        { prompt: initialPrompt },
+        { prompt: optionsPrompt },
         {
           onSuccess: (response) => {
             handleResponse(response, placeholderId);
@@ -129,20 +143,15 @@ export default function MainGamePage() {
               {
                 id: placeholderId,
                 sender: "ai",
-                text: "Error: Failed to start the game. Please try again."
+                text: "Error: Failed to generate options. Please try again."
               }
             ]);
-          },
+          }
         }
       );
     }
-  }, [campaignData]);
-  // Load campaign data
-  const { data } = useQuery(
-    trpc.loadMainGame.queryOptions({
-      campaignId: Number(campaignData.campaignId),
-    })
-  );
+  }, [campaignData, data]);
+  
 
   // Save campaign data
   const saveMutation = useMutation(
@@ -411,55 +420,54 @@ export default function MainGamePage() {
               We can place an absolutely-positioned container if you want text 
               to scroll inside the parchment area. 
             */}
-            <div
-              ref={chatRef}
-              className="flex flex-col flex-grow overflow-y-auto"
-              onScroll={(e) => {
-                const element = e.target as HTMLDivElement;
-                setIsAtBottom(element.scrollTop + element.offsetHeight >= element.scrollHeight);
-              }}
+<div
+  ref={chatRef}
+  className="flex flex-col flex-grow overflow-y-auto"
+  onScroll={(e) => {
+    const element = e.target as HTMLDivElement;
+    setIsAtBottom(
+      element.scrollTop + element.offsetHeight >= element.scrollHeight
+    );
+  }}
+>
+
+  
+  {chatMessages.map((msg) => (
+    <div key={msg.id} className="mb-2">
+      {msg.sender === "ai" ? (
+        <div className="italic text-gray-800">
+          {msg.text === "Dungeon Master is typing..." && (
+            <svg
+              className="inline-block animate-spin h-5 w-5 text-blue-500 mr-2"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
             >
-              {data?.events.map((event) => (
-                <div className="italic text-gray-800 mb-2" key={event.id}>
-                  {event.description}
-                </div>
-              ))}
-              {chatMessages.map((msg) => (
-                <div key={msg.id} className="mb-2">
-                  {msg.sender === "ai" ? (
-                    <div className="italic text-gray-800">
-                      {msg.text === "Dungeon Master is typing..." && (
-                        <svg
-                          className="inline-block animate-spin h-5 w-5 text-blue-500 mr-2"
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                        >
-                          <circle
-                            className="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            strokeWidth="4"
-                          ></circle>
-                          <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8v8z"
-                          ></path>
-                        </svg>
-                      )}
-                      {msg.text}
-                    </div>
-                  ) : (
-                    <div className="font-semibold text-right text-blue-900">
-                      {msg.text}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
+              ></circle>
+              <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8v8z"
+              ></path>
+            </svg>
+          )}
+          {msg.text}
+        </div>
+      ) : (
+        <div className="font-semibold text-right text-blue-900">
+          {msg.text}
+        </div>
+      )}
+    </div>
+  ))}
+</div>
 
             {/* Game options in a fixed position with distinct background */}
             {gameOptions.length > 0 && (
