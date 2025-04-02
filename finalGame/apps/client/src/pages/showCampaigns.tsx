@@ -46,6 +46,10 @@ export default function CampaignListPage() {
         }
       });
     };
+
+    const handleBackClick = () => {
+      navigate("/main_menu");
+    }
     
   
     console.log(campaigns); // Log campaigns to check if they contain all items
@@ -53,6 +57,27 @@ export default function CampaignListPage() {
     return (
       <div className="min-h-screen bg-black p-4">
         <div className="max-w-4xl mx-auto">
+
+
+{/* Back button */}
+<button 
+          className="flex items-center text-yellow-300 hover:text-yellow-500 mb-4"
+          onClick={handleBackClick}
+        >
+          <svg 
+            className="w-6 h-6 mr-2" 
+            fill="none" 
+            stroke="currentColor" 
+            strokeWidth="2" 
+            viewBox="0 0 24 24" 
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          Back to Main Menu
+        </button>
+
+
           <h1 className="text-3xl font-bold mb-6 text-yellow-300">My Campaigns</h1>
           {isLoading ? (
             <p className="text-yellow-200">Loading campaigns...</p>
