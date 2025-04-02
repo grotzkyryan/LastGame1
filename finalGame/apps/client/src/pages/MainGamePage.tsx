@@ -281,7 +281,7 @@ export default function MainGamePage() {
     const userDecisionMessage: ChatMessage = {
       id: nextId.current++,
       sender: "user",
-      text: `I choose: ${option.text}\n(Dice Roll: ${diceRoll})\n${modifier ? `Modifier: ${modifier}` : ''}\nfinal roll point: ${totalRoll}`
+      text: `I choose: ${option.text}\n(Dice Roll: ${diceRoll})\n${modifier ? `Modifier: ${modifier}` : ''}\nfinal roll point: ${totalRoll}\nEarned ${xp}XP`
     };
     setChatMessages((prev) => [...prev, userDecisionMessage]);
 
