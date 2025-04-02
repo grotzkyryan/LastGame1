@@ -222,10 +222,13 @@ export default function MainGamePage() {
     let modifier = null;
     let diceRoll = null;
     let totalRoll = null;
+    let xp = null;
+    let difficulty = null;
     if (stats && (option.text.includes("Charisma") || option.text.includes("Persuasion") || option.text.includes("Intimidation") || option.text.includes("Deception") || option.text.includes("Performance"))) {
       modifier = calculateAbilityModifier(stats.Charisma);
       diceRoll = rollDice(1, 20);
       totalRoll = diceRoll + modifier;
+      difficulty = option.text.slice(option.text.indexOf(" ") + 1);
     }
     else if (stats && (option.text.includes("Dexterity") || option.text.includes("Stealth") || option.text.includes("Acrobatics") || option.text.includes("Sleight of Hand"))) {
       modifier = calculateAbilityModifier(stats.Dexterity)
@@ -251,6 +254,25 @@ export default function MainGamePage() {
       modifier = calculateAbilityModifier(stats.Constitution)
       diceRoll = rollDice(1, 20);
       totalRoll = diceRoll + modifier;
+    }
+
+    // Determine how much xp the player gets based on if the roll was a success or failure
+    if (option.text.includes("XP")) {
+      const match = option.text.match(/(\d+)\s*XP/);
+      xp = match ? Number(match[1]) : 0;
+      console.log("The xp is " + xp);
+      const difficultyMatch = option.text.match(/DC\s*(\d+)/);
+      const difficulty = difficultyMatch ? Number(difficultyMatch[1]) : 0;
+      console.log("The difficulty is " + difficulty);
+      if (totalRoll >= difficulty) {
+        console.log("Success");
+        xp = xp;
+        console.log("You earned " + xp + "XP");
+      } else {
+        console.log("Failure");
+        xp = xp / 2;
+        console.log("You earned " + xp + "XP");
+      }
     }
     const newPrompt = `Context: ${gameContext}\nSelected Option: ${option.text}\nDice Roll: ${totalRoll}\nWhat happens next?`;
 

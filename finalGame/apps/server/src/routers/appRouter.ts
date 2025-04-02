@@ -88,7 +88,7 @@ Each option could be an actionable decision the player can take.
 Some options may require a D&D skill check (e.g., Persuasion, Stealth, Strength, Intelligence). If so, specify the skill required and the difficulty class.
 If an option does not require a skill check, this field should be omitted or set to null.   
 With each choice that requires a skill check, the player earns XP based on the difficulty class. 
-If a skill check is required add it to the text field in the option with () around the skill name at the end also include the difficulty class as well as the XP amount, separate them with a comma.
+If a skill check is required add it to the text field in the option with () around the skill name at the end also include the difficulty class as well as the XP amount, separate them with a comma also have a space between the xp amount and "XP".
 
 
 
