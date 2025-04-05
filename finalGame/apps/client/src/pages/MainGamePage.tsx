@@ -30,16 +30,16 @@ interface LocationState {
     description: string
     id: number
     stats?: {
-      xp: number;
-      Strength: number;
-      Dexterity: number;
-      Constitution: number;
-      Intelligence: number;
-      Wisdom: number;
-      Charisma: number;
-    };
-  };
-
+      xp: number
+      hp: number
+      Strength: number
+      Dexterity: number
+      Constitution: number
+      Intelligence: number
+      Wisdom: number
+      Charisma: number
+    }
+  }
 }
 
 export default function MainGamePage() {
@@ -55,17 +55,17 @@ export default function MainGamePage() {
   // New state variables for narrative context and dynamic options
   const [gameContext, setGameContext] = useState("")
   const [gameOptions, setGameOptions] = useState<GameOption[]>([])
-  // Add a state for the dice roll result after the other state declarations
+  // Dice roll states
   const [diceRollResult, setDiceRollResult] = useState<DiceRollResult | undefined>(undefined)
   const [showDiceRoller, setShowDiceRoller] = useState(false)
   const nextId = useRef(0)
   const chatRef = useRef<HTMLDivElement>(null)
   const [isAtBottom, setIsAtBottom] = useState(true)
 
-  // TRPC mutation
+  // TRPC mutation for generating responses
   const mutation = useMutation(trpc.generateResponse.mutationOptions())
 
-  // Utility function to extract JSON from a markdown code block
+  // Utility: extract JSON from a markdown code block
   function extractJsonFromResponse(response: string): string {
     const regex = /```json\s*([\s\S]*?)\s*```/
     const match = regex.exec(response)
@@ -75,9 +75,8 @@ export default function MainGamePage() {
     return response
   }
 
-  // Helper to parse the response and update state
+  // Parse the response and update state
   const handleResponse = (response: string, placeholderId: number) => {
-    // Remove any markdown formatting
     const cleanResponse = extractJsonFromResponse(response)
     console.log("Cleaned JSON response:", cleanResponse)
     try {
@@ -86,14 +85,24 @@ export default function MainGamePage() {
         setGameContext(parsed.context)
         setGameOptions(parsed.options)
         setChatMessages((prev) =>
-          prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: parsed.context } : msg)),
+          prev.map((msg) =>
+            msg.id === placeholderId ? { ...msg, text: parsed.context } : msg,
+          ),
         )
       } else {
-        setChatMessages((prev) => prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: cleanResponse } : msg)))
+        setChatMessages((prev) =>
+          prev.map((msg) =>
+            msg.id === placeholderId ? { ...msg, text: cleanResponse } : msg,
+          ),
+        )
       }
     } catch (e) {
       console.error("Error parsing response JSON:", e)
-      setChatMessages((prev) => prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: cleanResponse } : msg)))
+      setChatMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === placeholderId ? { ...msg, text: cleanResponse } : msg,
+        ),
+      )
     }
   }
 
@@ -105,14 +114,10 @@ export default function MainGamePage() {
   )
 
   useEffect(() => {
-    // Ensure campaignData and saved summary (data.events[0]) are available
     if (campaignData && data && data.events && data.events.length > 0) {
-      console.log()
-      // Get the saved summary from the first event
+      // Use the latest event description as the saved summary.
       const savedSummary = data.events[data.events.length - 1].description
-      console.log(savedSummary)
-      // Build a prompt that instructs the AI to generate only options based on the saved summary.
-      // The context remains the saved summary.
+      // Build a prompt instructing the AI to output options based on the saved summary.
       const optionsPrompt = `You are a Dungeon Master. Given the following campaign summary: "${savedSummary}", please output ONLY a valid JSON object with exactly two keys: "context" and "options". The "context" key must be exactly the provided campaign summary, and the "options" key should be an array of exactly four objects. Each object must have an "id" (a unique identifier) and a "text" (describing a possible next action) property. Do not modify the context.`
 
       const placeholderId = nextId.current++
@@ -165,7 +170,7 @@ export default function MainGamePage() {
     }
   }, [chatMessages, isAtBottom])
 
-  // Send text input from the player
+  // Handle sending user text input
   const handleSend = () => {
     if (inputValue.trim() === "") return
 
@@ -193,7 +198,9 @@ export default function MainGamePage() {
         onError: (error) => {
           console.error("Error:", error)
           setChatMessages((prev) =>
-            prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: "Error retrieving response" } : msg)),
+            prev.map((msg) =>
+              msg.id === placeholderId ? { ...msg, text: "Error retrieving response" } : msg,
+            ),
           )
         },
       },
@@ -207,41 +214,39 @@ export default function MainGamePage() {
     return Math.floor(score / 2) - 5
   }
 
-  // dice roll
+  // Dice roll function
   function rollDice(numDice: number, sides: number): number {
     return Math.floor(Math.random() * sides) + 1
   }
 
+  const statsQuery = useQuery(
+    trpc.getStats.queryOptions({
+      characterId: Number(campaignData.characterModel?.id),
+    }),
+  )
+  const updateXP = useMutation(trpc.updateXP.mutationOptions())
+  // New mutation hook for updating stats
+  const updateStats = useMutation(trpc.updateStats.mutationOptions())
 
-  const statsQuery = useQuery(trpc.getStats.queryOptions({
-    characterId: Number(campaignData.characterModel?.id)
-  }));
-
-  const updateXP = useMutation(trpc.updateXP.mutationOptions());
-
-  
-
-  // Add a function to handle dice roll completion after the handleOptionSelect function
+  // Handle dice roll completion
   const handleRollComplete = (result: DiceRollResult) => {
     setDiceRollResult(result)
     console.log("Dice roll completed:", result)
-    // You can add additional logic here to use the roll result
   }
 
-  // Handle when a game option is selected
+  // Handle game option selection
   const handleOptionSelect = (option: GameOption) => {
-    // Check if this option requires a dice roll
     if (isDiceRollNeeded(option.text)) {
       setShowDiceRoller(true)
       return
     }
-    // Rest of your existing handleOptionSelect function...
     const stats = campaignData?.characterModel?.stats
     let modifier = null
     let diceRoll = null
     let totalRoll = null
     let xp = null
-  
+
+    // Example ability checks based on option text
     if (
       stats &&
       (option.text.includes("Charisma") ||
@@ -306,45 +311,60 @@ export default function MainGamePage() {
       totalRoll = diceRoll + modifier
     }
 
-    // Determine how much xp the player gets based on if the roll was a success or failure
+    // XP update if the option text includes "XP"
     if (option.text.includes("XP")) {
-      const match = option.text.match(/(\d+)\s*XP/);
-      xp = match ? Number(match[1]) : 0;
-      console.log("The xp is " + xp);
-      const difficultyMatch = option.text.match(/DC\s*(\d+)/);
-      const difficulty = difficultyMatch ? Number(difficultyMatch[1]) : 0;
-      console.log("The difficulty is " + difficulty);
-
+      const match = option.text.match(/(\d+)\s*XP/)
+      xp = match ? Number(match[1]) : 0
+      const difficultyMatch = option.text.match(/DC\s*(\d+)/)
+      const difficulty = difficultyMatch ? Number(difficultyMatch[1]) : 0
       if (totalRoll != null && totalRoll >= difficulty) {
-        console.log("Success");
-        xp = xp;
-        console.log("You earned " + xp + "XP");
-        updateXP.mutateAsync({
-          characterId: Number(campaignData.characterModel?.id),
-          xp: xp
-        });
-      } else {
-        console.log("Failure");
-        xp = xp / 2;
-        console.log("You earned " + xp + "XP");
+        console.log("Success - XP awarded:", xp)
         updateXP.mutateAsync({
           characterId: Number(campaignData.characterModel?.id),
           xp: xp,
-        });
+        })
+      } else {
+        xp = xp / 2
+        console.log("Failure - XP awarded:", xp)
+        updateXP.mutateAsync({
+          characterId: Number(campaignData.characterModel?.id),
+          xp: xp,
+        })
       }
-      statsQuery.refetch();
+      statsQuery.refetch()
     }
+
+    // NEW: Update stats example – if the option text includes "damage", subtract 10 HP
+    if (option.text.toLowerCase().includes("damage") && stats) {
+      const newHp = stats.hp - 10
+      updateStats
+        .mutateAsync({
+          characterId: Number(campaignData.characterModel?.id),
+          stats: {
+            hp: newHp,
+          },
+        })
+        .then(() => {
+          console.log("HP updated to:", newHp)
+          statsQuery.refetch()
+        })
+        .catch((error) => {
+          console.error("Error updating stats:", error)
+        })
+    }
+
     const newPrompt = `Context: ${gameContext}\nSelected Option: ${option.text}\nDice Roll: ${totalRoll}\nWhat happens next?`
 
     // Add the player's decision to the chat
     const userDecisionMessage: ChatMessage = {
       id: nextId.current++,
       sender: "user",
-      text: `I choose: ${option.text}\n(Dice Roll: ${diceRoll})\n${modifier ? `Modifier: ${modifier}` : ""}\nfinal roll point: ${totalRoll}\nEarned ${xp}XP`,
+      text: `I choose: ${option.text}\n(Dice Roll: ${diceRoll})\n${
+        modifier ? `Modifier: ${modifier}` : ""
+      }\nfinal roll point: ${totalRoll}\nEarned ${xp}XP`,
     }
     setChatMessages((prev) => [...prev, userDecisionMessage])
-
-    // Clear the current options
+    // Clear current options
     setGameOptions([])
 
     const placeholderId = nextId.current++
@@ -364,29 +384,32 @@ export default function MainGamePage() {
         onError: (error) => {
           console.error("Error:", error)
           setChatMessages((prev) =>
-            prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: "Error retrieving response" } : msg)),
+            prev.map((msg) =>
+              msg.id === placeholderId
+                ? { ...msg, text: "Error retrieving response" }
+                : msg,
+            ),
           )
         },
       },
     )
   }
 
-  // Add a function to handle using the dice roll result
+  // Handle dice roll result for options requiring a dice roll
   const handleDiceRollResult = () => {
     if (!diceRollResult || !gameOptions.length) return
 
-    const selectedOption = gameOptions[0] // Or determine which option the roll applies to
+    const selectedOption = gameOptions[0] // or determine based on your logic
     const newPrompt = `Context: ${gameContext}\nSelected Option: ${selectedOption.text}\nDice Roll Result: ${diceRollResult.value} (${diceRollResult.success ? "Success" : "Failure"}${diceRollResult.critical ? ", Critical" : ""})\nWhat happens next?`
 
-    // Add the player's decision to the chat
     const userDecisionMessage: ChatMessage = {
       id: nextId.current++,
       sender: "user",
-      text: `I choose: ${selectedOption.text}\n(Dice Roll: ${diceRollResult.value})\n${diceRollResult.success ? "Success!" : "Failure"} ${diceRollResult.critical ? "(Critical!)" : ""}`,
+      text: `I choose: ${selectedOption.text}\n(Dice Roll: ${diceRollResult.value})\n${
+        diceRollResult.success ? "Success!" : "Failure"
+      } ${diceRollResult.critical ? "(Critical!)" : ""}`,
     }
     setChatMessages((prev) => [...prev, userDecisionMessage])
-
-    // Clear the current options
     setGameOptions([])
     setShowDiceRoller(false)
     setDiceRollResult(undefined)
@@ -408,24 +431,25 @@ export default function MainGamePage() {
         onError: (error) => {
           console.error("Error:", error)
           setChatMessages((prev) =>
-            prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: "Error retrieving response" } : msg)),
+            prev.map((msg) =>
+              msg.id === placeholderId
+                ? { ...msg, text: "Error retrieving response" }
+                : msg,
+            ),
           )
         },
       },
     )
   }
 
-  // Add useEffect to handle dice roll result
   useEffect(() => {
     if (diceRollResult) {
       handleDiceRollResult()
     }
   }, [diceRollResult])
 
-  // Themed text color
   const textColorClasses = theme === "light" ? "text-gray-800" : "text-gray-200"
 
-  // Setting up Stats type with associated variables to pass in spans later
   type Stats = {
     level: number
     health: number
@@ -444,37 +468,43 @@ export default function MainGamePage() {
 
   return (
     <div className="h-screen w-screen flex flex-col bg-black overflow-hidden">
-      {/* Optional NavDrawer */}
       <NavDrawer statsId={campaignData.characterModel?.id} />
-      {/* Top bar (icons, etc.) */}
       <div className="flex items-center justify-end px-4 py-2 text-white space-x-4">
         <i className="fas fa-signal" />
         <i className="fas fa-cog" />
         <i className="fas fa-battery-half" />
       </div>
-
-      {/* Main layout: left stats, center parchment, right panel */}
       <div className="flex flex-1 overflow-hidden">
         {/* LEFT COLUMN: Player Stats */}
         <div className="w-1/5 min-w-[180px] px-4 py-6 text-white">
           <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">Player Level</span>
+            <span className="block font-semibold text-sm uppercase opacity-75">
+              Player Level
+            </span>
             <span className="text-green-400">Lv. {campaignStats.level}</span>
           </div>
           <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">Health</span>
+            <span className="block font-semibold text-sm uppercase opacity-75">
+              Health
+            </span>
             <span className="text-green-400">{campaignStats.health}/100</span>
           </div>
           <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">Energy</span>
+            <span className="block font-semibold text-sm uppercase opacity-75">
+              Energy
+            </span>
             <span className="text-red-400">{campaignStats.energy}/100</span>
           </div>
           <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">Difficulty</span>
+            <span className="block font-semibold text-sm uppercase opacity-75">
+              Difficulty
+            </span>
             <span className="text-yellow-400">{campaignStats.difficulty}</span>
           </div>
           <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">Danger</span>
+            <span className="block font-semibold text-sm uppercase opacity-75">
+              Danger
+            </span>
             <span className="text-yellow-400">{campaignStats.danger}</span>
           </div>
           <div className="mt-4">
@@ -492,23 +522,20 @@ export default function MainGamePage() {
           </div>
         </div>
 
-        {/* CENTER COLUMN: Large Parchment Area (Chat) */}
+        {/* CENTER COLUMN: Parchment Chat Area */}
         <div className="flex-1 relative flex flex-col items-center justify-center">
           <div
             className="w-full h-full bg-cover bg-center relative flex flex-col"
             style={{ backgroundImage: `url(${parchment})` }}
           >
-            {/* 
-              Chat content over the parchment
-              We can place an absolutely-positioned container if you want text 
-              to scroll inside the parchment area. 
-            */}
             <div
               ref={chatRef}
               className="flex flex-col flex-grow overflow-y-auto"
               onScroll={(e) => {
                 const element = e.target as HTMLDivElement
-                setIsAtBottom(element.scrollTop + element.offsetHeight >= element.scrollHeight)
+                setIsAtBottom(
+                  element.scrollTop + element.offsetHeight >= element.scrollHeight,
+                )
               }}
             >
               {chatMessages.map((msg) => (
@@ -530,19 +557,25 @@ export default function MainGamePage() {
                             stroke="currentColor"
                             strokeWidth="4"
                           ></circle>
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+                          <path
+                            className="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8v8z"
+                          ></path>
                         </svg>
                       )}
                       {msg.text}
                     </div>
                   ) : (
-                    <div className="font-semibold text-right text-blue-900">{msg.text}</div>
+                    <div className="font-semibold text-right text-blue-900">
+                      {msg.text}
+                    </div>
                   )}
                 </div>
               ))}
             </div>
 
-            {/* Game options in a fixed position with distinct background */}
+            {/* Game options */}
             {gameOptions.length > 0 && (
               <div className="mt-4">
                 <div className="bg-[#f4e4bc] border-t-2 border-[#d4b48c] p-4 shadow-inner">
@@ -565,7 +598,9 @@ export default function MainGamePage() {
             {showDiceRoller && (
               <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
                 <div className="bg-[#f4e4bc] p-6 rounded-lg shadow-lg text-center">
-                  <h3 className="text-2xl font-[cursive] text-red-700 mb-4">Roll the Dice!</h3>
+                  <h3 className="text-2xl font-[cursive] text-red-700 mb-4">
+                    Roll the Dice!
+                  </h3>
                   <DiceRollDisplay
                     onRollComplete={handleRollComplete}
                     autoRoll={false}
@@ -583,7 +618,7 @@ export default function MainGamePage() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Request Guide + Input */}
+        {/* RIGHT COLUMN: Request Guide & Input */}
         <div className="w-1/5 min-w-[180px] px-4 py-6 flex flex-col justify-between">
           <div className="mb-4 flex justify-end">
             <button className="bg-blue-600 hover:bg-blue-700 text-white rounded px-4 py-2">
