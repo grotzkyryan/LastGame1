@@ -30,16 +30,15 @@ interface LocationState {
     description: string
     id: number
     stats?: {
-      xp: number;
-      Strength: number;
-      Dexterity: number;
-      Constitution: number;
-      Intelligence: number;
-      Wisdom: number;
-      Charisma: number;
-    };
-  };
-
+      xp: number
+      Strength: number
+      Dexterity: number
+      Constitution: number
+      Intelligence: number
+      Wisdom: number
+      Charisma: number
+    }
+  }
 }
 
 export default function MainGamePage() {
@@ -61,6 +60,8 @@ export default function MainGamePage() {
   const nextId = useRef(0)
   const chatRef = useRef<HTMLDivElement>(null)
   const [isAtBottom, setIsAtBottom] = useState(true)
+  const [currentOption, setCurrentOption] = useState<GameOption | null>(null)
+  const [currentModifier, setCurrentModifier] = useState(0)
 
   // TRPC mutation
   const mutation = useMutation(trpc.generateResponse.mutationOptions())
@@ -212,36 +213,95 @@ export default function MainGamePage() {
     return Math.floor(Math.random() * sides) + 1
   }
 
+  const statsQuery = useQuery(
+    trpc.getStats.queryOptions({
+      characterId: Number(campaignData.characterModel?.id),
+    }),
+  )
 
-  const statsQuery = useQuery(trpc.getStats.queryOptions({
-    characterId: Number(campaignData.characterModel?.id)
-  }));
-
-  const updateXP = useMutation(trpc.updateXP.mutationOptions());
-
-  
+  const updateXP = useMutation(trpc.updateXP.mutationOptions())
 
   // Add a function to handle dice roll completion after the handleOptionSelect function
   const handleRollComplete = (result: DiceRollResult) => {
-    setDiceRollResult(result)
-    console.log("Dice roll completed:", result)
-    // You can add additional logic here to use the roll result
+    setDiceRollResult({
+      ...result,
+      // Include the modifier in the result
+      value: result.value,
+      totalValue: result.value + currentModifier,
+      modifier: currentModifier,
+    })
+    console.log("Dice roll completed:", result, "with modifier:", currentModifier)
   }
 
   // Handle when a game option is selected
   const handleOptionSelect = (option: GameOption) => {
     // Check if this option requires a dice roll
     if (isDiceRollNeeded(option.text)) {
+      // Determine which ability is being used
+      let abilityModifier = 0
+      const stats = campaignData?.characterModel?.stats
+
+      if (stats) {
+        if (
+          option.text.includes("Charisma") ||
+          option.text.includes("Persuasion") ||
+          option.text.includes("Intimidation") ||
+          option.text.includes("Deception") ||
+          option.text.includes("Performance")
+        ) {
+          abilityModifier = calculateAbilityModifier(stats.Charisma)
+        } else if (
+          option.text.includes("Dexterity") ||
+          option.text.includes("Stealth") ||
+          option.text.includes("Acrobatics") ||
+          option.text.includes("Sleight of Hand")
+        ) {
+          abilityModifier = calculateAbilityModifier(stats.Dexterity)
+        } else if (
+          option.text.includes("Strength") ||
+          option.text.includes("Athletics") ||
+          option.text.includes("Swim") ||
+          option.text.includes("Climb") ||
+          option.text.includes("Jump") ||
+          option.text.includes("Grapple")
+        ) {
+          abilityModifier = calculateAbilityModifier(stats.Strength)
+        } else if (
+          option.text.includes("History") ||
+          option.text.includes("Geography") ||
+          option.text.includes("Arcana") ||
+          option.text.includes("Investigation") ||
+          option.text.includes("Nature") ||
+          option.text.includes("Religion") ||
+          option.text.includes("Intelligence")
+        ) {
+          abilityModifier = calculateAbilityModifier(stats.Intelligence)
+        } else if (
+          option.text.includes("Wisdom") ||
+          option.text.includes("Animal Handling") ||
+          option.text.includes("Perception") ||
+          option.text.includes("Survival") ||
+          option.text.includes("Insight") ||
+          option.text.includes("Medicine")
+        ) {
+          abilityModifier = calculateAbilityModifier(stats.Wisdom)
+        } else if (option.text.includes("Constitution")) {
+          abilityModifier = calculateAbilityModifier(stats.Constitution)
+        }
+      }
+
+      // Store the current option and modifier for use after the roll
+      setCurrentOption(option)
+      setCurrentModifier(abilityModifier)
       setShowDiceRoller(true)
       return
     }
-    // Rest of your existing handleOptionSelect function...
     const stats = campaignData?.characterModel?.stats
     let modifier = null
     let diceRoll = null
     let totalRoll = null
     let xp = null
-  
+
     if (
       stats &&
       (option.text.includes("Charisma") ||
@@ -308,31 +368,31 @@ export default function MainGamePage() {
 
     // Determine how much xp the player gets based on if the roll was a success or failure
     if (option.text.includes("XP")) {
-      const match = option.text.match(/(\d+)\s*XP/);
-      xp = match ? Number(match[1]) : 0;
-      console.log("The xp is " + xp);
-      const difficultyMatch = option.text.match(/DC\s*(\d+)/);
-      const difficulty = difficultyMatch ? Number(difficultyMatch[1]) : 0;
-      console.log("The difficulty is " + difficulty);
+      const match = option.text.match(/(\d+)\s*XP/)
+      xp = match ? Number(match[1]) : 0
+      console.log("The xp is " + xp)
+      const difficultyMatch = option.text.match(/DC\s*(\d+)/)
+      const difficulty = difficultyMatch ? Number(difficultyMatch[1]) : 0
+      console.log("The difficulty is " + difficulty)
 
       if (totalRoll != null && totalRoll >= difficulty) {
-        console.log("Success");
-        xp = xp;
-        console.log("You earned " + xp + "XP");
-        updateXP.mutateAsync({
-          characterId: Number(campaignData.characterModel?.id),
-          xp: xp
-        });
-      } else {
-        console.log("Failure");
-        xp = xp / 2;
-        console.log("You earned " + xp + "XP");
+        console.log("Success")
+        xp = xp
+        console.log("You earned " + xp + "XP")
         updateXP.mutateAsync({
           characterId: Number(campaignData.characterModel?.id),
           xp: xp,
-        });
+        })
+      } else {
+        console.log("Failure")
+        xp = xp / 2
+        console.log("You earned " + xp + "XP")
+        updateXP.mutateAsync({
+          characterId: Number(campaignData.characterModel?.id),
+          xp: xp,
+        })
       }
-      statsQuery.refetch();
+      statsQuery.refetch()
     }
     const newPrompt = `Context: ${gameContext}\nSelected Option: ${option.text}\nDice Roll: ${totalRoll}\nWhat happens next?`
 
@@ -373,16 +433,16 @@ export default function MainGamePage() {
 
   // Add a function to handle using the dice roll result
   const handleDiceRollResult = () => {
-    if (!diceRollResult || !gameOptions.length) return
+    if (!diceRollResult || !currentOption) return
 
-    const selectedOption = gameOptions[0] // Or determine which option the roll applies to
-    const newPrompt = `Context: ${gameContext}\nSelected Option: ${selectedOption.text}\nDice Roll Result: ${diceRollResult.value} (${diceRollResult.success ? "Success" : "Failure"}${diceRollResult.critical ? ", Critical" : ""})\nWhat happens next?`
+    const totalValue = diceRollResult.value + (diceRollResult.modifier || 0)
+    const newPrompt = `Context: ${gameContext}\nSelected Option: ${currentOption.text}\nDice Roll Result: ${diceRollResult.value} + ${diceRollResult.modifier || 0} = ${totalValue} (${diceRollResult.success ? "Success" : "Failure"}${diceRollResult.critical ? ", Critical" : ""})\nWhat happens next?`
 
     // Add the player's decision to the chat
     const userDecisionMessage: ChatMessage = {
       id: nextId.current++,
       sender: "user",
-      text: `I choose: ${selectedOption.text}\n(Dice Roll: ${diceRollResult.value})\n${diceRollResult.success ? "Success!" : "Failure"} ${diceRollResult.critical ? "(Critical!)" : ""}`,
+      text: `I choose: ${currentOption.text}\n(Dice Roll: ${diceRollResult.value} + ${diceRollResult.modifier || 0} = ${totalValue})\n${diceRollResult.success ? "Success!" : "Failure"} ${diceRollResult.critical ? "(Critical!)" : ""}`,
     }
     setChatMessages((prev) => [...prev, userDecisionMessage])
 
@@ -390,6 +450,8 @@ export default function MainGamePage() {
     setGameOptions([])
     setShowDiceRoller(false)
     setDiceRollResult(undefined)
+    setCurrentOption(null)
+    setCurrentModifier(0)
 
     const placeholderId = nextId.current++
     const placeholderMessage: ChatMessage = {
@@ -569,7 +631,8 @@ export default function MainGamePage() {
                   <DiceRollDisplay
                     onRollComplete={handleRollComplete}
                     autoRoll={false}
-                    context={getRollContext(gameOptions[0]?.text || "")}
+                    context={getRollContext(currentOption?.text || "")}
+                    abilityModifier={currentModifier}
                   />
                   <button
                     onClick={() => setShowDiceRoller(false)}
@@ -610,3 +673,4 @@ export default function MainGamePage() {
     </div>
   )
 }
+
