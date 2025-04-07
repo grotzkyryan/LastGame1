@@ -65,7 +65,7 @@ function App() {
               <Route path="/help" element={<GameHelpPage />} />
               <Route path="/create_account" element={<CreateAccountPage />} />
               <Route path="/create_campaign" element={<CreateCampaignPage />} />
-              <Route path="campaign_list" element={<CampaignListPage />} />
+              <Route path="/campaign_list" element={<CampaignListPage />} />
             </Routes>
           </BrowserRouter>
         </ThemeProvider>

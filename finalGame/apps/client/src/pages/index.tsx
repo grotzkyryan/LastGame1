@@ -3,11 +3,19 @@ import { useState } from "react";
 import { useTRPC } from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
 import { DiceIcon } from "../components/DiceIcon";
+import { useTheme } from "../ThemeContext";
 
 // Make sure you have these assets in your project (adjust paths as needed)
 import myLogo from "../assets/LastGameLogo.png";
 
 export default function IndexPage() {
+  const { theme } = useTheme();
+  const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
+  const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
+  const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
+  const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
+  const diceColor = theme === "light" ? "light-txt" : "yellow-500";
+
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -39,27 +47,24 @@ export default function IndexPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-black flex items-center justify-center overflow-hidden">
-      <div className="relative min-h-screen bg-black flex items-center justify-center">
+    <div className={`relative min-h-screen ${containerClasses} ${textClasses} ${borderClasses} flex items-center justify-center overflow-hidden`}>
+      <div className="relative min-h-screen flex items-center justify-center">
         <div className="full-page-container flex items-center justify-center">
-
-
-          <DiceIcon />
-          <DiceIcon />
-          <DiceIcon />
-          <DiceIcon />
-
+        <DiceIcon color={diceColor}/>
+        <DiceIcon color={diceColor}/>
+        <DiceIcon color={diceColor}/>
+        <DiceIcon color={diceColor}/>
         </div>
       </div>
       {/* Content container (stack above the frame) */}
-      <div className="relative z-10 w-full max-w-md p-8 border-2 border-yellow-300 rounded-md">
+      <div className="relative z-10 w-full max-w-md p-8 border-2 rounded-md">
         {/* Logo at the top (optional) */}
         <div className="flex justify-center mb-4">
           <img src={myLogo} alt="Logo" className="w-24 h-24" />
         </div>
 
         {/* Title */}
-        <h1 className="text-center text-4xl font-bold text-yellow-300 mb-6 font-[cursive]">
+        <h1 className="text-center text-4xl font-bold mb-6 font-[cursive]">
           The Ultimate Last Game
         </h1>
 
@@ -67,28 +72,28 @@ export default function IndexPage() {
           {/* Username field */}
           <div className="form-control mb-4 w-5/6">
             <label className="label">
-              <span className="label-text text-yellow-200">Username</span>
+              <span className="label-text">Username</span>
             </label>
             <input
               type="text"
               placeholder="Enter username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className={`input input-bordered focus:outline-none ${borderClasses} focus:border-yellow-400`}
             />
           </div>
 
           {/* Password field */}
           <div className="form-control mb-4 w-5/6">
             <label className="label">
-              <span className="label-text text-yellow-200">Password</span>
+              <span className="label-text">Password</span>
             </label>
             <input
               type="password"
               placeholder="Enter password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className={`input input-bordered focus:outline-none ${borderClasses} focus:border-yellow-400`}
             />
           </div>
 
@@ -96,7 +101,7 @@ export default function IndexPage() {
           <div className="mt-4 text-center">
             <Link
               to="/create_account"
-              className="underline text-yellow-300 hover:text-yellow-400"
+              className="underline hover:text-yellow-400"
             >
               Don&apos;t have an account? Create one
             </Link>
@@ -106,25 +111,20 @@ export default function IndexPage() {
           <div className="card-actions justify-center mt-6 w-full">
             <button
               type="submit"
-              className="btn w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2"
+              className={`btn w-full ${borderClasses} hover:bg-yellow-600 font-semibold py-2`}
             >
               Login
             </button>
           </div>
         </form>
-        
       </div>
 
-      <div className="relative min-h-screen bg-black flex items-center justify-center">
+      <div className="relative min-h-screen flex items-center justify-center">
         <div className="full-page-container flex items-center justify-center">
-
-
-
-          <DiceIcon />
-          <DiceIcon />
-          <DiceIcon />
-          <DiceIcon />
-
+          <DiceIcon color={diceColor}/>
+          <DiceIcon color={diceColor}/>
+          <DiceIcon color={diceColor}/>
+          <DiceIcon color={diceColor}/>
         </div>
       </div>
     </div>
