@@ -14,6 +14,8 @@ export default function CampaignListPage() {
     const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
     const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
     const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
+    const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
+
     const navigate = useNavigate();
 
     const handleCampaignClick = (campaign: any) => {
@@ -36,11 +38,11 @@ export default function CampaignListPage() {
     console.log(campaigns); // Log campaigns to check if they contain all items
 
     return (
-      <div className={`min-h-screen ${containerClasses} p-4`}>
+      <div className={`min-h-screen ${containerClasses} ${textClasses} ${borderClasses} p-4`}>
         <div className="max-w-4xl mx-auto">
           {/* Back button */}
           <button 
-            className="flex items-center text-yellow-300 hover:text-yellow-500 mb-4"
+            className="flex items-center hover:text-yellow-500 mb-4"
             onClick={handleBackClick}
           >
           <svg 
@@ -56,13 +58,13 @@ export default function CampaignListPage() {
           Back to Main Menu
         </button>
 
-          <h1 className="text-3xl font-bold mb-6 text-yellow-300">My Campaigns</h1>
+          <h1 className="text-3xl font-bold mb-6">My Campaigns</h1>
           {isLoading ? (
-            <p className="text-yellow-200">Loading campaigns...</p>
+            <p className="">Loading campaigns...</p>
           ) : error ? (
-            <div className="text-yellow-300 min-h-screen p-4 text-center transition-colors duration-300">
-              <h1>Error occured while fetching campaigns.</h1>
-              <button className="btn m-8">
+            <div className="min-h-screen p-4 text-center transition-colors duration-300">
+              <h1>Error occurred while fetching campaigns.</h1>
+              <button className={`btn m-8 ${textClasses}`}>
                 <Link to="/main_menu">Return to Menu</Link>
               </button>
             </div>
@@ -71,26 +73,26 @@ export default function CampaignListPage() {
               {campaigns.map((campaign) => (
                 <div
                   key={campaign.id}
-                  className={`${containerClasses} p-4 border-2 border-yellow-300 rounded-lg shadow cursor-pointer hover:bg-yellow-900`}
+                  className={`${containerClasses} p-4 border-2 rounded-lg shadow cursor-pointer hover:bg-yellow-900`}
                   onClick={() => handleCampaignClick(campaign)}
                 >
-                  <h2 className="text-2xl font-semibold text-yellow-200">
+                  <h2>
                     {campaign.name}
                   </h2>
-                  <p className="text-yellow-200">
+                  <p>
                     <strong>Setting:</strong> {campaign.setting}
                   </p>
-                  <p className="text-yellow-200">
-  <strong>Character:</strong> {campaign.characterModel ? campaign.characterModel.name : campaign.character}
-</p>
-                  <p className="text-yellow-200 text-sm">
+                  <p>
+                    <strong>Character:</strong> {campaign.characterModel ? campaign.characterModel.name : campaign.character}
+                  </p>
+                  <p className="text-sm">
                     Created: {new Date(campaign.createdAt).toLocaleString()}
                   </p>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-yellow-200">You have no campaigns yet.</p>
+            <p>You have no campaigns yet.</p>
           )}
         </div>
       </div>

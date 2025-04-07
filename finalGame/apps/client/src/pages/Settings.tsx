@@ -11,9 +11,9 @@ export default function GameSettings() {
   const navigate = useNavigate();
 
   // Define theme-based classes
-  const containerClasses = theme === 'light' ? 'bg-gray-100' : 'bg-gray-900';
-  const cardClasses = theme === 'light' ? 'bg-white' : 'bg-gray-800';
-  const textClasses = theme === 'light' ? 'text-gray-800' : 'text-gray-200';
+  const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
+  const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
+  const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
   const labelClasses = theme === 'light' ? 'text-gray-700' : 'text-gray-300';
 
   // Local state for settings
@@ -47,23 +47,22 @@ export default function GameSettings() {
 
 
 return (
-    <div className="min-h-screen bg-black flex items-center justify-center p-4 transition-colors duration-300">
+    <main className={`min-h-screen ${containerClasses} ${textClasses} flex items-center justify-center p-4 transition-colors duration-300`}>
       <div className="rounded-lg shadow-lg p-8 w-full max-w-md border-2 border-yellow-300">
-        <h1 className="text-center text-2xl font-bold mb-6 text-yellow-300 font-[cursive]">
+        <h1 className="text-center text-2xl font-bold mb-6 font-[cursive]">
           Game Settings
         </h1>
         <div className="space-y-6">
           {/* Difficulty Selector */}
           <div>
-            <label htmlFor="difficulty" className="block mb-2 text-yellow-200">
-              Difficulty
-            </label>
+            <h2 className="block mb-2">
+              <label htmlFor="difficulty">Difficulty</label>
+            </h2>
             <select
               id="difficulty"
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value)}
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
-            >
+              className={`${containerClasses} w-full px-3 py-2 input input-bordered focus:outline-none focus:border-yellow-400`}>
               <option value="Easy">Easy</option>
               <option value="Medium">Medium</option>
               <option value="Hard">Hard</option>
@@ -71,9 +70,10 @@ return (
           </div>
           {/* Volume Slider */}
           <div>
-            <label htmlFor="volume" className="block mb-2 text-yellow-200">
-              Volume
-            </label>
+            <h2 className="block mb-2">
+              Volume Level: {volume}
+            </h2>
+            <label className="invisible" htmlFor="volume">Volume Level: {volume}</label>
             <input
               id="volume"
               type="range"
@@ -83,29 +83,20 @@ return (
               onChange={(e) => setVolume(Number(e.target.value))}
               className="w-full"
             />
-            <p className="text-yellow-200">Volume: {volume}</p>
           </div>
           {/* Theme Selection */}
           <div>
-            <label className="block mb-2 text-yellow-200">Theme</label>
+            <h2 className="block mb-2">Theme</h2>
             <div className="flex space-x-3">
               <button 
                 onClick={() => setTheme('light')}
-                className={`flex-1 py-2 rounded transition-colors ${
-                  theme === 'light'
-                    ? 'bg-yellow-500 hover:bg-yellow-600 text-black'
-                    : 'bg-gray-500 hover:bg-gray-600 text-white'
-                }`}
+                className={"flex-1 py-2 rounded transition-colors"}
               >
                 Light
               </button>
               <button 
                 onClick={() => setTheme('dark')}
-                className={`flex-1 py-2 rounded transition-colors ${
-                  theme === 'dark'
-                    ? 'bg-yellow-500 hover:bg-yellow-600 text-black'
-                    : 'bg-gray-500 hover:bg-gray-600 text-white'
-                }`}
+                className={"flex-1 py-2 rounded transition-colors"}
               >
                 Dark
               </button>
@@ -115,13 +106,13 @@ return (
           <div>
             <button 
               onClick={handleSave}
-              className="w-full bg-yellow-500 hover:bg-yellow-600 text-black py-2 rounded transition-colors"
+              className={`w-full ${theme === "light" ? "bg-yellow-200": "bg-yellow-800"} ${theme === "light" ? "hover:bg-yellow-300": "hover:bg-yellow-700"} py-2 rounded transition-colors`}
             >
               Save Settings
             </button>
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

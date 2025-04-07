@@ -1,10 +1,10 @@
+interface DiceColor{
+  color: String
+}
 
-export const DiceIcon = () => (
-
-
-
+export const DiceIcon: React.FC<DiceColor> = (color) => (
     <svg
-  className="w-24 h-24 fill-current text-yellow-300 animate-spin "
+  className={`w-24 h-24 fill-${color} text-${color} animate-spin`}
   viewBox="0 0 12000 12000"
   xmlns="http://www.w3.org/2000/svg"
 >
@@ -723,7 +723,5 @@ m-895 -1883 c0 -2 -8 -10 -17 -17 -16 -13 -17 -12 -4 4 13 16 21 21 21 13z"
 45 -2 68 -8 73 -19z m-882 1 c0 -2 -8 -10 -17 -17 -16 -13 -17 -12 -4 4 13 16
 21 21 21 13z"
             />
-          </svg>
-
-          
+          </svg>         
 )
