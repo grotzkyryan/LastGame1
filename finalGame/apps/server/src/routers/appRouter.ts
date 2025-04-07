@@ -334,6 +334,13 @@ updateStats: publicProcedure
       });
     }
 
+    const currentStats = await prisma.stats.findUnique({
+      where: { characterId }
+    });
+
+    const newXP = currentStats?.xp || 0 + xp;
+    const newLevel = Math.floor(newXP / 100) + 1;
+
     const updatedStats = await prisma.stats.update({
       where: {
         characterId
@@ -341,9 +348,13 @@ updateStats: publicProcedure
       data: {
         xp: {
           increment: xp
+        },
+        level: {
+          set: newLevel
         }
       }
     });
+
 
     console.log("Updated stats:", updatedStats);
     return updatedStats;
