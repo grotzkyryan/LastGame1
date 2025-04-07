@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+@theme {
+  --color-light-txt: #CC7722;
+}
+
 @keyframes movingTopToBottom {
   0% {
     top: -75%;
