@@ -21,13 +21,13 @@ This document outlines the testing approach for the finalGame project.
 ## 3. Problems Uncovered During Development (Manual Testing)
 
 - **Errors to Debug:** 
-  -- **Gameplay:**
+  - **Gameplay:**
     1. Ensure that game calculations for dice roll is correct and between 1-20. 
     2. Debug prompts that require dice roll to ensure they are called every time.
-  -- **Exiting the Game:**
+  - **Exiting the Game:**
     1. Make sure the user is signed out of their account
     2. Have a solid redirection page and not a blank screen
-  -- **Settings:**
+  - **Settings:**
     1. Look over having differing color of text based on bg color of containers
 
 ## 4. Areas of Concern
