@@ -23,7 +23,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
-      <div className={theme === 'light' ? 'bg-gray-100' : 'bg-gray-900'}>{children}</div>
+      <div className={theme === 'light' ? 'bg-gray-100' : 'bg-black'}>{children}</div>
     </ThemeContext.Provider>
   );
 };

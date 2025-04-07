@@ -11,7 +11,8 @@ export default function GameSettings() {
   const navigate = useNavigate();
 
   // Define theme-based classes
-  const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
+  const containerClasses = theme === "light" ? "bg-gray-100" : "bg-black";
+
   const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
   const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
   const labelClasses = theme === 'light' ? 'text-gray-700' : 'text-gray-300';

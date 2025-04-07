@@ -86,7 +86,11 @@ export const DiceRollDisplay: React.FC<{
           setRolling(false)
 
           // Set the final result
-          const finalResult = rollD20(context)
+          const finalResult = rollD20({
+            ...context,
+            modifier: (context.modifier || 0) + abilityModifier,
+          });
+          
           setCurrentResult(finalResult)
           setDisplayValue(finalResult.value)
           setShowResult(true) // Show the result
@@ -195,6 +199,36 @@ export function isDiceRollNeeded(action: string): boolean {
     "swim",
     "sneak",
     "hide",
+    "Charisma",
+    "Dexterity",
+    "Strength",
+    "Intelligence",
+    "Wisdom",
+    "Athletics",
+    "Stealth",
+    "Acrobatics",
+    "Sleight of Hand",
+    "Intimidation",
+    "Deception",
+    "Performance",
+    "Climb",
+    "Jump",
+    "Swim",
+    "Sneak",
+    "Hide",
+    "Grapple",
+    "History",
+    "Geography",
+    "Arcana",
+    "Investigation",
+    "Nature",
+    "Religion",
+    "Animal Handling",
+    "Perception",
+    "Survival",
+    "Insight",
+    "Medicine",
+    "Constitution"
   ]
 
   // Check if any of the keywords are in the action
