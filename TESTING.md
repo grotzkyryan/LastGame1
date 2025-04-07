@@ -4,6 +4,13 @@ This document outlines the testing approach for the finalGame project.
 
 ## 1. Unit Tests Overview
 
+**Testing Overview**
+
+- tRPC Testing will ensure that we have type continuity between both the client and server parts of our software.
+- Gameplay Testing will help us catch any unforseen bugs that could occur since this is the most recently developed portion of our project.
+- Frontend Component Testing will be critical to seeing the UX is taken care of and the backend is supporting properly.
+- Environment Testing will be the most comprehensive and the best gauge at the overall quality of the code achieving its functionality. 
+
 ## 2. Testing Challenges (Anticipated)
 
 - **tRPC Integration Testing:** Ensuring the type-safe contract between the client and server is correctly implemented and handled during tests. This includes mocking tRPC procedures effectively and testing error propagation across the API boundary.
@@ -13,7 +20,21 @@ This document outlines the testing approach for the finalGame project.
 
 ## 3. Problems Uncovered During Development (Manual Testing)
 
+- **Errors to Debug:** 
+  -- **Gameplay:**
+    1. Ensure that game calculations for dice roll is correct and between 1-20. 
+    2. Debug prompts that require dice roll to ensure they are called every time.
+  -- **Exiting the Game:**
+    1. Make sure the user is signed out of their account
+    2. Have a solid redirection page and not a blank screen
+  -- **Settings:**
+    1. Look over having differing color of text based on bg color of containers
+
 ## 4. Areas of Concern
+
+**Main Area of Concern**
+
+- Our main are of concern is focusing on the gameplay to function properly as a whole. 
 
 ## 5. Code Coverage
 
