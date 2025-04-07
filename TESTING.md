@@ -38,6 +38,11 @@ This document outlines the testing approach for the finalGame project.
 
 ## 5. Code Coverage
 
+**Code Coverage Estimation**
+
+- We believe these tests will cover anywhere from 70%-80% of our code. 
+- This is because there is a lot of static code that isn't necessarily testable like styling for instance. 
+
 ## 6. System-Level (End-to-End) Tests
 
 **Test Case 1: User Authentication**
