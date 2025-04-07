@@ -52,16 +52,18 @@ export function rollD20(context: RollContext = { actionType: "generic" }): DiceR
   }
 }
 
-//Component to display a dice roll result with animation
+// Update the DiceRollDisplay component to include a delay before completing
 export const DiceRollDisplay: React.FC<{
   result?: DiceRollResult
   onRollComplete?: (result: DiceRollResult) => void
   autoRoll?: boolean
   context?: RollContext
-}> = ({ result, onRollComplete, autoRoll = false, context = { actionType: "generic" } }) => {
+  abilityModifier?: number // Add ability modifier prop
+}> = ({ result, onRollComplete, autoRoll = false, context = { actionType: "generic" }, abilityModifier = 0 }) => {
   const [currentResult, setCurrentResult] = useState<DiceRollResult | undefined>(result)
   const [rolling, setRolling] = useState(false)
   const [displayValue, setDisplayValue] = useState<number | null>(null)
+  const [showResult, setShowResult] = useState(false) // New state to control result visibility
 
   // Auto-roll effect
   useEffect(() => {
@@ -87,10 +89,14 @@ export const DiceRollDisplay: React.FC<{
           const finalResult = rollD20(context)
           setCurrentResult(finalResult)
           setDisplayValue(finalResult.value)
+          setShowResult(true) // Show the result
 
-          if (onRollComplete) {
-            onRollComplete(finalResult)
-          }
+          // Add a delay before calling onRollComplete
+          setTimeout(() => {
+            if (onRollComplete) {
+              onRollComplete(finalResult)
+            }
+          }, 3000) // 3 second delay
         }
       }, 50)
 
@@ -101,6 +107,7 @@ export const DiceRollDisplay: React.FC<{
   const handleRoll = () => {
     setRolling(true)
     setCurrentResult(undefined)
+    setShowResult(false) // Hide any previous result
   }
 
   // Determine the color based on the roll result
@@ -112,6 +119,9 @@ export const DiceRollDisplay: React.FC<{
     return "text-white"
   }
 
+  // Calculate total with modifier
+  const totalValue = currentResult ? currentResult.value + abilityModifier : null
+
   return (
     <div className="flex flex-col items-center">
       <div
@@ -119,6 +129,14 @@ export const DiceRollDisplay: React.FC<{
       >
         <span className={`text-2xl font-bold ${getResultColor()}`}>{displayValue !== null ? displayValue : "D20"}</span>
       </div>
+
+      {abilityModifier !== 0 && showResult && (
+        <div className="mt-1 text-center">
+          <span className="text-yellow-300">
+            {displayValue} + {abilityModifier} = {totalValue}
+          </span>
+        </div>
+      )}
 
       <button
         onClick={handleRoll}
@@ -128,7 +146,7 @@ export const DiceRollDisplay: React.FC<{
         {rolling ? "Rolling..." : "Roll D20"}
       </button>
 
-      {currentResult && (
+      {currentResult && showResult && (
         <div className="mt-2 text-center">
           {currentResult.critical && currentResult.value === 20 && (
             <span className="text-green-500 font-bold">Critical Success!</span>
@@ -219,3 +237,4 @@ export function getRollContext(action: string): RollContext {
 
   return context
 }
+

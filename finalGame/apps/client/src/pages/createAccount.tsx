@@ -7,7 +7,8 @@ export default function CreateAccountPage() {
   const navigate = useNavigate();
   const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
   const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
-  const textClasses = theme === "light" ? "text-gray-800" : "text-gray-200";
+  const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
+  const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
 
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -67,59 +68,59 @@ export default function CreateAccountPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center p-4">
-      <div className="relative z-10 w-full max-w-md p-8 border-2 border-yellow-300 rounded-md">
-        <h1 className="text-center text-4xl font-bold text-yellow-300 mb-6 font-[cursive]">
+    <div className={`min-h-screen ${containerClasses} ${textClasses} flex items-center justify-center p-4`}>
+      <div className={`relative ${borderClasses} z-10 w-full max-w-md p-8 border-2  rounded-md`}>
+        <h1 className="text-center text-4xl font-boldmb-6 font-[cursive]">
           Create Account
         </h1>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="username" className="block mb-1 text-yellow-200">
+            <label htmlFor="username" className="block mb-1">
               Username
             </label>
             <input
               type="text"
               id="username"
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
             />
           </div>
           <div>
-            <label htmlFor="email" className="block mb-1 text-yellow-200">
+            <label htmlFor="email" className="block mb-1">
               Email
             </label>
             <input
               type="email"
               id="email"
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500focus:outline-none focus:border-yellow-400"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>
           <div>
-            <label htmlFor="password" className="block mb-1 text-yellow-200">
+            <label htmlFor="password" className="block mb-1">
               Password
             </label>
             <input
               type="password"
               id="password"
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
             />
           </div>
           <div>
-            <label htmlFor="confirmPassword" className="block mb-1 text-yellow-200">
+            <label htmlFor="confirmPassword" className="block mb-1">
               Confirm Password
             </label>
             <input
               type="password"
               id="confirmPassword"
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
@@ -129,7 +130,7 @@ export default function CreateAccountPage() {
           <div className="mt-4 text-center">
             <button
               type="submit"
-              className="btn w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2"
+              className={`w-full ${theme === "light" ? "bg-yellow-200": "bg-yellow-800"} ${theme === "light" ? "hover:bg-yellow-300": "hover:bg-yellow-700"} py-2 rounded transition-colors`}
             >
               Create Account
             </button>

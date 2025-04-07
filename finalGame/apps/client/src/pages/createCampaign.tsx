@@ -39,6 +39,8 @@ export default function CreateCampaignAndCharacterPage() {
   // Theme-based classes
   const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
   const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
+  const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
+  const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,16 +75,16 @@ export default function CreateCampaignAndCharacterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center p-4">
-      <div className="relative z-10 w-full max-w-md p-8 border-2 border-yellow-300 rounded-md text-center">
-        <h1 className="text-3xl font-bold mb-6 text-yellow-300 font-[cursive]">
+    <div className={`min-h-screen ${containerClasses} ${textClasses} ${borderClasses} flex items-center justify-center p-4`}>
+      <div className="relative z-10 w-full max-w-md p-8 border-2 rounded-md text-center">
+        <h1 className="text-3xl font-bold mb-6 font-[cursive]">
 
           Create Campaign & Character
         </h1>
         <form onSubmit={handleSubmit}>
-          <fieldset className="bg-black border border-yellow-300 p-4 rounded-md mb-4">
-            <legend className="text-yellow-200 mb-2">Campaign Details</legend>
-            <label htmlFor="campaignName" className="block mb-1 text-yellow-200">
+          <fieldset className="border p-4 rounded-md mb-4">
+            <legend className="mb-2">Campaign Details</legend>
+            <label htmlFor="campaignName" className="block mb-1">
               Campaign Name (optional)
             </label>
             <input
@@ -91,9 +93,9 @@ export default function CreateCampaignAndCharacterPage() {
               placeholder="Campaign Name"
               value={campaignName}
               onChange={(e) => setCampaignName(e.target.value)}
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
             />
-            <label htmlFor="setting" className="block mb-1 mt-4 text-yellow-200">
+            <label htmlFor="setting" className="block mb-1 mt-4">
               Setting / Locale
             </label>
             <input
@@ -102,14 +104,14 @@ export default function CreateCampaignAndCharacterPage() {
               placeholder="Setting / Locale"
               value={setting}
               onChange={(e) => setSetting(e.target.value)}
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
             />
 
           </fieldset>
 
-          <fieldset className="bg-black border border-yellow-300 p-4 rounded-md mb-4">
-            <legend className="text-yellow-200 mb-2">Character Details</legend>
-            <label htmlFor="characterName" className="block mb-1 text-yellow-200">
+          <fieldset className=" border p-4 rounded-md mb-4">
+            <legend className="mb-2">Character Details</legend>
+            <label htmlFor="characterName" className="block mb-1">
               Name
             </label>
             <input
@@ -118,9 +120,9 @@ export default function CreateCampaignAndCharacterPage() {
               placeholder="Character Name"
               value={characterName}
               onChange={(e) => setCharacterName(e.target.value)}
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
             />
-            <label htmlFor="description" className="block mb-1 mt-4 text-yellow-200">
+            <label htmlFor="description" className="block mb-1 mt-4">
               Description
             </label>
             <input
@@ -129,14 +131,14 @@ export default function CreateCampaignAndCharacterPage() {
               placeholder="Character Description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
             />
 
             {/* Stat Allocation Inputs */}
-            <label className="block mb-1 mt-4 text-yellow-200">Strength</label>
+            <label className="block mb-1 mt-4">Strength</label>
             <input
               type="number"
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
               placeholder="Character Strength"
               value={stats.strength}
               onChange={(e) => {
@@ -149,10 +151,10 @@ export default function CreateCampaignAndCharacterPage() {
               }}
             />
 
-            <label className="block mb-1 mt-4 text-yellow-200">Dexterity</label>
+            <label className="block mb-1 mt-4">Dexterity</label>
             <input
               type="number"
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
               placeholder="Character Dexterity"
               value={stats.dexterity}
               onChange={(e) => {
@@ -165,10 +167,10 @@ export default function CreateCampaignAndCharacterPage() {
               }}
             />
 
-            <label className="block mb-1 mt-4 text-yellow-200">Constitution</label>
+            <label className="block mb-1 mt-4">Constitution</label>
             <input
               type="number"
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
               placeholder="Character Constitution"
               value={stats.constitution}
               onChange={(e) => {
@@ -181,10 +183,10 @@ export default function CreateCampaignAndCharacterPage() {
               }}
             />
 
-            <label className="block mb-1 mt-4 text-yellow-200">Intelligence</label>
+            <label className="block mb-1 mt-4">Intelligence</label>
             <input
               type="number"
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
               placeholder="Character Intelligence"
               value={stats.intelligence}
               onChange={(e) => {
@@ -197,10 +199,10 @@ export default function CreateCampaignAndCharacterPage() {
               }}
             />
 
-            <label className="block mb-1 mt-4 text-yellow-200">Wisdom</label>
+            <label className="block mb-1 mt-4">Wisdom</label>
             <input
               type="number"
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
               placeholder="Character Wisdom"
               value={stats.wisdom}
               onChange={(e) => {
@@ -213,10 +215,10 @@ export default function CreateCampaignAndCharacterPage() {
               }}
             />
 
-            <label className="block mb-1 mt-4 text-yellow-200">Charisma</label>
+            <label className="block mb-1 mt-4">Charisma</label>
             <input
               type="number"
-              className="w-full px-3 py-2 input input-bordered bg-black text-yellow-100 placeholder-yellow-500 border-yellow-600 focus:outline-none focus:border-yellow-400"
+              className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
               placeholder="Character Charisma"
               value={stats.charisma}
               onChange={(e) => {
@@ -232,8 +234,8 @@ export default function CreateCampaignAndCharacterPage() {
 
           <button
             type="submit"
-            className="btn w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2 mt-4"
-          >
+            className={`btn w-full ${theme === "light" ? "bg-yellow-200": "bg-yellow-800"} ${theme === "light" ? "hover:bg-yellow-300": "hover:bg-yellow-700"} py-2 mt-4 rounded transition-colors`}
+            >
             Create Campaign & Character
           </button>
         </form>
