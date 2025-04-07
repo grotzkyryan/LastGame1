@@ -2,9 +2,10 @@ interface DiceColor{
   color: String
 }
 
-export const DiceIcon: React.FC<DiceColor> = (color) => (
+export const DiceIcon: React.FC<DiceColor> = ({color}) => (
+  console.log("Diceicon color:", color),
     <svg
-  className={`w-24 h-24 fill-${color} text-${color} animate-spin`}
+    className={`w-24 h-24 fill-current ${color} animate-spin`}
   viewBox="0 0 12000 12000"
   xmlns="http://www.w3.org/2000/svg"
 >

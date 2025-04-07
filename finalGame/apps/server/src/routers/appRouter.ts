@@ -238,6 +238,48 @@ export const appRouter = t.router({
     return await prisma.user.findMany();
   }),
 
+  // In your TRPC router file (e.g., src/router/appRouter.ts)
+updateStats: publicProcedure
+.input(
+  z.object({
+    characterId: z.number(),
+    stats: z.object({
+      hp: z.number().optional(),
+      xp: z.number().optional(),
+      level: z.number().optional(),
+      Strength: z.number().optional(),
+      Dexterity: z.number().optional(),
+      Constitution: z.number().optional(),
+      Intelligence: z.number().optional(),
+      Wisdom: z.number().optional(),
+      Charisma: z.number().optional(),
+    }),
+  })
+)
+.mutation(async ({ input }) => {
+  const { characterId, stats } = input;
+
+  // Check if the stats record exists
+  const existingStats = await prisma.stats.findUnique({
+    where: { characterId },
+  });
+  if (!existingStats) {
+    throw new TRPCError({
+      code: "NOT_FOUND",
+      message: `No stats record found for characterId: ${characterId}`,
+    });
+  }
+
+  // Update the stats record with the provided fields
+  const updatedStats = await prisma.stats.update({
+    where: { characterId },
+    data: { ...stats },
+  });
+
+  return updatedStats;
+}),
+
+
   getCurrentUser: publicProcedure.query(({ ctx }) => {
     return ctx.user;
   }),

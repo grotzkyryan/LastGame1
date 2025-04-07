@@ -10,11 +10,11 @@ import myLogo from "../assets/LastGameLogo.png";
 
 export default function IndexPage() {
   const { theme } = useTheme();
-  const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
+  const containerClasses = theme === "light" ? "bg-gray-100" : "bg-black";
   const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
   const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
   const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
-  const diceColor = theme === "light" ? "light-txt" : "yellow-500";
+  const diceColor = theme === "light" ? "light-txt" : "text-yellow-500";
 
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
