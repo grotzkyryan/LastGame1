@@ -32,7 +32,7 @@ Unit tests will form the backbone of our testing strategy assuring our applicati
   Environment tests are designed to simulate the actual runtime conditions where our code gets exectured. These tests ensure:
     - Validation of configuration settings and environment varaibles to ensure consistent behavior across development, testing, and production.
     - Emulate different runtime scenarios (limited resources, high bandwidth) to see the applications response
-    - Serve as a bridge between isolated unit tests and full integration tests by mocking the production environemnt
+    - Serve as a bridge between isolated unit tests and full integration tests by mocking the production environment
     - Ensure all dependencies interact as expected when deployed 
 
 
@@ -46,7 +46,7 @@ Unit tests will form the backbone of our testing strategy assuring our applicati
     - Testing error propagation to confirm client and server gracefully handle API failures.
 
 - **Testing Asynchronous Game Logic**:
-  Our game logic depends on asynchronous server responses and real-tiem updates. To ensure reliable behavior:
+  Our game logic depends on asynchronous server responses and real-time updates. To ensure reliable behavior:
     - Tests are structured to handle promises, manage timeouts, and maintain the correct sequence of events
     - Simulated delays and network variability are introduced to mimic real-world conditions.
     - Asynchronous nature of the Express.js backend is tested to ensure all game events occur as expected
