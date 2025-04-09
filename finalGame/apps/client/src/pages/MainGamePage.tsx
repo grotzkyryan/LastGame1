@@ -211,7 +211,7 @@ export default function MainGamePage() {
     setLocalXp(newXp); // optimistic update
     updateXP.mutateAsync({
       characterId: Number(campaignData.characterModel?.id),
-      xp: newXp,
+      xp: rewardXp,
     }).then(() => {
       console.log("XP mutation completed.");
     });
@@ -500,15 +500,26 @@ export default function MainGamePage() {
     difficulty: "Medium",
     danger: "Low",
   };
+  
+  // Add this useEffect after the statsQuery declaration
+  useEffect(() => {
+    if (statsQuery.data) {
+      // Initialize localXP from server stats
+      setLocalXp(statsQuery.data.xp);
+      // Also initialize lastPopupLevel based on current XP
+      setLastPopupLevel(Math.floor(statsQuery.data.xp / 100) + 1);
+    }
+  }, [statsQuery.data]);
 
   return (
     <div className="h-screen w-screen flex flex-col bg-black overflow-hidden">
-      <NavDrawer statsId={campaignData.characterModel?.id} />
+      {/* Top Status Bar */}
       <div className="flex items-center justify-end px-4 py-2 text-white space-x-4">
         <i className="fas fa-signal" />
         <i className="fas fa-cog" />
         <i className="fas fa-battery-half" />
       </div>
+  
       <div className="flex flex-1 overflow-hidden">
         {/* LEFT COLUMN: Player Stats */}
         <div className="w-1/5 min-w-[180px] px-4 py-6 text-white">
@@ -516,29 +527,12 @@ export default function MainGamePage() {
             <span className="block font-semibold text-sm uppercase opacity-75">Player Level</span>
             <span className="text-green-400">{Math.floor(localXp / 100) + 1}</span>
           </div>
-          <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">Health</span>
-            <span className="text-green-400">{campaignStats.health}/100</span>
-          </div>
-          <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">Energy</span>
-            <span className="text-red-400">{campaignStats.energy}/100</span>
-          </div>
-          {/* XP display using localXp */}
+
           <div className="mb-4">
             <span className="block font-semibold text-sm uppercase opacity-75">XP</span>
-            <span className="text-blue-400">
-              {localXp}/{(Math.floor(localXp / 100) + 1) * 100}
-            </span>
+            <span className="text-blue-400">{localXp}</span>
           </div>
-          <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">Difficulty</span>
-            <span className="text-yellow-400">{campaignStats.difficulty}</span>
-          </div>
-          <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">Danger</span>
-            <span className="text-yellow-400">{campaignStats.danger}</span>
-          </div>
+
           <div className="mt-4">
             <button
               className="btn"
@@ -553,8 +547,8 @@ export default function MainGamePage() {
             </button>
           </div>
         </div>
-
-        {/* CENTER COLUMN: Parchment Chat Area */}
+  
+        {/* CENTER COLUMN: Chat Area */}
         <div className="flex-1 relative flex flex-col items-center justify-center">
           <div
             className="w-full h-full bg-cover bg-center relative flex flex-col"
@@ -602,7 +596,8 @@ export default function MainGamePage() {
                 </div>
               ))}
             </div>
-
+  
+            {/* Game Options */}
             {gameOptions.length > 0 && (
               <div className="mt-4">
                 <div className="bg-[#f4e4bc] border-t-2 border-[#d4b48c] p-4 shadow-inner">
@@ -620,7 +615,8 @@ export default function MainGamePage() {
                 </div>
               </div>
             )}
-
+  
+            {/* Dice Roller */}
             {showDiceRoller && (
               <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
                 <div className="bg-[#f4e4bc] p-6 rounded-lg shadow-lg text-center">
@@ -640,7 +636,7 @@ export default function MainGamePage() {
                 </div>
               </div>
             )}
-
+  
             {/* Stats Upgrade Popup */}
             {showStatsUpgradePopup && (
               <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
@@ -672,31 +668,20 @@ export default function MainGamePage() {
             )}
           </div>
         </div>
-
-        {/* RIGHT COLUMN: Request Guide & Input */}
-        <div className="w-1/5 min-w-[180px] px-4 py-6 flex flex-col justify-between">
-          <div className="mb-4 flex justify-end">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white rounded px-4 py-2">
-              Request Guide Assistance
-            </button>
-          </div>
-          <div>
-            <input
-              type="text"
-              placeholder="Start typing here"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  handleSend();
-                }
-              }}
-              className="w-full p-2 bg-gray-800 text-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
+  
+        {/* RIGHT COLUMN: Character Stats */}
+        <div className="w-1/5 min-w-[180px] px-4 py-6 text-white">
+          {["Charisma", "Constitution", "Dexterity", "Intelligence", "Wisdom", "Strength"].map((stat) => (
+            <div key={stat} className="mb-4">
+              <span className="block font-semibold text-sm uppercase opacity-75">{stat}</span>
+              <span className="text-yellow-400">
+                {campaignData.characterModel?.stats?.[stat as keyof typeof campaignData.characterModel.stats]}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   );
+  
 }
