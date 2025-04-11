@@ -1,0 +1,43 @@
+# User Manual
+
+## **Overview**
+
+The Ultimate Last Game is an online Dungeons & Dragons experience that allows players to create and level up their own characters, and play campaigns of any genre with infinite storylines. The game is designed to be easy to use and accessible to players of all skill levels, so no previous D&D experience is needed!
+
+- Outline what the user can expect to learn from the manual.
+- Provide an overview of the manual's structure to guide the user on where to find specific information.
+- Include any prerequisite knowledge or materials needed before starting.
+
+## **Troubleshooting**
+
+## **FAQs**
+
+## **Contact Us**
+
+## **Getting Started**
+
+### Logging In/Signing Up
+
+### New Game
+
+### Load Game
+
+### Gameplay
+
+### Settings
+
+### Help
+
+### Quit
+
+## **Installation**
+
+1. Clone the repo
+2. In your terminal, run `$ npm install` in the following directories:
+   - `./server`
+   - `./client`
+   - `finalgame`
+3. Run `npm run dev` in the `finalgame` directory to run the client and server concurrently.
+4. Open your browser browser of choice and navigate to `http://localhost:5173` to access the game.
+
+## **Features and Functions**
