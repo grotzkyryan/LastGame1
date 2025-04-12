@@ -5,7 +5,6 @@ import { useTRPC } from "../utils/trpc";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTheme } from "../ThemeContext";
 import { useLocation, useNavigate } from "react-router-dom";
-import NavDrawer from "../components/NavDrawer";
 import parchment from "../assets/parchment.jpg";
 import { DiceRollDisplay, getRollContext, isDiceRollNeeded, type DiceRollResult } from "../utils/DiceRoller";
 
@@ -361,12 +360,12 @@ export default function MainGamePage() {
       console.log("Non-dice-roll branch - XP reward:", xp);
       const difficultyMatch = option.text.match(/DC\s*(\d+)/);
       const difficulty = difficultyMatch ? Number(difficultyMatch[1]) : 0;
-      console.log("Non-dice-roll branch - Difficulty:", difficulty);
+      console.log("Non-dice-roll branch - Difficulty: ", difficulty);
       if (totalRoll != null && totalRoll >= difficulty) {
-        console.log("Non-dice-roll branch - Success, earned", xp, "XP");
+        console.log("Non-dice-roll branch - Success, earned ", xp, " XP");
       } else {
         xp = xp / 2;
-        console.log("Non-dice-roll branch - Failure, earned", xp, "XP");
+        console.log("Non-dice-roll branch - Failure, earned ", xp, " XP");
       }
       // Do not update localXp in non-dice-roll branch.
     }
@@ -511,10 +510,16 @@ export default function MainGamePage() {
     }
   }, [statsQuery.data]);
 
+  const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
+  const containerAccentClasses = theme == "light" ? "bg-yellow-400" : "bg-yellow-700";
+  const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
+  const accentClasses = theme === "light" ? "text-black" : "text-white";
+  const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
+
   return (
-    <div className="h-screen w-screen flex flex-col bg-black overflow-hidden">
+    <div className={`h-screen w-screen flex flex-col ${containerClasses} ${accentClasses} overflow-hidden`}>
       {/* Top Status Bar */}
-      <div className="flex items-center justify-end px-4 py-2 text-white space-x-4">
+      <div className={`flex items-center justify-end px-4 py-2 ${accentClasses} space-x-4`}>
         <i className="fas fa-signal" />
         <i className="fas fa-cog" />
         <i className="fas fa-battery-half" />
@@ -522,7 +527,7 @@ export default function MainGamePage() {
   
       <div className="flex flex-1 overflow-hidden">
         {/* LEFT COLUMN: Player Stats */}
-        <div className="w-1/5 min-w-[180px] px-4 py-6 text-white">
+        <div className="w-1/5 min-w-[180px] px-4 py-6">
           <div className="mb-4">
             <span className="block font-semibold text-sm uppercase opacity-75">Player Level</span>
             <span className="text-green-400">{Math.floor(localXp / 100) + 1}</span>
@@ -556,14 +561,14 @@ export default function MainGamePage() {
           >
             <div
               ref={chatRef}
-              className="flex flex-col flex-grow overflow-y-auto"
+              className="flex flex-col flex-grow overflow-y-auto p-2"
               onScroll={(e) => {
                 const element = e.target as HTMLDivElement;
                 setIsAtBottom(element.scrollTop + element.offsetHeight >= element.scrollHeight);
               }}
             >
               {chatMessages.map((msg) => (
-                <div key={msg.id} className="mb-2">
+                <div key={msg.id} className="m-2">
                   {msg.sender === "ai" ? (
                     <div className="italic text-gray-800">
                       {msg.text === "Dungeon Master is typing..." && (
@@ -618,9 +623,9 @@ export default function MainGamePage() {
   
             {/* Dice Roller */}
             {showDiceRoller && (
-              <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-                <div className="bg-[#f4e4bc] p-6 rounded-lg shadow-lg text-center">
-                  <h3 className="text-2xl font-[cursive] text-red-700 mb-4">Roll the Dice!</h3>
+              <div className={`fixed inset-0 ${containerClasses} ${borderClasses} bg-opacity-50 flex items-center justify-center z-50`}>
+                <div className={`${containerAccentClasses} p-6 rounded-lg shadow-lg text-center`}>
+                  <h3 className={`text-2xl ${textClasses} font-[cursive] mb-4`}>Roll the Dice!</h3>
                   <DiceRollDisplay
                     onRollComplete={handleRollComplete}
                     autoRoll={false}
@@ -629,7 +634,7 @@ export default function MainGamePage() {
                   />
                   <button
                     onClick={() => setShowDiceRoller(false)}
-                    className="mt-4 px-4 py-2 bg-red-700 text-white rounded hover:bg-red-600"
+                    className={`mt-4 px-4 py-2 ${accentClasses} rounded hover:bg-red-500 transition`}
                   >
                     Cancel
                   </button>
@@ -639,7 +644,7 @@ export default function MainGamePage() {
   
             {/* Stats Upgrade Popup */}
             {showStatsUpgradePopup && (
-              <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
+              <div className={`fixed inset-0 bg-opacity-75 flex items-center justify-center z-50`}>
                 <div className="bg-[#f4e4bc] p-6 rounded-lg shadow-lg text-center">
                   <h3 className="text-2xl font-[cursive] text-red-700 mb-4">Level Up!</h3>
                   <p className="mb-4 text-lg text-gray-800">
@@ -651,7 +656,7 @@ export default function MainGamePage() {
                       <button
                         key={stat}
                         onClick={() => handleStatUpgrade(stat as keyof typeof statsQuery.data)}
-                        className="block w-full text-center bg-yellow-500 text-3xl text-red-700 font-[cursive] py-3 rounded shadow-md hover:bg-yellow-400 transition-colors"
+                        className="block w-full text-center text-3xl text-red-700 font-[cursive] py-3 rounded shadow-md hover:bg-yellow-400 transition-colors"
                       >
                         {stat}
                       </button>
@@ -659,7 +664,7 @@ export default function MainGamePage() {
                   </div>
                   <button
                     onClick={() => setShowStatsUpgradePopup(false)}
-                    className="block w-full text-center bg-yellow-500 text-3xl text-red-700 font-[cursive] py-3 rounded shadow-md hover:bg-yellow-400 transition-colors mt-4"
+                    className="block w-full text-center text-3xl text-red-700 font-[cursive] py-3 rounded shadow-md hover:bg-yellow-400 transition-colors mt-4"
                   >
                     Cancel
                   </button>
@@ -670,11 +675,11 @@ export default function MainGamePage() {
         </div>
   
         {/* RIGHT COLUMN: Character Stats */}
-        <div className="w-1/5 min-w-[180px] px-4 py-6 text-white">
+        <div className={`w-1/5 min-w-[180px] px-4 py-6 ${accentClasses}`}>
           {["Charisma", "Constitution", "Dexterity", "Intelligence", "Wisdom", "Strength"].map((stat) => (
             <div key={stat} className="mb-4">
               <span className="block font-semibold text-sm uppercase opacity-75">{stat}</span>
-              <span className="text-yellow-400">
+              <span className={textClasses}>
                 {campaignData.characterModel?.stats?.[stat as keyof typeof campaignData.characterModel.stats]}
               </span>
             </div>

@@ -2,6 +2,7 @@
 
 import type React from "react"
 import { useState, useEffect } from "react"
+import { useTheme } from "../ThemeContext"
 
 export interface DiceRollResult {
   value: number
@@ -114,29 +115,35 @@ export const DiceRollDisplay: React.FC<{
     setShowResult(false) // Hide any previous result
   }
 
-  // Determine the color based on the roll result
-  const getResultColor = () => {
-    if (!currentResult) return "text-white"
-    if (currentResult.value === 20) return "text-green-500"
-    if (currentResult.value === 1) return "text-red-500"
-    if (currentResult.success) return "text-yellow-300"
-    return "text-white"
-  }
+  // Determine the color based on the roll result - commented for accessibility/theming conflict
+  // const getResultColor = () => {
+  //   if (!currentResult) return "text-white"
+  //   if (currentResult.value === 20) return "text-green-500"
+  //   if (currentResult.value === 1) return "text-red-500"
+  //   if (currentResult.success) return "text-yellow-300"
+  //   return "text-white"
+  // }
 
   // Calculate total with modifier
   const totalValue = currentResult ? currentResult.value + abilityModifier : null
 
+  const { theme } = useTheme();
+  const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
+  const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
+  const accentClasses = theme === "light" ? "text-black" : "text-white";
+  const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
+
   return (
-    <div className="flex flex-col items-center">
+    <div className={`flex flex-col items-center ${accentClasses} ${borderClasses}`}>
       <div
-        className={`w-16 h-16 flex items-center justify-center rounded-lg border-2 border-yellow-300 bg-black ${rolling ? "animate-pulse" : ""}`}
+        className={`w-16 h-16 flex items-center justify-center rounded-lg border-2 ${rolling ? "animate-pulse" : ""}`}
       >
-        <span className={`text-2xl font-bold ${getResultColor()}`}>{displayValue !== null ? displayValue : "D20"}</span>
+        <span className={`text-2xl font-bold`}>{displayValue !== null ? displayValue : "D20"}</span>
       </div>
 
       {abilityModifier !== 0 && showResult && (
         <div className="mt-1 text-center">
-          <span className="text-yellow-300">
+          <span className={textClasses}>
             {displayValue} + {abilityModifier} = {totalValue}
           </span>
         </div>
@@ -145,7 +152,7 @@ export const DiceRollDisplay: React.FC<{
       <button
         onClick={handleRoll}
         disabled={rolling}
-        className="mt-2 px-4 py-1 bg-yellow-500 text-black rounded hover:bg-yellow-400 disabled:opacity-50"
+        className="mt-2 px-4 py-1 rounded hover:bg-yellow-400 disabled:opacity-50"
       >
         {rolling ? "Rolling..." : "Roll D20"}
       </button>
@@ -159,7 +166,7 @@ export const DiceRollDisplay: React.FC<{
             <span className="text-red-500 font-bold">Critical Failure!</span>
           )}
           {!currentResult.critical && (
-            <span className={currentResult.success ? "text-yellow-300" : "text-white"}>
+            <span>
               {currentResult.success ? "Success!" : "Failure"}
             </span>
           )}
