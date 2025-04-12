@@ -3,13 +3,28 @@ import { useTRPC} from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, Link } from "react-router-dom";
 
+// Define an interface for the Campaign object
+interface CharacterModel {
+  name: string;
+  [key: string]: any; // For any other properties
+}
+
+interface Campaign {
+  id: string;
+  name: string;
+  setting: string;
+  character: string;
+  characterModel?: CharacterModel;
+  createdAt: string | number | Date;
+}
+
 
 export default function CampaignListPage() {
     const { theme } = useTheme();
     const trpc = useTRPC();
     
     // Fetch campaigns using the getCampaigns protected procedure
-    const { data: campaigns, isLoading, error } = useQuery(trpc.getCampaigns.queryOptions());
+    const { data: campaigns = [], isLoading, error } = useQuery(trpc.getCampaigns.queryOptions());
     // Theme-based classes for styling
     const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
     const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
@@ -18,7 +33,7 @@ export default function CampaignListPage() {
 
     const navigate = useNavigate();
 
-    const handleCampaignClick = (campaign: any) => {
+    const handleCampaignClick = (campaign: Campaign) => {
       navigate('/new_game', {
         state: {
           campaignId: campaign.id,
@@ -68,9 +83,9 @@ export default function CampaignListPage() {
                 <Link to="/main_menu">Return to Menu</Link>
               </button>
             </div>
-          ) : campaigns && campaigns.length > 0 ? (
+          ) : campaigns && Array.isArray(campaigns) && campaigns.length > 0 ? (
             <div className="grid grid-cols-1 gap-4">
-              {campaigns.map((campaign) => (
+              {campaigns.map((campaign: Campaign) => (
                 <div
                   key={campaign.id}
                   className={`${containerClasses} p-4 border-2 rounded-lg shadow cursor-pointer hover:bg-yellow-900`}
