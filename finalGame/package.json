@@ -15,7 +15,8 @@
     "apps/*"
   ],
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "ts-node": "^10.9.2"
   },
   "dependencies": {
     "@trpc/server": "^11.0.1"
