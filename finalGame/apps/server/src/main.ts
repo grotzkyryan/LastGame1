@@ -5,8 +5,8 @@ import { appRouter } from "./routers/appRouter";
 import { loadEnv } from "./env";
 import session from "express-session";
 import { addAuth } from "./auth";
-import { createContext } from "vm";
-import { User } from "@prisma/client";
+import { PrismaClient, User } from "@prisma/client";
+import { PrismaSessionStore } from "@quixo3/prisma-session-store";
 
 loadEnv(); // Executed synchronously before the rest of your app loads
 
@@ -15,9 +15,17 @@ const port = 3000;
 
 app.use(
   session({
+    cookie: {
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    },
     secret: process.env.SESSION_SECRET!,
-    resave: false,
-    saveUninitialized: false,
+    resave: true,
+    saveUninitialized: true,
+    store: new PrismaSessionStore(new PrismaClient(), {
+      checkPeriod: 2 * 60 * 1000,
+      dbRecordIdIsSessionId: true,
+      dbRecordIdFunction: undefined,
+    }),
   })
 );
 

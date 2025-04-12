@@ -71,3 +71,10 @@ model Stats {
   character    Character @relation(fields: [characterId], references: [id])
   characterId  Int       @unique
 }
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
