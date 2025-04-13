@@ -228,68 +228,8 @@ export default function MainGamePage() {
   };
 
   const handleOptionSelect = (option: GameOption) => {
-    // if (isDiceRollNeeded(option.text)) {
-    //   let abilityModifier = 0;
-    //   const stats = campaignData?.characterModel?.stats;
-    //   if (stats) {
-    //     if (
-    //       option.text.includes("Charisma") ||
-    //       option.text.includes("Persuasion") ||
-    //       option.text.includes("Intimidation") ||
-    //       option.text.includes("Deception") ||
-    //       option.text.includes("Performance")
-    //     ) {
-    //       abilityModifier = calculateAbilityModifier(stats.Charisma);
-    //     } else if (
-    //       option.text.includes("Dexterity") ||
-    //       option.text.includes("Stealth") ||
-    //       option.text.includes("Acrobatics") ||
-    //       option.text.includes("Sleight of Hand")
-    //     ) {
-    //       abilityModifier = calculateAbilityModifier(stats.Dexterity);
-    //     } else if (
-    //       option.text.includes("Strength") ||
-    //       option.text.includes("Athletics") ||
-    //       option.text.includes("Swim") ||
-    //       option.text.includes("Climb") ||
-    //       option.text.includes("Jump") ||
-    //       option.text.includes("Grapple")
-    //     ) {
-    //       abilityModifier = calculateAbilityModifier(stats.Strength);
-    //     } else if (
-    //       option.text.includes("History") ||
-    //       option.text.includes("Geography") ||
-    //       option.text.includes("Arcana") ||
-    //       option.text.includes("Investigation") ||
-    //       option.text.includes("Nature") ||
-    //       option.text.includes("Religion") ||
-    //       option.text.includes("Intelligence")
-    //     ) {
-    //       abilityModifier = calculateAbilityModifier(stats.Intelligence);
-    //     } else if (
-    //       option.text.includes("Wisdom") ||
-    //       option.text.includes("Animal Handling") ||
-    //       option.text.includes("Perception") ||
-    //       option.text.includes("Survival") ||
-    //       option.text.includes("Insight") ||
-    //       option.text.includes("Medicine")
-    //     ) {
-    //       abilityModifier = calculateAbilityModifier(stats.Wisdom);
-    //     } else if (option.text.includes("Constitution")) {
-    //       abilityModifier = calculateAbilityModifier(stats.Constitution);
-    //     }
-    //   }
-    //   setCurrentOption(option);
-    //   setCurrentModifier(abilityModifier);
-    //   setShowDiceRoller(true);
-    //   return;
-    // }
-    // For non-dice-roll options:
     const stats = campaignData?.characterModel?.stats;
     let modifier = 0;
-    let diceRoll = 0;
-    let totalRoll = 0;
-    let xp = 0;
     if (
       stats &&
       (option.text.includes("Charisma") ||
@@ -366,23 +306,7 @@ export default function MainGamePage() {
       return;
     }
     
-    if (option.text.includes("XP")) {
-      // For non-dice-roll options, we only log XP reward here without updating localXp.
-      const match = option.text.match(/(\d+)\s*XP/);
-      xp = match ? Number(match[1]) : 0;
-      console.log("Non-dice-roll branch - XP reward:", xp);
-      const difficultyMatch = option.text.match(/DC\s*(\d+)/);
-      const difficulty = difficultyMatch ? Number(difficultyMatch[1]) : 0;
-      console.log("Non-dice-roll branch - Difficulty:", difficulty);
-      if (totalRoll != null && totalRoll >= difficulty) {
-        console.log("Non-dice-roll branch - Success, earned", xp, "XP");
-      } else {
-        xp = xp / 2;
-        console.log("Non-dice-roll branch - Failure, earned", xp, "XP");
-      }
-      // Do not update localXp in non-dice-roll branch.
-    }
-    const newPrompt = `Context: ${gameContext}\nSelected Option: ${option.text}\nDice Roll: ${totalRoll}\nWhat happens next?`;
+    const newPrompt = `Context: ${gameContext}\nSelected Option: ${option.text}\n`;
     const userDecisionMessage: ChatMessage = {
       id: nextId.current++,
       sender: "user",
