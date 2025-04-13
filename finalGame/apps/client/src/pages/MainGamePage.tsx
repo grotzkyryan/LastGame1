@@ -440,13 +440,7 @@ export default function MainGamePage() {
   };
 
   // Static campaign stats for non-updating values.
-  type Stats = {
-    level: number;
-    health: number;
-    energy: number;
-    difficulty: "Easy" | "Medium" | "Hard";
-    danger: "Low" | "Moderate" | "High";
-  };
+
 
 
   // Add this useEffect after the statsQuery declaration
