@@ -5,7 +5,6 @@ import { useTRPC } from "../utils/trpc";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTheme } from "../ThemeContext";
 import { useLocation, useNavigate } from "react-router-dom";
-import NavDrawer from "../components/NavDrawer";
 import parchment from "../assets/parchment.jpg";
 import { DiceRollDisplay, getRollContext, isDiceRollNeeded, type DiceRollResult } from "../utils/DiceRoller";
 
@@ -39,6 +38,18 @@ interface LocationState {
       Charisma: number;
     };
   };
+}
+
+// Define a type for the stats data returned from the server
+type CharacterStats = {
+  xp: number;
+  Strength: number;
+  Dexterity: number;
+  Constitution: number;
+  Intelligence: number;
+  Wisdom: number;
+  Charisma: number;
+  [key: string]: number; // Index signature for dynamic stat access
 }
 
 export default function MainGamePage() {
@@ -82,7 +93,8 @@ export default function MainGamePage() {
     if (statsQuery.data) {
       console.log("Backend stats:", statsQuery.data);
       // Uncomment the following line to sync local XP on first load.
-      // setLocalXp(statsQuery.data.xp);
+      // const stats = statsQuery.data as unknown as CharacterStats;
+      // setLocalXp(stats.xp);
     }
   }, [statsQuery.data]);
 
@@ -122,15 +134,16 @@ export default function MainGamePage() {
     }
   };
 
-  const { data } = useQuery(
+  // Use the original query setup but with proper type annotation
+  const { data: gameData } = useQuery(
     trpc.loadMainGame.queryOptions({
       campaignId: Number(campaignData.campaignId),
     })
-  );
+  ) as { data: { events: { description: string }[] } };
 
   useEffect(() => {
-    if (campaignData && data && data.events && data.events.length > 0) {
-      const savedSummary = data.events[data.events.length - 1].description;
+    if (campaignData && gameData && gameData.events && gameData.events.length > 0) {
+      const savedSummary = gameData.events[gameData.events.length - 1].description;
       const optionsPrompt = `You are a Dungeon Master. Given the following campaign summary: "${savedSummary}", please output ONLY a valid JSON object with exactly two keys: "context" and "options". The "context" key must be exactly the provided campaign summary, and the "options" key should be an array of exactly four objects. Each object must have an "id" and a "text" property. Do not modify the context.`;
       const placeholderId = nextId.current++;
       const placeholderMessage: ChatMessage = { id: placeholderId, sender: "ai", text: "Loading campaign..." };
@@ -139,14 +152,15 @@ export default function MainGamePage() {
         { prompt: optionsPrompt },
         {
           onSuccess: (response) => { handleResponse(response, placeholderId); },
-          onError: (error) => {
+          onError: () => {
             setChatMessages([{ id: placeholderId, sender: "ai", text: "Error: Failed to generate options. Please try again." }]);
           },
         }
       );
     }
-  }, [campaignData, data]);
+  }, [campaignData, gameData]);
 
+  // Use the original mutation pattern with proper type annotation
   const saveMutation = useMutation(
     trpc.saveGame.mutationOptions({
       onSuccess: () => { navigate("/campaign_list"); },
@@ -219,11 +233,14 @@ export default function MainGamePage() {
   };
 
   const handleRollComplete = (result: DiceRollResult) => {
+    // Create a new object that extends DiceRollResult with our additional properties
     setDiceRollResult({
       ...result,
+      // These properties aren't in the original interface but we need them
+      // We'll handle this with type assertion
       totalValue: result.value + currentModifier,
       modifier: currentModifier,
-    });
+    } as DiceRollResult & { totalValue: number; modifier: number });
     console.log("Dice roll completed:", result, "with modifier:", currentModifier);
   };
 
@@ -462,12 +479,14 @@ export default function MainGamePage() {
   }, [localXp, lastPopupLevel]);
 
   // Use localXp for level calculation in stat upgrades.
-  const handleStatUpgrade = (statName: keyof typeof statsQuery.data) => {
+  const handleStatUpgrade = (statName: keyof CharacterStats) => {
     if (!statsQuery.data) return;
-    const currentValue = statsQuery.data[statName] as number;
+    // We need to cast statsQuery.data to our CharacterStats type
+    const stats = statsQuery.data as unknown as CharacterStats;
+    const currentValue = stats[statName];
     const updatedValue = currentValue + 1;
     const newLevel = Math.floor(localXp / 100) + 1; // computed new level using localXp
-    console.log(`Leveling up! Upgrading ${statName}: ${currentValue} -> ${updatedValue}, New Level = ${newLevel}`);
+    console.log(`Leveling up! Upgrading ${String(statName)}: ${currentValue} -> ${updatedValue}, New Level = ${newLevel}`);
     updateStats.mutateAsync({
       characterId: Number(campaignData.characterModel?.id),
       stats: {
@@ -493,21 +512,16 @@ export default function MainGamePage() {
     danger: "Low" | "Moderate" | "High";
   };
 
-  const campaignStats: Stats = {
-    level: 26,
-    health: 98,
-    energy: 42,
-    difficulty: "Medium",
-    danger: "Low",
-  };
-  
+
   // Add this useEffect after the statsQuery declaration
   useEffect(() => {
-    if (statsQuery.data) {
+    const data = statsQuery.data as any;
+    // Check if the data exists and has the expected structure
+    if (data && typeof data === 'object' && 'xp' in data) {
       // Initialize localXP from server stats
-      setLocalXp(statsQuery.data.xp);
+      setLocalXp(data.xp);
       // Also initialize lastPopupLevel based on current XP
-      setLastPopupLevel(Math.floor(statsQuery.data.xp / 100) + 1);
+      setLastPopupLevel(Math.floor(data.xp / 100) + 1);
     }
   }, [statsQuery.data]);
 

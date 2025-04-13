@@ -7,6 +7,7 @@ export interface DiceRollResult {
   value: number
   success: boolean
   critical: boolean
+  modifier?: number
 }
 
 // Types of actions that might require dice rolls
@@ -49,6 +50,7 @@ export function rollD20(context: RollContext = { actionType: "generic" }): DiceR
     value: roll1,
     success,
     critical,
+    modifier: context.modifier || 0
   }
 }
 
