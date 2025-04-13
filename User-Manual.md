@@ -8,6 +8,17 @@ The Ultimate Last Game is an online Dungeons & Dragons experience that allows pl
 - Provide an overview of the manual's structure to guide the user on where to find specific information.
 - Include any prerequisite knowledge or materials needed before starting.
 
+## Table of Contents
+
+[Logging in/Signing up](#logging-insigning-up)
+[Main Menu](#main-menu)
+[New Game](#new-game)
+[Load Game](#load-game)
+[Gameplay](#gameplay)
+[Settings](#settings)
+[Help](#help)
+[Quit](#quit)
+
 ## **Troubleshooting**
 
 ## **FAQs**
@@ -19,14 +30,22 @@ The Ultimate Last Game is an online Dungeons & Dragons experience that allows pl
 ### Logging In/Signing Up
 
 // Login screen image
+
 This is the first screen you will see when you open the game. If you have an account, enter your username and password to log in. If you do not have an account, click on the "Don't have an account?" button.
 
 // create account screen image
+
 When on the create account screen, enter your desired username, email, password, and enter your password again to make sure it's exactly what you want. Click the "Create Account" button to create your account. You will be automatically logged in and taken to the main menu.
 
 ### Main Menu
 
+Once you're logged in you'll be taken to the main menu. Here you can choose to start a new game, load a saved game, or access the settings and help menu.
+
 #### New Game
+
+This is where you prompt how you want your campaign to be and create your character. You can give your campaign a name, and then give a description of the location and genre you'd like your campaign to be in.
+
+For your character, you give a description and are given x amount of points. With these points you can allocate them however you want between the different stats.
 
 #### Load Game
 
