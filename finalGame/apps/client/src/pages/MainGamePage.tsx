@@ -594,7 +594,7 @@ export default function MainGamePage() {
                     {["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"].map((stat) => (
                       <button
                         key={stat}
-                        onClick={() => handleStatUpgrade(stat as keyof typeof statsQuery.data)}
+                        onClick={() => handleStatUpgrade(stat as keyof CharacterStats)}
                         className="block w-full text-center bg-yellow-500 text-3xl text-red-700 font-[cursive] py-3 rounded shadow-md hover:bg-yellow-400 transition-colors"
                       >
                         {stat}
