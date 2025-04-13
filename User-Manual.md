@@ -11,13 +11,13 @@ The Ultimate Last Game is an online Dungeons & Dragons experience that allows pl
 ## Table of Contents
 
 [Logging in/Signing up](#logging-insigning-up)
-[Main Menu](#main-menu)
-[New Game](#new-game)
-[Load Game](#load-game)
-[Gameplay](#gameplay)
-[Settings](#settings)
-[Help](#help)
-[Quit](#quit)
+[Main Menu](#main-menu) </br>
+[New Game](#new-game) </br>
+[Load Game](#load-game) </br>
+[Gameplay](#gameplay) </br>
+[Settings](#settings) </br>
+[Help](#help) </br>
+[Quit](#quit) </br>
 
 ## **Troubleshooting**
 
