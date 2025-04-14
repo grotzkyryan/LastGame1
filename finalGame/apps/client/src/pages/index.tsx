@@ -1,7 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useTRPC } from "../utils/trpc";
-import { useQuery } from "@tanstack/react-query";
 import { DiceIcon } from "../components/DiceIcon";
 import { useTheme } from "../ThemeContext";
 
@@ -11,7 +9,6 @@ import myLogo from "../assets/LastGameLogo.png";
 export default function IndexPage() {
   const { theme } = useTheme();
   const containerClasses = theme === "light" ? "bg-gray-100" : "bg-black";
-  const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
   const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
   const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
   const diceColor = theme === "light" ? "light-txt" : "text-yellow-500";
@@ -42,6 +39,12 @@ export default function IndexPage() {
       return;
     }
 
+    // Store login status in localStorage
+    localStorage.setItem('isLoggedIn', 'true');
+    
+    // You might also want to store the username or user ID
+    // localStorage.setItem('username', username);
+    
     // Navigate to the main menu after successful login.
     navigate("/main_menu");
   };

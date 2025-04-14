@@ -13,6 +13,7 @@ import { ThemeProvider } from './ThemeContext'; // Adjust the import path as nee
 import CreateAccountPage from './pages/createAccount';
 import CreateCampaignPage from './pages/createCampaign';
 import CampaignListPage from './pages/showCampaigns';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function makeQueryClient() {
   return new QueryClient({
@@ -56,14 +57,17 @@ function App() {
         <ThemeProvider>
           <BrowserRouter>
             <Routes>
+              {/* Public routes */}
               <Route path="/" element={<IndexPage />} />
-              <Route path="/main_menu" element={<MainMenuPage />} />
-              <Route path="/new_game" element={<MainGamePage />} />
-              <Route path="/settings" element={<GameSettings />} />
-              <Route path="/help" element={<GameHelpPage />} />
               <Route path="/create_account" element={<CreateAccountPage />} />
-              <Route path="/create_campaign" element={<CreateCampaignPage />} />
-              <Route path="/campaign_list" element={<CampaignListPage />} />
+              
+              {/* Protected routes */}
+              <Route path="/main_menu" element={<ProtectedRoute><MainMenuPage /></ProtectedRoute>} />
+              <Route path="/new_game" element={<ProtectedRoute><MainGamePage /></ProtectedRoute>} />
+              <Route path="/settings" element={<ProtectedRoute><GameSettings /></ProtectedRoute>} />
+              <Route path="/help" element={<ProtectedRoute><GameHelpPage /></ProtectedRoute>} />
+              <Route path="/create_campaign" element={<ProtectedRoute><CreateCampaignPage /></ProtectedRoute>} />
+              <Route path="/campaign_list" element={<ProtectedRoute><CampaignListPage /></ProtectedRoute>} />
             </Routes>
           </BrowserRouter>
         </ThemeProvider>

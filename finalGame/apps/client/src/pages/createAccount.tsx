@@ -62,14 +62,17 @@ export default function CreateAccountPage() {
       return;
     }
 
-    // Navigate to the main menu after account creation.
+    // Set authentication state in localStorage for ProtectedRoute
+    localStorage.setItem('isLoggedIn', 'true');
+    
+    // Navigate to the main menu after successful login
     navigate("/main_menu");
   };
 
   return (
     <div className={`min-h-screen ${containerClasses} ${textClasses} relative`}>
       <button
-        onClick={() => navigate('/')}
+        onClick={() => navigate('/main_menu')}
         className={`p-2 rounded transition-colors ${theme === 'light' ? 'hover:bg-gray-200' : 'hover:bg-gray-700'} absolute left-4 top-4`}
       >
         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">

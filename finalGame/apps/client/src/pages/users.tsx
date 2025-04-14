@@ -2,8 +2,12 @@ import { useTRPC } from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
 
 interface User {
-  id: string | number;
-  username: string;
+  id?: string | number;
+  username?: string;
+  email?: string;
+  password?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export default function Users() {

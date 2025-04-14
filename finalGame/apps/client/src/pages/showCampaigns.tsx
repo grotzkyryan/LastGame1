@@ -6,17 +6,38 @@ import { DiceIcon } from "../components/DiceIcon";
 
 // Define an interface for the Campaign object
 interface CharacterModel {
-  name: string;
-  [key: string]: any; // For any other properties
+  name?: string;
+  id?: number;
+  createdAt?: string;
+  updatedAt?: string;
+  campaignId?: number;
+  stats?: {
+    id?: number;
+    createdAt?: string;
+    updatedAt?: string;
+    characterId?: number;
+    hp?: number;
+    xp?: number;
+    level?: number;
+    Strength?: number;
+    Dexterity?: number;
+    Constitution?: number;
+    Intelligence?: number;
+    Wisdom?: number;
+    Charisma?: number;
+  } | null;
+  description?: string;
 }
 
 interface Campaign {
-  id: string;
-  name: string;
-  setting: string;
-  character: string;
-  characterModel?: CharacterModel;
-  createdAt: string | number | Date;
+  id?: string | number;
+  name?: string | null;
+  setting?: string | null;
+  character?: string | null;
+  userId?: number;
+  characterModel?: CharacterModel | null;
+  createdAt?: string | number | Date | null;
+  updatedAt?: string | null;
 }
 
 
@@ -104,7 +125,7 @@ export default function CampaignListPage() {
                       <span className="font-medium">{campaign.characterModel ? campaign.characterModel.name : campaign.character}</span>
                     </p>
                     <p className="text-sm mt-4 opacity-70">
-                      Created: {new Date(campaign.createdAt).toLocaleString()}
+                      Created: {campaign.createdAt ? new Date(campaign.createdAt).toLocaleString() : 'Unknown'}
                     </p>
                   </div>
                   <div className="absolute -bottom-8 -right-8 opacity-10 transform rotate-12">

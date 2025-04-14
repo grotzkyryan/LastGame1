@@ -35,6 +35,11 @@ export default function MainMenuPage() {
         throw new Error('Logout failed');
       }
 
+      // Clear authentication state from localStorage
+      localStorage.removeItem('isLoggedIn');
+      // If you stored username or other user data, clear those too
+      // localStorage.removeItem('username');
+
       // Show custom notification
       setNotificationMessage("Successfully logged out!");
       setShowNotification(true);
