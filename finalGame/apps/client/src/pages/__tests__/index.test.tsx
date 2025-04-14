@@ -115,15 +115,13 @@ describe('IndexPage component', () => {
     });
   });
 
-  test('shows alert on login failure', async () => {
+  test('shows error message on login failure', async () => {
     // Mock failed login response
     mockFetch.mockImplementationOnce(async () => ({
       ok: false,
       json: async () => ({ message: 'Invalid username or password' })
     }));
     
-    // Mock window.alert
-    const alertMock = jest.spyOn(window, 'alert').mockImplementation();
     const consoleMock = jest.spyOn(console, 'error').mockImplementation();
     
     render(<IndexPage />);
@@ -133,18 +131,22 @@ describe('IndexPage component', () => {
     fireEvent.change(screen.getByPlaceholderText('Enter password'), { target: { value: 'wrongpassword' } });
     fireEvent.click(screen.getByRole('button', { name: 'Login' }));
     
-    // Wait for async operations
+    // Wait for error message to appear
     await waitFor(() => {
-      // Check alert was shown with error message
-      expect(alertMock).toHaveBeenCalledWith('Invalid username or password');
+      // Check error message is displayed in the UI
+      const errorMessage = screen.getByText('Invalid username or password');
+      expect(errorMessage).toBeInTheDocument();
       expect(consoleMock).toHaveBeenCalled();
+      
+      // Check error message container has appropriate classes
+      const errorContainer = errorMessage.closest('div');
+      expect(errorContainer).toHaveClass('animate-shake');
       
       // Check navigation didn't occur
       expect(mockNavigate).not.toHaveBeenCalled();
     });
     
     // Cleanup
-    alertMock.mockRestore();
     consoleMock.mockRestore();
   });
   
