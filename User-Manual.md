@@ -17,7 +17,7 @@ This manual will help you through the steps to make an account and start a game 
 - [Help](#help)
 - [Quit](#quit)
 
-## **Troubleshooting**
+## **Features and Functions**
 
 ## **FAQs**
 
@@ -33,8 +33,38 @@ This manual will help you through the steps to make an account and start a game 
    - Possibly, this game has been exclusively tested on a computer. However, it should work on any device with a web browser.
 6. What do I do if I forget my password?
    - At the moment there's no functionality to recover/reset your password.
+7. How do I report a bug?
+   - See the [Contact Us](#contact-us) section for contact information. Send us a message with a description of the bug and any steps to reproduce it. We will get back to you as soon as possible.
 
-## **Contact Us**
+## **Troubleshooting**
+
+1. **Game Won't Load**
+
+   - Ensure you have a stable internet connection.
+   - Clear your browser cache and refresh the page.
+   - Try using a different browser.
+
+2. **Login Issues**
+
+   - Double-check your username and password.
+   - Ensure Caps Lock is off.
+   - If you suspect an account issue, contact support.
+
+3. **Game Freezes or Crashes**
+
+   - Refresh the browser tab.
+   - Close other tabs or applications to free up system resources.
+   - Restart your browser or device.
+
+4. **Graphics or Display Issues**
+
+   - Adjust your browser zoom settings.
+   - Switch between Light and Dark mode in the Settings menu.
+   - Update your browser to the latest version.
+
+5. **Other Issues**
+   - Restart the game and try again.
+   - If the issue persists, contact support with a detailed description.
 
 ## **Getting Started**
 
@@ -72,7 +102,7 @@ Currently the only setting available is Light/Dark mode. Click on which you pref
 
 #### Quit
 
-This button will sign you out and bring you back to the login screen. (not sure if it works rn)
+This button will sign you out and bring you back to the login screen.
 
 ## **Installation**
 
@@ -81,7 +111,11 @@ This button will sign you out and bring you back to the login screen. (not sure 
    - `project/finalGame/apps/server`
    - `project/finalGame/apps/client`
    - `project/finalgame`
-3. Run `$ npm run dev` in the `project/finalgame` directory to run the client and server concurrently.
-4. Open your browser browser of choice and navigate to `http://localhost:5173` to access the game.
+3. In `project/finalgame/apps/server`, run `$ npx prisma generate`
+4. In `project/finalGame/apps/server`, create a `.env` file and add the following lines:
+5. Run `$ npm run dev` in the `project/finalgame` directory to run the client and server concurrently.
+6. Open your browser browser of choice and navigate to `http://localhost:5173` to access the game.
 
-## **Features and Functions**
+## **Contact Us**
+
+Email: <zanebennion@gmail.com>
