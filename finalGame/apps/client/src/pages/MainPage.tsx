@@ -1,14 +1,28 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../ThemeContext"; 
 import myLogo from "../assets/LastGameLogo.png";
+import { useState, useEffect } from "react";
 
 export default function MainMenuPage() {
   const navigate = useNavigate();
   // Access the current theme
   const { theme } = useTheme();
+  // State for notification
+  const [showNotification, setShowNotification] = useState(false);
+  const [notificationMessage, setNotificationMessage] = useState("");
 
   // Conditionally set container background based on theme
   const containerClasses = theme === "light" ? "bg-gray-100" : "bg-black";
+  
+  // Hide notification after timeout
+  useEffect(() => {
+    if (showNotification) {
+      const timer = setTimeout(() => {
+        setShowNotification(false);
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [showNotification]);
 
   const handleLogout = async () => {
     try {
@@ -21,11 +35,14 @@ export default function MainMenuPage() {
         throw new Error('Logout failed');
       }
 
-      // Show success message
-      alert('Successfully logged out!');
+      // Show custom notification
+      setNotificationMessage("Successfully logged out!");
+      setShowNotification(true);
       
-      // Navigate to login page after successful logout
-      navigate('/', { replace: true });
+      // Navigate to login page after a short delay
+      setTimeout(() => {
+        navigate('/', { replace: true });
+      }, 1500);
     } catch (error) {
       console.error('Logout error:', error);
       alert('Failed to logout. Please try again.');
@@ -44,7 +61,23 @@ export default function MainMenuPage() {
   };
 
   return (
-    <div className={`min-h-screen ${containerClasses} flex items-center justify-center`}>
+    <div className={`min-h-screen ${containerClasses} flex items-center justify-center relative`}>
+      {/* Custom Notification */}
+      {showNotification && (
+        <div className="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 animate-bounce">
+          <div className={`
+            py-3 px-6 rounded-lg shadow-lg 
+            ${theme === "light" ? "bg-yellow-100 text-yellow-800 border-yellow-300" : "bg-yellow-800 text-yellow-100 border-yellow-600"} 
+            border-2 font-[cursive] text-xl flex items-center transition-all duration-300
+          `}>
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
+            {notificationMessage}
+          </div>
+        </div>
+      )}
+      
       <div className="flex flex-col items-center">
         {/* Optional logo at the top */}
         <img

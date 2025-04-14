@@ -1,23 +1,45 @@
-import {useTRPC } from "../utils/trpc"; // make sure this is the correct export
-
+import { useEffect } from "react";
+import { useTRPC } from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
-type StatsData = {
+
+// Define the type for the stats data returned from the server
+interface StatsData {
   Strength: number;
   Dexterity: number;
   Constitution: number;
   Intelligence: number;
   Wisdom: number;
   Charisma: number;
-};
+  xp?: number;
+  level?: number;
+}
 
 type StatsMenuProps = {
   characterId: number;
+  refreshTrigger?: number; // Optional counter to trigger refetching
 };
 
-export default function StatsMenu({ characterId }: StatsMenuProps) {
-  console.log("StatsMenu receiving characterId:", characterId);
-  const { data: statsData, isLoading, error } = useQuery(useTRPC().getStats.queryOptions({ characterId }, { enabled: Boolean(characterId) }));
+export default function StatsMenu({ characterId, refreshTrigger = 0 }: StatsMenuProps) {
+  console.log("StatsMenu receiving characterId:", characterId, "refresh trigger:", refreshTrigger);
+  
+  // Get stats data from the server
+  const { data, isLoading, error, refetch } = useQuery(
+    useTRPC().getStats.queryOptions({ characterId }, { enabled: Boolean(characterId) })
+  );
+  
+  // Cast statsData to the correct type using proper typeguard approach
+  const statsData = data && typeof data === 'object' ? data as unknown as StatsData : undefined;
+  
+  // Force refetch when refreshTrigger changes
+  useEffect(() => {
+    if (refreshTrigger > 0) {
+      console.log("Stats refresh triggered!");
+      refetch();
+    }
+  }, [refreshTrigger, refetch]);
+  
   console.log("StatsMenu fetched statsData:", statsData);
+  
   if (isLoading) return <div>Loading stats...</div>;
   if (error || !statsData) {
     return (

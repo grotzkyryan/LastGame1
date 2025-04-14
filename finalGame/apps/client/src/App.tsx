@@ -6,7 +6,6 @@ import type { AppRouter } from '../../server/src/routers/appRouter';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import MainMenuPage from './pages/MainPage';
 import MainGamePage from './pages/MainGamePage';
-import MainGamePageLoaded from './pages/loadMainGame';
 import GameSettings from './pages/Settings';
 import GameHelpPage from './pages/Help';
 import IndexPage from './pages';
@@ -60,7 +59,6 @@ function App() {
               <Route path="/" element={<IndexPage />} />
               <Route path="/main_menu" element={<MainMenuPage />} />
               <Route path="/new_game" element={<MainGamePage />} />
-              <Route path="/load_game" element={<MainGamePageLoaded />} />
               <Route path="/settings" element={<GameSettings />} />
               <Route path="/help" element={<GameHelpPage />} />
               <Route path="/create_account" element={<CreateAccountPage />} />

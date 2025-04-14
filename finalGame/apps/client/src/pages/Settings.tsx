@@ -7,22 +7,21 @@ export default function GameSettings() {
 
   // Define theme-based classes
   const containerClasses = theme === "light" ? "bg-gray-100" : "bg-black";
-  const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
+  const cardClasses = theme === "light" ? "bg-white" : "bg-gray-900/60";
   const textClasses = theme === "light" ? "text-gray-800" : "text-white";
 
   return (
     <main className={`min-h-screen ${containerClasses} ${textClasses} flex items-center justify-center p-4 transition-colors duration-300`}>
       <div className="rounded-lg shadow-lg p-8 w-full max-w-md border-2 border-yellow-300">
         <div className="mb-8">
-          <button
-            onClick={() => navigate('/main_menu')}
-            className={`p-2 rounded transition-colors ${theme === 'light' ? 'hover:bg-gray-200' : 'hover:bg-gray-700'} absolute left-4 top-4`}
-          >
-            {/* Back Button Icon */}
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-          </button>
+        <button
+        onClick={() => navigate('/main_menu')}
+        className={`p-2 rounded-full transition-all transform hover:scale-110 bg-gradient-to-br from-yellow-300 to-yellow-500 shadow-lg absolute left-4 top-4 border-2 border-yellow-600`}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-yellow-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+      </button>
           <h1 className="text-2xl font-bold mb-6 font-[cursive] text-yellow-300 text-center">
             Settings
           </h1>
