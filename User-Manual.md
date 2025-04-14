@@ -94,29 +94,39 @@ This manual will help you through the steps to make an account and start a game 
 
 ### Logging In/Signing Up
 
-// Login screen image
+![Login Screen](./screenshots/login.png)
 
 This is the first screen you will see when you open the game. If you have an account, enter your username and password to log in. If you do not have an account, click on the "Don't have an account?" button.
 
-// create account screen image
+![Create Account Screen](./screenshots/createAccount.png)
 
 When on the create account screen, enter your desired username, email, password, and enter your password again to make sure it's exactly what you want. Click the "Create Account" button to create your account. You will be automatically logged in and taken to the main menu.
 
 ### Main Menu
 
+![Main Menu Screen](./screenshots/menu.png)
+
 Once you're logged in you'll be taken to the main menu. Here you can choose to start a new game, load a saved game, or access the settings and help menu.
 
-#### New Game
+### New Game
+
+![Create Campaign Screen](./screenshots/campaign.png)
 
 This is where you prompt how you want your campaign to be and create your character. You can give your campaign a name, and then give a description of the location and genre you'd like your campaign to be in.
 
+![Create Character Screen](./screenshots/character.png)
+
 For your character, you give a name and description. You are also given 27 points. With these points you can allocate them however you want between the different stats. This means that you could spread them evenly between the stats, or you could put all of them into one stat. Go to the [Skill Check](#skill-check) section to learn what the stats do.
 
-#### Load Game
+### Load Game
+
+![Load Game Screen](./screenshots/loadGame.png)
 
 Here you will see a list of all your saved campaigns. Click on the one you want to load and it will take you to the game. If you have no saved campaigns, you will see a message saying "You have no campaigns yet." Click on the "Create Campaign" button to create a new campaign.
 
-#### Gameplay
+### Gameplay
+
+![Gameplay](./screenshots/gameplay.png)
 
 When loading into a new game, you will be given a description of where you are and what situation you are in. When loading from a saved game, you will be given a summary of what you have done so far. Underneath the AI's description/summary, you are given four AI generated options to choose from. The AI will decide whether the action requires a [Skill Check](#skill-check) or not.
 
@@ -124,19 +134,25 @@ On the left of your screen, you'll see your character's name, current level, and
 
 On the right side of your screen, you will see your character's current stats. These stats will change as you [level up](#leveling-up) your character.
 
-##### Skill Check
+### Skill Check
 
-##### Leveling Up
+![Skill Check](./screenshots/roll.png)
+
+### Leveling Up
+
+![Level Up](./screenshots/levelUp.png)
 
 When you level up, you gain an additional point to allocate to your stats. As you level up, the amount of experience points needed to level up increases. You can see your current level and progress to the next level on the left side of your screen.
 
-#### Settings
+### Settings
+
+![Settings](./screenshots/settings.png)
 
 Currently the only setting available is Light/Dark mode. Click on which you prefer, light mode will give a white background to the rest of the game, and dark mode will give a black background.
 
-#### Help
+### Help
 
-#### Quit
+### Quit
 
 This button will sign you out and bring you back to the login screen.
 
