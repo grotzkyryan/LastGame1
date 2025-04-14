@@ -67,6 +67,22 @@ test.describe("game menu", () => {
     await expect(page.getByText("Character: John")).toBeVisible();
   });
 
+  test("light mode", async ({ page }) => {
+    await page.getByRole("link", { name: "Settings" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Settings" })
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Light" }).click();
+  });
+
+  test("dark mode", async ({ page }) => {
+    await page.getByRole("link", { name: "Settings" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Settings" })
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Dark" }).click();
+  });
+
   test("load game page", async ({ page }) => {
     await page.getByRole("link", { name: "Load Game" }).click();
     await expect(page.getByText("Setting: Castle")).toBeVisible();
