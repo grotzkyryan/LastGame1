@@ -6,10 +6,14 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTheme } from "../ThemeContext";
 import { useLocation, useNavigate } from "react-router-dom";
 import parchment from "../assets/parchment.jpg";
-import { DiceRollDisplay, getRollContext, isDiceRollNeeded, type DiceRollResult } from "../utils/DiceRoller";
+import {
+  DiceRollDisplay,
+  getRollContext,
+  isDiceRollNeeded,
+  type DiceRollResult,
+} from "../utils/DiceRoller";
 import StatsMenu from "../components/StatsMenu";
 import { DiceIcon } from "../components/DiceIcon";
-
 interface ChatMessage {
   id: number;
   sender: "user" | "ai";
@@ -66,7 +70,9 @@ export default function MainGamePage() {
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [gameContext, setGameContext] = useState("");
   const [gameOptions, setGameOptions] = useState<GameOption[]>([]);
-  const [diceRollResult, setDiceRollResult] = useState<DiceRollResult | undefined>(undefined);
+  const [diceRollResult, setDiceRollResult] = useState<
+    DiceRollResult | undefined
+  >(undefined);
   const [showDiceRoller, setShowDiceRoller] = useState(false);
   const nextId = useRef(0);
   const chatRef = useRef<HTMLDivElement>(null);
@@ -150,14 +156,26 @@ export default function MainGamePage() {
       const savedSummary = gameData.events[gameData.events.length - 1].description;
       const optionsPrompt = `You are a Dungeon Master. Given the following campaign summary: "${savedSummary}", please output ONLY a valid JSON object with exactly two keys: "context" and "options". The "context" key must be exactly the provided campaign summary, and the "options" key should be an array of exactly four objects. Each object must have an "id" and a "text" property. Do not modify the context.`;
       const placeholderId = nextId.current++;
-      const placeholderMessage: ChatMessage = { id: placeholderId, sender: "ai", text: "Loading campaign..." };
+      const placeholderMessage: ChatMessage = {
+        id: placeholderId,
+        sender: "ai",
+        text: "Loading campaign...",
+      };
       setChatMessages([placeholderMessage]);
       mutation.mutate(
         { prompt: optionsPrompt },
         {
-          onSuccess: (response) => { handleResponse(response, placeholderId); },
-          onError: () => {
-            setChatMessages([{ id: placeholderId, sender: "ai", text: "Error: Failed to generate options. Please try again." }]);
+          onSuccess: (response) => {
+            handleResponse(response, placeholderId);
+          },
+          onError: (error) => {
+            setChatMessages([
+              {
+                id: placeholderId,
+                sender: "ai",
+                text: "Error: Failed to generate options. Please try again.",
+              },
+            ]);
           },
         }
       );
@@ -167,32 +185,53 @@ export default function MainGamePage() {
   // Use the original mutation pattern with proper type annotation
   const saveMutation = useMutation(
     trpc.saveGame.mutationOptions({
-      onSuccess: () => { navigate("/campaign_list"); },
-      onError: (error) => { console.error("Error saving game:", error); },
+      onSuccess: () => {
+        navigate("/campaign_list");
+      },
+      onError: (error) => {
+        console.error("Error saving game:", error);
+      },
     })
   );
 
   useEffect(() => {
     if (isAtBottom && chatRef.current) {
-      chatRef.current.scrollTo({ top: chatRef.current.scrollHeight, behavior: "smooth" });
+      chatRef.current.scrollTo({
+        top: chatRef.current.scrollHeight,
+        behavior: "smooth",
+      });
     }
   }, [chatMessages, isAtBottom]);
 
   const handleSend = () => {
     if (inputValue.trim() === "") return;
-    const userMessage: ChatMessage = { id: nextId.current++, sender: "user", text: inputValue };
+    const userMessage: ChatMessage = {
+      id: nextId.current++,
+      sender: "user",
+      text: inputValue,
+    };
     setChatMessages((prev) => [...prev, userMessage]);
     const placeholderId = nextId.current++;
-    const placeholderMessage: ChatMessage = { id: placeholderId, sender: "ai", text: "Dungeon Master is typing..." };
+    const placeholderMessage: ChatMessage = {
+      id: placeholderId,
+      sender: "ai",
+      text: "Dungeon Master is typing...",
+    };
     setChatMessages((prev) => [...prev, placeholderMessage]);
     mutation.mutate(
       { prompt: inputValue },
       {
-        onSuccess: (data) => { handleResponse(data, placeholderId); },
+        onSuccess: (data) => {
+          handleResponse(data, placeholderId);
+        },
         onError: (error) => {
           console.error("Error:", error);
           setChatMessages((prev) =>
-            prev.map((msg) => msg.id === placeholderId ? { ...msg, text: "Error retrieving response" } : msg)
+            prev.map((msg) =>
+              msg.id === placeholderId
+                ? { ...msg, text: "Error retrieving response" }
+                : msg
+            )
           );
         },
       }
@@ -215,9 +254,18 @@ export default function MainGamePage() {
     let rewardXp = Number(xpMatch[1]);
     const difficultyMatch = optionText.match(/DC\s*(\d+)/);
     const difficulty = difficultyMatch ? Number(difficultyMatch[1]) : 0;
-  
-    console.log("Before update: localXp =", localXp, "Reward XP =", rewardXp, "Total Roll =", totalRoll, "Difficulty =", difficulty);
-  
+
+    console.log(
+      "Before update: localXp =",
+      localXp,
+      "Reward XP =",
+      rewardXp,
+      "Total Roll =",
+      totalRoll,
+      "Difficulty =",
+      difficulty
+    );
+
     if (totalRoll >= difficulty) {
       console.log("Dice roll success: Reward XP =", rewardXp);
     } else {
@@ -260,12 +308,14 @@ export default function MainGamePage() {
     }
     
     setLocalXp(newXp); // optimistic update
-    updateXP.mutateAsync({
-      characterId: Number(campaignData.characterModel?.id),
-      xp: rewardXp,
-    }).then(() => {
-      console.log("XP mutation completed.");
-    });
+    updateXP
+      .mutateAsync({
+        characterId: Number(campaignData.characterModel?.id),
+        xp: rewardXp,
+      })
+      .then(() => {
+        console.log("XP mutation completed.");
+      });
     return rewardXp;
   };
 
@@ -379,12 +429,16 @@ export default function MainGamePage() {
     mutation.mutate(
       { prompt: newPrompt },
       {
-        onSuccess: (data) => { handleResponse(data, placeholderId); },
+        onSuccess: (data) => {
+          handleResponse(data, placeholderId);
+        },
         onError: (error) => {
           console.error("Error:", error);
           setChatMessages((prev) =>
             prev.map((msg) =>
-              msg.id === placeholderId ? { ...msg, text: "Error retrieving response" } : msg
+              msg.id === placeholderId
+                ? { ...msg, text: "Error retrieving response" }
+                : msg
             )
           );
         },
@@ -400,11 +454,21 @@ export default function MainGamePage() {
       const reward = handleXpUpdate(currentOption.text, totalValue);
       xpAwardedText = `\nEarned ${reward} XP`;
     }
-    const newPrompt = `Context: ${gameContext}\nSelected Option: ${currentOption.text}\nDice Roll Result: ${diceRollResult.value} + ${diceRollResult.modifier || 0} = ${totalValue} (${diceRollResult.success ? "Success" : "Failure"}${diceRollResult.critical ? ", Critical" : ""})\nWhat happens next?`;
+    const newPrompt = `Context: ${gameContext}\nSelected Option: ${
+      currentOption.text
+    }\nDice Roll Result: ${diceRollResult.value} + ${
+      diceRollResult.modifier || 0
+    } = ${totalValue} (${diceRollResult.success ? "Success" : "Failure"}${
+      diceRollResult.critical ? ", Critical" : ""
+    })\nWhat happens next?`;
     const userDecisionMessage: ChatMessage = {
       id: nextId.current++,
       sender: "user",
-      text: `I choose: ${currentOption.text}\n(Dice Roll: ${diceRollResult.value} + ${diceRollResult.modifier || 0} = ${totalValue})\n${diceRollResult.success ? "Success!" : "Failure"} ${diceRollResult.critical ? "(Critical!)" : ""}${xpAwardedText}`,
+      text: `I choose: ${currentOption.text}\n(Dice Roll: ${
+        diceRollResult.value
+      } + ${diceRollResult.modifier || 0} = ${totalValue})\n${
+        diceRollResult.success ? "Success!" : "Failure"
+      } ${diceRollResult.critical ? "(Critical!)" : ""}${xpAwardedText}`,
     };
     setChatMessages((prev) => [...prev, userDecisionMessage]);
     setGameOptions([]);
@@ -412,7 +476,7 @@ export default function MainGamePage() {
     setDiceRollResult(undefined);
     setCurrentOption(null);
     setCurrentModifier(0);
-  
+
     const placeholderId = nextId.current++;
     const placeholderMessage: ChatMessage = {
       id: placeholderId,
@@ -420,16 +484,20 @@ export default function MainGamePage() {
       text: "Dungeon Master is typing...",
     };
     setChatMessages((prev) => [...prev, placeholderMessage]);
-  
+
     mutation.mutate(
       { prompt: newPrompt },
       {
-        onSuccess: (data) => { handleResponse(data, placeholderId); },
+        onSuccess: (data) => {
+          handleResponse(data, placeholderId);
+        },
         onError: (error) => {
           console.error("Error:", error);
           setChatMessages((prev) =>
             prev.map((msg) =>
-              msg.id === placeholderId ? { ...msg, text: "Error retrieving response" } : msg
+              msg.id === placeholderId
+                ? { ...msg, text: "Error retrieving response" }
+                : msg
             )
           );
         },
@@ -446,7 +514,14 @@ export default function MainGamePage() {
   // Check for level-up using localXp exclusively.
   useEffect(() => {
     const computedLevel = Math.floor(localXp / 100) + 1;
-    console.log("Checking level up: localXp =", localXp, "Computed Level =", computedLevel, "Last Popup Level =", lastPopupLevel);
+    console.log(
+      "Checking level up: localXp =",
+      localXp,
+      "Computed Level =",
+      computedLevel,
+      "Last Popup Level =",
+      lastPopupLevel
+    );
     if (computedLevel > lastPopupLevel) {
       // Add a level-up animation effect before showing the popup
       const levelElement = document.querySelector('.level-flash');
@@ -474,14 +549,17 @@ export default function MainGamePage() {
     const currentValue = stats[statName];
     const updatedValue = currentValue + 1;
     const newLevel = Math.floor(localXp / 100) + 1; // computed new level using localXp
-    console.log(`Leveling up! Upgrading ${String(statName)}: ${currentValue} -> ${updatedValue}, New Level = ${newLevel}`);
-    updateStats.mutateAsync({
-      characterId: Number(campaignData.characterModel?.id),
-      stats: {
-        [statName]: updatedValue,
-        level: newLevel,
-      },
-    })
+    console.log(
+      `Leveling up! Upgrading ${statName}: ${currentValue} -> ${updatedValue}, New Level = ${newLevel}`
+    );
+    updateStats
+      .mutateAsync({
+        characterId: Number(campaignData.characterModel?.id),
+        stats: {
+          [statName]: updatedValue,
+          level: newLevel,
+        },
+      })
       .then(() => {
         // Increment the refresh counter to trigger the StatsMenu to update
         setStatsRefreshCounter(prev => prev + 1);
@@ -497,8 +575,7 @@ export default function MainGamePage() {
 
   // Static campaign stats for non-updating values.
 
-
-
+  
   // Add this useEffect after the statsQuery declaration
   useEffect(() => {
     const data = statsQuery.data as any;
@@ -519,7 +596,7 @@ export default function MainGamePage() {
         <i className="fas fa-cog" />
         <i className="fas fa-battery-half" />
       </div>
-  
+
       <div className="flex flex-1 overflow-hidden">
         {/* LEFT COLUMN: Player Stats */}
         <div className="w-1/5 min-w-[180px] px-4 py-6">
@@ -571,7 +648,7 @@ export default function MainGamePage() {
             </button>
           </div>
         </div>
-  
+
         {/* CENTER COLUMN: Chat Area */}
         <div className="flex-1 relative flex flex-col items-center justify-center">
           <div
@@ -583,7 +660,10 @@ export default function MainGamePage() {
               className="flex flex-col flex-grow overflow-y-auto"
               onScroll={(e) => {
                 const element = e.target as HTMLDivElement;
-                setIsAtBottom(element.scrollTop + element.offsetHeight >= element.scrollHeight);
+                setIsAtBottom(
+                  element.scrollTop + element.offsetHeight >=
+                    element.scrollHeight
+                );
               }}
             >
               {chatMessages.map((msg) => (
@@ -619,15 +699,16 @@ export default function MainGamePage() {
                 </div>
               ))}
             </div>
-  
+
             {/* Game Options */}
             {gameOptions.length > 0 && (
               <div className="mt-4">
                 <div className="bg-[#f4e4bc] border-t-2 border-[#d4b48c] p-4 shadow-inner">
                   <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
-                    {gameOptions.map((option) => (
+                    {gameOptions.map((option, idx) => (
                       <button
                         key={option.id}
+                        data-testid={`action-${idx}`}
                         onClick={() => handleOptionSelect(option)}
                         className="block w-auto text-center bg-yellow-500 text-xl text-red-700 font-[cursive] py-2 rounded shadow-md hover:bg-yellow-400 transition-colors"
                       >
@@ -638,12 +719,14 @@ export default function MainGamePage() {
                 </div>
               </div>
             )}
-  
+
             {/* Dice Roller */}
             {showDiceRoller && (
               <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
                 <div className="bg-[#f4e4bc] p-6 rounded-lg shadow-lg text-center">
-                  <h3 className="text-2xl font-[cursive] text-red-700 mb-4">Roll the Dice!</h3>
+                  <h3 className="text-2xl font-[cursive] text-red-700 mb-4">
+                    Roll the Dice!
+                  </h3>
                   <DiceRollDisplay
                     onRollComplete={handleRollComplete}
                     autoRoll={false}
@@ -659,7 +742,7 @@ export default function MainGamePage() {
                 </div>
               </div>
             )}
-  
+
             {/* Stats Upgrade Popup */}
             {showStatsUpgradePopup && (
               <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
@@ -677,11 +760,18 @@ export default function MainGamePage() {
                     <span className="text-2xl font-bold text-red-800">Level {Math.floor(localXp / 100) + 1}</span>
                   </div>
                   <p className="mb-4 text-lg text-gray-800">
-                    Congratulations! You have reached {localXp} XP, which qualifies you for a new level.
-                    Choose one stat to upgrade:
+                    Congratulations! You have reached {localXp} XP, which
+                    qualifies you for a new level. Choose one stat to upgrade:
                   </p>
                   <div className="flex flex-wrap justify-center gap-3">
-                    {["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"].map((stat) => (
+                    {[
+                      "Strength",
+                      "Dexterity",
+                      "Constitution",
+                      "Intelligence",
+                      "Wisdom",
+                      "Charisma",
+                    ].map((stat) => (
                       <button
                         key={stat}
                         onClick={() => handleStatUpgrade(stat as keyof CharacterStats)}
@@ -702,7 +792,7 @@ export default function MainGamePage() {
             )}
           </div>
         </div>
-  
+
         {/* RIGHT COLUMN: Character Stats */}
         <div className="w-1/5 min-w-[180px] px-4 py-6 stats-column relative">
           {campaignData.characterModel?.id && 
@@ -714,5 +804,4 @@ export default function MainGamePage() {
       </div>
     </div>
   );
-  
 }
