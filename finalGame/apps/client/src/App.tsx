@@ -63,7 +63,7 @@ function App() {
               
               {/* Protected routes */}
               <Route path="/main_menu" element={<ProtectedRoute><MainMenuPage /></ProtectedRoute>} />
-              <Route path="/new_game" element={<ProtectedRoute><MainGamePage /></ProtectedRoute>} />
+              <Route path="/new_game" element={<ProtectedRoute><MainGamePage key="main-game-page" /></ProtectedRoute>} />
               <Route path="/settings" element={<ProtectedRoute><GameSettings /></ProtectedRoute>} />
               <Route path="/help" element={<ProtectedRoute><GameHelpPage /></ProtectedRoute>} />
               <Route path="/create_campaign" element={<ProtectedRoute><CreateCampaignPage /></ProtectedRoute>} />
