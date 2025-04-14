@@ -279,6 +279,7 @@ export default function MainGamePage() {
         option.text.includes("Swim") ||
         option.text.includes("Climb") ||
         option.text.includes("Jump") ||
+        option.text.includes("Attack Roll") ||
         option.text.includes("Grapple"))
     ) {
       modifier = calculateAbilityModifier(stats.Strength);
