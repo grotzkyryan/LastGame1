@@ -82,6 +82,9 @@ function generateDynamicPrompt(currentContext: string): string {
         Over-the-top fantasy clichés, such as excessively dramatic descriptions or stereotypical high-fantasy tropes.
         Mood-setting paragraphs that break immersion (e.g., "a dark aura looms over the horizon..."). Instead, focus on immediate, tangible details.
 
+        Character Description
+        If the player character name and description is not provided then do you best not to mention the character name and description.
+
 
 Player Choices and Skill Checks
 Each option could be an actionable decision the player can take.
@@ -157,6 +160,13 @@ export const appRouter = t.router({
           id: campaignId,
           userId: id,
         },
+        include: {
+          characterModel: {
+            include: {
+              stats: true
+            }
+          }
+        }
       });
 
       if (!campaign) {
@@ -175,10 +185,13 @@ export const appRouter = t.router({
         },
       });
 
-      if (!events.length) {
-        const result = await geminiModel!.generateContent(
-          `You are a Dungeon Master. The setting is: ${campaign.setting}. The player character is: ${campaign.character}. Please start the game by describing the scene and asking what the player would like to do.`
-        );
+      if (!events.length) {       
+        const prompt = `You are a Dungeon Master. The setting is: ${campaign.setting}. The player character is: ${campaign.characterModel?.name}. 
+        The Player character description is: ${campaign.characterModel?.description}.
+        Please start the game by describing the scene and asking what the player would like to do.`;
+        console.log("Full prompt being sent to Gemini:", prompt);
+        
+        const result = await geminiModel!.generateContent(prompt);
         const response = result.response;
         const text = response.text();
 
