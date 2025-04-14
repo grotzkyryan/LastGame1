@@ -1,7 +1,8 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import MainMenuPage from '../MainPage';
 import * as ThemeContextModule from '../../ThemeContext';
+import { useState as useStateMock } from 'react';
 
 // Mock modules before imports
 jest.mock('react-router-dom', () => ({
@@ -28,9 +29,18 @@ jest.spyOn(ThemeContextModule, 'useTheme').mockImplementation(() => mockThemeCon
 global.fetch = jest.fn();
 const mockFetch = global.fetch as jest.Mock;
 
-// Mock window.alert
+// Mock window.alert for error cases
 const mockAlert = jest.fn();
 window.alert = mockAlert;
+
+// Mock useState for testing notification state
+jest.mock('react', () => ({
+  ...jest.requireActual('react'),
+  useState: jest.fn()
+}));
+
+// Mock setTimeout and clearTimeout
+jest.useFakeTimers();
 
 describe('MainMenuPage component', () => {
   beforeEach(() => {
@@ -48,6 +58,15 @@ describe('MainMenuPage component', () => {
       ok: true,
       json: async () => ({})
     }));
+
+    // Mock useState for notification state
+    const setShowNotificationMock = jest.fn();
+    const setNotificationMessageMock = jest.fn();
+    
+    // First call is for showNotification
+    (useStateMock as jest.Mock).mockImplementationOnce(() => [false, setShowNotificationMock]);
+    // Second call is for notificationMessage
+    (useStateMock as jest.Mock).mockImplementationOnce(() => ["", setNotificationMessageMock]);
   });
 
   test('renders the main menu title', () => {
@@ -112,7 +131,14 @@ describe('MainMenuPage component', () => {
     });
   });
 
-  test('successful logout shows alert and navigates to home page', async () => {
+  test('successful logout shows notification and navigates to home page after delay', async () => {
+    // Setup useState mock for notification system
+    const setShowNotificationMock = jest.fn();
+    const setNotificationMessageMock = jest.fn();
+    (useStateMock as jest.Mock).mockReset();
+    (useStateMock as jest.Mock).mockImplementationOnce(() => [false, setShowNotificationMock]);
+    (useStateMock as jest.Mock).mockImplementationOnce(() => ["", setNotificationMessageMock]);
+    
     mockFetch.mockImplementationOnce(async () => ({
       ok: true,
       json: async () => ({})
@@ -122,13 +148,28 @@ describe('MainMenuPage component', () => {
     
     fireEvent.click(screen.getByText('Quit'));
     
+    // Verify notification state is updated
     await waitFor(() => {
-      expect(mockAlert).toHaveBeenCalledWith('Successfully logged out!');
-      expect(mockNavigate).toHaveBeenCalledWith('/', { replace: true });
+      expect(setNotificationMessageMock).toHaveBeenCalledWith('Successfully logged out!');
+      expect(setShowNotificationMock).toHaveBeenCalledWith(true);
     });
+    
+    // Verify navigation after timeout
+    act(() => {
+      jest.advanceTimersByTime(1500);
+    });
+    
+    expect(mockNavigate).toHaveBeenCalledWith('/', { replace: true });
   });
 
-  test('failed logout shows error alert', async () => {
+  test('failed logout shows error alert and does not show custom notification', async () => {
+    // Setup useState mock for notification system
+    const setShowNotificationMock = jest.fn();
+    const setNotificationMessageMock = jest.fn();
+    (useStateMock as jest.Mock).mockReset();
+    (useStateMock as jest.Mock).mockImplementationOnce(() => [false, setShowNotificationMock]);
+    (useStateMock as jest.Mock).mockImplementationOnce(() => ["", setNotificationMessageMock]);
+    
     // Mock failed logout response
     mockFetch.mockImplementationOnce(async () => ({
       ok: false,
@@ -144,6 +185,7 @@ describe('MainMenuPage component', () => {
     await waitFor(() => {
       expect(consoleSpy).toHaveBeenCalled();
       expect(mockAlert).toHaveBeenCalledWith('Failed to logout. Please try again.');
+      expect(setShowNotificationMock).not.toHaveBeenCalledWith(true);
       expect(mockNavigate).not.toHaveBeenCalled();
     });
     
@@ -151,6 +193,13 @@ describe('MainMenuPage component', () => {
   });
 
   test('handles network errors during logout', async () => {
+    // Setup useState mock for notification system
+    const setShowNotificationMock = jest.fn();
+    const setNotificationMessageMock = jest.fn();
+    (useStateMock as jest.Mock).mockReset();
+    (useStateMock as jest.Mock).mockImplementationOnce(() => [false, setShowNotificationMock]);
+    (useStateMock as jest.Mock).mockImplementationOnce(() => ["", setNotificationMessageMock]);
+    
     // Mock network error
     mockFetch.mockImplementationOnce(async () => {
       throw new Error('Network error');
@@ -165,6 +214,7 @@ describe('MainMenuPage component', () => {
     await waitFor(() => {
       expect(consoleSpy).toHaveBeenCalled();
       expect(mockAlert).toHaveBeenCalledWith('Failed to logout. Please try again.');
+      expect(setShowNotificationMock).not.toHaveBeenCalledWith(true);
     });
     
     consoleSpy.mockRestore();
@@ -181,5 +231,33 @@ describe('MainMenuPage component', () => {
     expect(firstLink).toHaveClass('bg-yellow-500');
     expect(firstLink).toHaveClass('text-red-700');
     expect(firstLink).toHaveClass('rounded');
+  });
+
+  test('notification disappears after timeout', async () => {
+    // Setup useState to simulate notification being shown
+    const setShowNotificationMock = jest.fn();
+    (useStateMock as jest.Mock).mockReset();
+    (useStateMock as jest.Mock).mockImplementationOnce(() => [true, setShowNotificationMock]);
+    (useStateMock as jest.Mock).mockImplementationOnce(() => ["Test notification", jest.fn()]);
+    
+    render(<MainMenuPage />);
+    
+    // Trigger useEffect cleanup by advancing timers
+    act(() => {
+      jest.advanceTimersByTime(3000);
+    });
+    
+    expect(setShowNotificationMock).toHaveBeenCalledWith(false);
+  });
+  
+  test('notification is visible when showNotification is true', () => {
+    // Setup useState to simulate notification being shown
+    (useStateMock as jest.Mock).mockReset();
+    (useStateMock as jest.Mock).mockImplementationOnce(() => [true, jest.fn()]);
+    (useStateMock as jest.Mock).mockImplementationOnce(() => ["Test message", jest.fn()]);
+    
+    render(<MainMenuPage />);
+    
+    expect(screen.getByText('Test message')).toBeInTheDocument();
   });
 });
