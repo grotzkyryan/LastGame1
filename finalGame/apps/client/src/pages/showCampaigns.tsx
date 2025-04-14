@@ -1,79 +1,98 @@
 import { useTheme } from "../ThemeContext";
 import { useTRPC} from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+
 
 export default function CampaignListPage() {
     const { theme } = useTheme();
     const trpc = useTRPC();
-    const navigate = useNavigate();
     
     // Fetch campaigns using the getCampaigns protected procedure
     const { data: campaigns, isLoading, error } = useQuery(trpc.getCampaigns.queryOptions());
     // Theme-based classes for styling
     const containerClasses = theme === "light" ? "bg-gray-100" : "bg-gray-900";
-    const cardClasses = theme === "light" ? "bg-white hover:bg-gray-50" : "bg-gray-800 hover:bg-gray-700";
-    const textClasses = theme === "light" ? "text-gray-800" : "text-gray-200";
-  
-    // Handle loading state
-    if (isLoading) {
-      return (
-        <div className={`${containerClasses} min-h-screen p-4 transition-colors duration-300`}>
-          <p className={textClasses}>Loading campaigns...</p>
-        </div>
-      );
-    }
-  
-    // Handle error state
-    if (error) {
-      return (
-        <div className={`${containerClasses} min-h-screen p-4 transition-colors duration-300`}>
-          <p className={textClasses}>Error fetching campaigns: {error.message}</p>
-        </div>
-      );
-    }
-  
+    const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
+    const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
+    const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
+
+    const navigate = useNavigate();
+
     const handleCampaignClick = (campaign: any) => {
-        navigate('/new_game', {
-            state: {
-                campaignId: campaign.id,
-                character: campaign.character,
-                setting: campaign.setting
-            }
-        });
+      navigate('/new_game', {
+        state: {
+          campaignId: campaign.id,
+          name: campaign.name, // new optional field from the database
+          character: campaign.character,
+          setting: campaign.setting,
+          characterModel: campaign.characterModel,
+        }
+      });
     };
 
+    const handleBackClick = () => {
+      navigate("/main_menu");
+    }
+    
+  
     console.log(campaigns); // Log campaigns to check if they contain all items
 
     return (
-      <div className={`${containerClasses} min-h-screen p-4 transition-colors duration-300`}>
+      <div className={`min-h-screen ${containerClasses} ${textClasses} ${borderClasses} p-4`}>
         <div className="max-w-4xl mx-auto">
-          <h1 className={`text-3xl font-bold mb-6 ${textClasses}`}>My Campaigns</h1>
-          {campaigns && campaigns.length > 0 ? (
+          {/* Back button */}
+          <button 
+            className="flex items-center hover:text-yellow-500 mb-4"
+            onClick={handleBackClick}
+          >
+          <svg 
+            className="w-6 h-6 mr-2" 
+            fill="none" 
+            stroke="currentColor" 
+            strokeWidth="2" 
+            viewBox="0 0 24 24" 
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          Back to Main Menu
+        </button>
+
+          <h1 className="text-3xl font-bold mb-6">My Campaigns</h1>
+          {isLoading ? (
+            <p className="">Loading campaigns...</p>
+          ) : error ? (
+            <div className="min-h-screen p-4 text-center transition-colors duration-300">
+              <h1>Error occurred while fetching campaigns.</h1>
+              <button className={`btn m-8 ${textClasses}`}>
+                <Link to="/main_menu">Return to Menu</Link>
+              </button>
+            </div>
+          ) : campaigns && campaigns.length > 0 ? (
             <div className="grid grid-cols-1 gap-4">
               {campaigns.map((campaign) => (
-                <div 
-                  key={campaign.id} 
-                  className={`${cardClasses} p-4 rounded-lg shadow cursor-pointer transition-colors duration-200`}
+                <div
+                  key={campaign.id}
+                  className={`${containerClasses} p-4 border-2 rounded-lg shadow cursor-pointer hover:bg-yellow-900`}
                   onClick={() => handleCampaignClick(campaign)}
                 >
-                  <h2 className={`text-2xl font-semibold ${textClasses}`}>
-                    {campaign.name || "Untitled Campaign"}
+                  <h2>
+                    {campaign.name}
                   </h2>
-                  <p className={textClasses}>
+                  <p>
                     <strong>Setting:</strong> {campaign.setting}
                   </p>
-                  <p className={textClasses}>
-                    <strong>Character:</strong> {campaign.character}
+                  <p>
+                    <strong>Character:</strong> {campaign.characterModel ? campaign.characterModel.name : campaign.character}
                   </p>
-                  <p className={`${textClasses} text-sm`}>
+                  <p className="text-sm">
                     Created: {new Date(campaign.createdAt).toLocaleString()}
                   </p>
                 </div>
               ))}
             </div>
           ) : (
-            <p className={textClasses}>You have no campaigns yet.</p>
+            <p>You have no campaigns yet.</p>
           )}
         </div>
       </div>

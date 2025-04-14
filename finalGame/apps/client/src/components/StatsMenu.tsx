@@ -1,24 +1,61 @@
-import { useTRPC } from "../utils/trpc";
+import {useTRPC } from "../utils/trpc"; // make sure this is the correct export
 
-export default function StatsMenu(){
+import { useQuery } from "@tanstack/react-query";
+type StatsData = {
+  Strength: number;
+  Dexterity: number;
+  Constitution: number;
+  Intelligence: number;
+  Wisdom: number;
+  Charisma: number;
+};
 
-    const trpc = useTRPC();
+type StatsMenuProps = {
+  characterId: number;
+};
 
-    const getStats = (): Map<String, Number> => {
-        // get stats from api, put into map to later be iterated over in react; see commented out code below for example 
-        let stats = new Map();
-        stats.set("Strength", 2);
-        return stats
-    }
-
+export default function StatsMenu({ characterId }: StatsMenuProps) {
+  console.log("StatsMenu receiving characterId:", characterId);
+  const { data: statsData, isLoading, error } = useQuery(useTRPC().getStats.queryOptions({ characterId }, { enabled: Boolean(characterId) }));
+  console.log("StatsMenu fetched statsData:", statsData);
+  if (isLoading) return <div>Loading stats...</div>;
+  if (error || !statsData) {
     return (
-        <div className="flex w-full flex-col">
-            <div className="text-center text-3xl m-5">Stats</div>
-            <div className="card bg-base-300 rounded-box grid h-20 place-items-center">
-            {/* {getStats.forEach((value: Number, key: String) => {
-                <p>{key}: {value.toString()}</p>
-            })} */}
-            </div>
+      <div>
+        Error loading stats: {(error as any)?.message || "No stats record found."}
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-sm mx-auto p-6 bg-[#fdf5e6] text-black rounded-md font-[cursive]">
+      <h2 className="text-center text-4xl mb-4">Stats</h2>
+      <div className="space-y-2 text-2xl">
+        <div className="flex justify-between">
+          <span>Strength</span>
+          <span>{statsData.Strength}</span>
         </div>
-    )
+        <div className="flex justify-between">
+          <span>Dexterity</span>
+          <span>{statsData.Dexterity}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Constitution</span>
+          <span>{statsData.Constitution}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Intelligence</span>
+          <span>{statsData.Intelligence}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Wisdom</span>
+          <span>{statsData.Wisdom}</span>
+        </div>
+        <div className="flex justify-between">
+          <span>Charisma</span>
+          <span>{statsData.Charisma}</span>
+        </div>
+      </div>
+    </div>
+  );
 }

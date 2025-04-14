@@ -1,125 +1,53 @@
-import { useState, useEffect } from 'react';
+import { useTheme } from '../ThemeContext';
 import { useNavigate } from 'react-router-dom';
-import { useTRPC } from "../utils/trpc";
-import { useQuery } from "@tanstack/react-query";
-import { useTheme } from '../ThemeContext'; // adjust path as needed
 
 export default function GameSettings() {
   const { theme, setTheme } = useTheme();
-  const trpc = useTRPC();
-  const { data, isLoading, isError } = useQuery(trpc.gameSettings.queryOptions());
   const navigate = useNavigate();
 
   // Define theme-based classes
-  const containerClasses = theme === 'light' ? 'bg-gray-100' : 'bg-gray-900';
-  const cardClasses = theme === 'light' ? 'bg-white' : 'bg-gray-800';
-  const textClasses = theme === 'light' ? 'text-gray-800' : 'text-gray-200';
-  const labelClasses = theme === 'light' ? 'text-gray-700' : 'text-gray-300';
-
-  // Local state for settings
-  const [difficulty, setDifficulty] = useState('Easy');
-  const [volume, setVolume] = useState(50);
-
-  // On mount (or when query data loads), check localStorage first
-  useEffect(() => {
-    const storedDifficulty = localStorage.getItem('gameSettings-difficulty');
-    const storedVolume = localStorage.getItem('gameSettings-volume');
-
-    if (storedDifficulty) {
-      setDifficulty(storedDifficulty);
-    }
-
-    if (storedVolume) {
-      setVolume(Number(storedVolume));
-    } 
-  }, [data]);
-
-  // Save changes to localStorage when the button is clicked
-  const handleSave = () => {
-    localStorage.setItem('gameSettings-difficulty', difficulty);
-    localStorage.setItem('gameSettings-volume', volume.toString());
-    // Optionally, store the theme as well if needed:
-    localStorage.setItem('gameSettings-theme', theme);
-
-    navigate(-1); // Go back to the previous page
-  };
-
-
+  const containerClasses = theme === "light" ? "bg-gray-100" : "bg-black";
+  const cardClasses = theme === "light" ? "bg-white" : "bg-gray-800";
+  const textClasses = theme === "light" ? "text-gray-800" : "text-white";
 
   return (
-    <div className={`${containerClasses} min-h-screen flex items-center justify-center p-4 transition-colors duration-300`}>
-      <div className={`${cardClasses} rounded-lg shadow-lg p-8 w-full max-w-md transition-colors duration-300`}>
-        <h1 className={`text-2xl font-bold mb-6 text-center ${textClasses}`}>Game Settings</h1>
+    <main className={`min-h-screen ${containerClasses} ${textClasses} flex items-center justify-center p-4 transition-colors duration-300`}>
+      <div className="rounded-lg shadow-lg p-8 w-full max-w-md border-2 border-yellow-300">
+        <div className="mb-8">
+          <button
+            onClick={() => navigate('/main_menu')}
+            className={`p-2 rounded transition-colors ${theme === 'light' ? 'hover:bg-gray-200' : 'hover:bg-gray-700'} absolute left-4 top-4`}
+          >
+            {/* Back Button Icon */}
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+          </button>
+          <h1 className="text-2xl font-bold mb-6 font-[cursive] text-yellow-300 text-center">
+            Settings
+          </h1>
+        </div>
         <div className="space-y-6">
-          {/* Difficulty Selector */}
-          <div>
-            <label htmlFor="difficulty" className={`${labelClasses} block mb-2`}>
-              Difficulty
-            </label>
-            <select
-              id="difficulty"
-              value={difficulty}
-              onChange={(e) => setDifficulty(e.target.value)}
-              className="w-full border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="Easy">Easy</option>
-              <option value="Medium">Medium</option>
-              <option value="Hard">Hard</option>
-            </select>
-          </div>
-          {/* Volume Slider */}
-          <div>
-            <label htmlFor="volume" className={`${labelClasses} block mb-2`}>
-              Volume
-            </label>
-            <input
-              id="volume"
-              type="range"
-              min="0"
-              max="100"
-              value={volume}
-              onChange={(e) => setVolume(Number(e.target.value))}
-              className="w-full"
-            />
-            <p className={`${textClasses}`}>Volume: {volume}</p>
-          </div>
           {/* Theme Selection */}
           <div>
-            <label className={`${labelClasses} block mb-2`}>Theme</label>
+            <h2 className={`block mb-2 ${textClasses} text-center font-[cursive]`}>Theme</h2>
             <div className="flex space-x-3">
               <button 
                 onClick={() => setTheme('light')}
-                className={`flex-1 py-2 rounded transition-colors ${
-                  theme === 'light'
-                    ? 'bg-blue-500 hover:bg-blue-600'
-                    : 'bg-gray-500 hover:bg-gray-600'
-                } text-white`}
+                className={`flex-1 py-2 rounded transition-colors font-[cursive] ${theme === 'light' ? 'bg-yellow-300 text-gray-800' : 'bg-gray-200 text-gray-800'}`}
               >
                 Light
               </button>
               <button 
                 onClick={() => setTheme('dark')}
-                className={`flex-1 py-2 rounded transition-colors ${
-                  theme === 'dark'
-                    ? 'bg-blue-500 hover:bg-blue-600'
-                    : 'bg-gray-500 hover:bg-gray-600'
-                } text-white`}
+                className={`flex-1 py-2 rounded transition-colors font-[cursive] ${theme === 'dark' ? 'bg-yellow-300 text-white' : 'bg-gray-200 text-gray-800'}`}
               >
                 Dark
               </button>
             </div>
           </div>
-          {/* Save Button */}
-          <div>
-            <button 
-              onClick={handleSave}
-              className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600 transition-colors"
-            >
-              Save Settings
-            </button>
-          </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

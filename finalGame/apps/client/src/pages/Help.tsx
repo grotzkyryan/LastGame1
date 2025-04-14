@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTRPC } from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
 import { useTheme } from '../ThemeContext';
@@ -11,9 +10,7 @@ export default function GameHelpPage() {
   // Define theme-based classes similar to the GameSettings page
   const containerClasses = theme === 'light' ? 'bg-gray-100' : 'bg-gray-900';
   const cardClasses = theme === 'light' ? 'bg-white' : 'bg-gray-800';
-  const textClasses = theme === 'light' ? 'text-gray-800' : 'text-gray-200';
-
-
+  const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
 
   return (
     <div className={`${containerClasses} min-h-screen flex items-center justify-center p-4 transition-colors duration-300`}>

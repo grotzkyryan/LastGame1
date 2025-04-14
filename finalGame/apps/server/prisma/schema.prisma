@@ -30,7 +30,7 @@ model Campaign {
   character      String
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
-  user           User       @relation(fields: [userId], references: [id])
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId         Int
   characterModel Character?
   Event          Event[]
@@ -40,7 +40,7 @@ model Event {
   id          Int      @id @default(autoincrement())
   timeStamp   DateTime @default(now())
   description String
-  campaign    Campaign @relation(fields: [campaignId], references: [id])
+  campaign    Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   campaignId  Int
 }
 
@@ -50,7 +50,7 @@ model Character {
   description String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  campaign    Campaign @relation(fields: [campaignId], references: [id])
+  campaign    Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   campaignId  Int      @unique
   stats       Stats?
 }
@@ -68,6 +68,13 @@ model Stats {
   Charisma     Int
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
-  character    Character @relation(fields: [characterId], references: [id])
+  character    Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
   characterId  Int       @unique
+}
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
 }

@@ -1,22 +1,61 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+@theme {
+  --color-light-txt: #CC7722;
+}
 
-@keyframes scrollPageJump {
-    0% {
-      transform: translateY(0);
-    }
-    90% {
-      transform: translateY(100vh);
-    }
-    /* Jump instantly to above the viewport */
-    90.1% {
-      transform: translateY(-100vh);
-    }
-    100% {
-      transform: translateY(0);
-    }
+@keyframes movingTopToBottom {
+  0% {
+    top: -75%;
   }
-  
+  95% {
+    top: 95%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* Full page container */
+.full-page-container {
+  position: relative; /* or fixed */
+
+  width: 100%;
+  height: 100%;
+  animation: movingTopToBottom 5s linear infinite;
+  /* Optional: background or other styles */
+}
+
+
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.delay-0 {
+  animation-delay: 0s;
+}
+.delay-1 {
+  animation-delay: 1s;
+}
+.delay-2 {
+  animation-delay: 2s;
+}
+.delay-3 {
+  animation-delay: 3s;
+}
+
+
+.animate-spin {
+  animation: spin 2s linear infinite;
+}
+
+
   
   

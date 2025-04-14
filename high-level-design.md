@@ -1,8 +1,8 @@
-This document was created with assistance from AI
+_This document was created with assistance from AI_
 
 # **LastGame High-Level Design Document**
 
-This high-level design document serves as a design outline for our groundbreaking game codenamed LastGame. It will be used by developers during the development process to keep the bigger picture in mind. It will also be used by stakeholders to have a reference point in the progress of development.
+This high-level design document serves as a design outline for version 1.0 of our groundbreaking game codenamed LastGame. It will be used by developers during the development process to keep the bigger picture in mind. It will also be used by stakeholders to have a reference point in the progress of development.
 
 ## Outline
 
@@ -33,7 +33,7 @@ This high-level design document serves as a design outline for our groundbreakin
 
 ## Introduction
 
-Purpose : This document exists to provide a reference for devs working currently on the LastGame app to ensure that the backend and frontend development teams can work independently of each other and still have code that will work together to form the final project.
+Purpose: This document exists to provide a reference for devs working currently on the LastGame app to ensure that the backend and frontend development teams can work independently of each other and still have code that will work together to form the final project.
 
 Scope: This document encompasses all parts of development, more focused on the "why" currently instead of the "how".
 
@@ -103,13 +103,11 @@ Event-Driven Communication: Uses WebSockets for real-time interactions
 This will be further expanded in the low-level design.
 
 - **Authentication**
-
   - `/auth/login`
   - `/auth/register`
 
 - **Game Management**
   - `/game/createSession`
-  - `/game/updateState`
   - `/game/getSession`
   - `/ai/generateResponse`
 
@@ -160,25 +158,24 @@ Content Moderation API: Filters AI-generated content for safety and appropriaten
 - The design focus will be for a web app. We will have to ensure that the interface is responsive and compatible with the web app interface.
 - Design color choices and navigation style will stay consistent for all users, including admin accounts and regular user accounts.
 - Navigation will happen between a nav-bar and a prompt section. The nav bar will contain descriptive icons that will persist throughout a users playtime. A user should be able to access all the app's functionality within a click or two.
-- An exception to this would obviously be nested help pages
 
 ### Accessibility
 
-- Each page will have a screen-reader compatibility option
-- There will also be a color contrast option for each page (ie. Light vs. Dark Mode)
-- Keyboard shortcuts will display over interactive buttons when hovered over
-- The web app must follow the Web Content Accessibility Guidelines (WCAG)
+- Each page will have a screen-reader compatibility option.
+- There will also be a color contrast option for each page (ie. Light vs. Dark Mode).
+- Keyboard shortcuts will display over interactive buttons when hovered over.
+- The web app must follow the Web Content Accessibility Guidelines (WCAG).
 
 ### Mockups
 
 - Color way
   - The color way was specifically chosen to reflect the D&D esque aspect of the game, the colours are meant to be contrasting so users can see it.
   - Hex values:
-    - EFBF04
-    - 000000
-    - CC7722
-    - FFD700
-    - F5E1BE
+    - #EFBF04
+    - #000000
+    - #CC7722
+    - #FFD700
+    - #F5E1BE
 
 ![An image of our color pallete.](./images/palette.png "Color pallete.")
 
@@ -188,28 +185,32 @@ As stated before, a user should be able to access all the app's functionality wi
 
 - Pages:
   - Home page
-    - New Game / Create Session
-    - Load Game / Continue Session
+    - Create New Campaign
+    - Load/Continue Campaign
     - Settings
     - Help
     - Quit / Exit
-  - Sign In Page
+  - Create Account page
+    - Similar to sign-in page: allows user to create username, password, and input email address to make an account instead of sign in.
+  - Sign In page
     - Simple page that has entries for username/password
     - If authentication does not succeed, an error message is displayed and the user is allowed to make another attempt.
     - If authentication does succeed, the user is taken to the home page.
     - Allows users option to create account
-  - Create account page
-    - Similar to sign-in page: allows user to create username, password, and input email address to make an account instead of sign in.
+  - Create Campaign
+    - Allows users to give a brief introduction of the world they want their adventure to take place in, as well as who they, the chatacter, are.
+  - Load Campaign
+    - Allows a player to view all campaigns they have created.
+    - From this screen, they can choose to play one of them, start a new campaign, or delete a campaign.
   - Main Game Screen
+    - On the bottom of the screen, the player is presented options for actions to perform.
     - Displays important stats on the left, i.e. Player Level, Health, Energy, Difficulty, Danger, etc.
     - On the right-hand side it has the AI input along with the caption `Request Guide Assistance`.
     - On top-right of response box is where users can access the help page, the settings page, the inventory page, the stats page, or the quit option.
     - In the middle is where the response is shown to the user, as well as any updates of the stats on the left-hand side or in the small nav-bar in the top of the response box.
-      The game is automatically saved at certain intervals to ensure that the user does not lose too much progress if the user is disconnected from the server for any reason.
+      - The game is automatically saved at certain intervals to ensure that the user does not lose too much progress if the user is disconnected from the server for any reason.
   - Stats page
     - Simple hover-over navbar page that shows users their stats
-  - Inventory page
-    - shows users their current gear as well as items within their inventory
   - Loading Screen
     - Will use the die in some nature to signify the loading progress
 
@@ -250,7 +251,6 @@ We have made mockups for the following screens:
 | `/auth/login`          | Username, password                     | Success/failure response with token                |
 | `/auth/register`       | Username, password, email              | Success/failure response with token                |
 | `/game/createSession`  | Player ID, campaign settings           | Session ID, initial game state                     |
-| `/game/updateState`    | Player action (move, attack, interact) | Updated game state, AI-generated response          |
 | `/game/getSession`     | Session ID                             | Current game state, player stats                   |
 | `/ai/generateResponse` | Player input (text commands)           | AI-generated text, NPC dialogue, event description |
 
@@ -291,9 +291,8 @@ We have made mockups for the following screens:
 ### Expected Data Volumes
 
 - **Single-Player Sessions**:
-
-  - Average session length: 1–3 hours
-  - Input rate: ~5–15 commands per minute
+  - Average session length: 0.5-1 hours
+  - Input rate: ~5 commands per minute
   - AI response size: ~100–500 characters per response
 
 - **Database Load**:
@@ -350,6 +349,9 @@ When an event of notable significance happens, a description of the event is sav
 - **Time Stamp:** Stores date of event.
 - **Description:** Description of what event occurred.
 
+### Campaigns
+
+
 ### Characters
 
 - **Character ID:** Auto-incrementing integer for unique identification.
@@ -369,16 +371,6 @@ When an event of notable significance happens, a description of the event is sav
 - **parentLocationId:** Used to represent hierarchical locations (e.g. a room inside a building).
 - **Characters:** one-to-many.
 - **NPCs:** one-to-many.
-- **Created At:** Stores date when record was first created. Automatically populated when data is created.
-- **Updated At:** Stored date when record was last changed. Automatically updated when data is modified.
-
-### Items
-
-- **Item ID:** Auto-incrementing integer for unique identification.
-- **Name:** Name of item.
-- **Type:** Type of item (e.g., weapon, armor, potion, other).
-- **Ability:** Ability of item if applicable. Grants the user an ability, or does something special when used.
-- **Stat:** A number that has different meaning depending on the item type. For example, damage if weapon, health added if armor, or health healed if health potion.
 - **Created At:** Stores date when record was first created. Automatically populated when data is created.
 - **Updated At:** Stored date when record was last changed. Automatically updated when data is modified.
 
@@ -410,6 +402,7 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 - **Created At:** Stores date when record was first created. Automatically populated when data is created.
 - **Updated At:** Stored date when record was last changed. Automatically updated when data is modified.
 
+
 ## Security and Privacy
 
 ### Authentication and Authorization
@@ -424,15 +417,8 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 
   - **Authentication Strategy:** Passport uses its built-in "session" strategy, applied via `passport.authenticate('session')` (or `passport.session()`), for authenticating requests based on session data.
 
-- Role-Based Access Control is implemented to control user access:
-  - **Players** : Can access game features, manage character data, and save progress.
-  - **Admins**: Can moderate AI responses, manage users, and configure game settings.
-- **Multi-Factor Authentication** is enabled for admin accounts to enhance security.
+- **Players** : Can access game features, manage character data, and save progress.
 - **Session Mangement** ensures active sessions expire after a set period of inactivity.
-
-- Role-Based Access Control is implemented to control user access:
-  - **Players** : Can access game features, manage character data, and save progress.
-  - **Admins**: Can moderate AI responses, manage users, and configure game settings.
 
 ### Data Encryption
 
@@ -446,7 +432,6 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 
 ### Compliance and Privacy Policies
 
-- Relevant data aprotection laws (GDPR, HIPAA)
 - Pay attention to the OSWASP top 10: <https://owasp.org/www-project-top-ten/>
 - We will make sure that the user has the option to opt into any of the features that hangle personal data (emails, name, etc.) to ensure that they are able to make an informed choice about their data.
 
@@ -466,6 +451,7 @@ The six ability scores modify your dice roll. Ability modifier = (Ability score 
 - **API Token Validation** ensures only authenticated users can make requests.
 
 - **Logging and Monitoring** tracks suspicious activity and unauthorized access attempts.
+
 
 ## Testing Strategy
 
@@ -495,7 +481,7 @@ Unit tests will provide an automated way to validate individual components, redu
 
 Manual testing will focus on verifying the user experience (UX) and identifying edge cases that automated tests might miss. This process ensures that the application behaves as expected in real-world scenarios.
 
-- **Objective**: Validate the overall user experience and uncover edge cases or unexpected behaviors
+- **Objective**: Validate the overall user experience and uncover edge cases or unexpected behaviors.
 - **Scope**:
 
   - **AI-Generated Story Scenarios**: Playtest various AI-generated storylines to ensure they are engaging, coherent, and appropriate.
@@ -522,9 +508,9 @@ There are some concerns and risks that come with using a powerful LLM with this 
 
 First, there is risk that the user could try and maliciously use the LLM (ie with prompt injections) to do unintended things with our game, such as: see data about other players or manipulate game history and systems. We will implement basic input validation to ensure that input is as we expect. No code, no requests for user data, and so on.
 
-Second, a malicious user could try and overload the LLM with a high number of requests, leading to system overload, errors, and even simply high costs on our end. We will be implementing rate limiting and limits on how often the user can make requests to the LLM to mitigate this risk.
+Second, a malicious user could try and overload the LLM with a high number of requests, leading to system overload, errors, and high costs. We will be implementing rate limiting and limits on how often the user can make requests to the LLM to mitigate this risk.
 
-Third, and most importantly, LLMs have a risk of what is called "hallucination". This can happen when an LLM loses context and outputs things that are not in continuity with 1) what the LLM has previously produced or 2) what the user has explicitly requested. We expect this to be one of our major challenged with this project: ensuring that the LLM stays on track with the story and univserse while creating new content for the users.
+Third, and most importantly, LLMs have a risk of what is called "hallucination". This can happen when an LLM loses context and outputs things that are not in continuity with 1) what the LLM has previously produced or 2) what the user has explicitly requested. We expect this to be one of our major challenges with this project: ensuring that the LLM stays on track with the story and universe while creating new content for the users.
 In order to mitigate this, we are going to validate the output of the LLM to ensure that it only uses items, characters, locales, and any other objects that have already been established as being in-universe. We will be able to make that comparison because those things, once created/stated by the LLM and validated, are saved in the database. If the output does not align with that purpose, then another request will be made.
 
 ### Storing User Data

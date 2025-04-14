@@ -1,0 +1,236 @@
+# Project Testing Documentation
+
+This document outlines the testing approach for the finalGame project.
+
+
+## 1. Unit Tests Overview
+
+**Testing Overview**
+
+Unit tests will form the backbone of our testing strategy assuring our application works in isolation. We will focus on four main areas:
+
+- **tRPC Testing:**
+  Unit tests for tRPC ensure we have type continuity between the client and server of our software
+  - We need to verify the input parameters and return types match the expected schema
+  - Simulate various success and error scenarios to comfirm errors are handled gracefully.
+  - Test the API procedures in our app router to ensure they work properly wherever they are used within the application
+
+- **Gameplay Testing**
+  Gamplay logic is central to our application, particularly for our dice roller and prompt generation, unit tests here include : 
+  - Confirm the dice rolls strictly within 1-20 range keeping D&D aspect.
+  - Check that game loop calculations (skill checks, xp calculation) are mathematically sound.
+  - Validate functions triggering dice rolls are invoked consistenly and under the right conditions
+  - Simulate different game scenarios to cover potential edge cases and ensure robust handling of in-game events.
+
+- **Frontend Component Testing**
+  Unit tests on frontend components are critical for: 
+  - Verifying that components render correctly with the provided props and state.
+  - Testing user interactions (button clicks, form submissions) trigger the correct events.
+  - Ensuring components properly integrate with their respective backend calls, an example being the tRPC endpoints.
+  - Isolate component behavior to catch UI logic bugs before they propagate into the full application
+- **Environment Testing:**
+  Environment tests are designed to simulate the actual runtime conditions where our code gets exectured. These tests ensure:
+    - Validation of configuration settings and environment varaibles to ensure consistent behavior across development, testing, and production.
+    - Emulate different runtime scenarios (limited resources, high bandwidth) to see the applications response
+    - Serve as a bridge between isolated unit tests and full integration tests by mocking the production environment
+    - Ensure all dependencies interact as expected when deployed 
+
+
+
+## 2. Testing Challenges (Anticipated)
+
+- **tRPC Integration Testing:**
+  Given tRPC's compability with TypeScript, our tests focus on type-safe contracts between the React frontend and Express.js backend are consistently upheld. Including:
+    - Mocking tRPC procedures to simulate realistic API behavior.
+    - Validating input and output types remain in sync, thereby preventing type mismatching.
+    - Testing error propagation to confirm client and server gracefully handle API failures.
+
+- **Testing Asynchronous Game Logic**:
+  Our game logic depends on asynchronous server responses and real-time updates. To ensure reliable behavior:
+    - Tests are structured to handle promises, manage timeouts, and maintain the correct sequence of events
+    - Simulated delays and network variability are introduced to mimic real-world conditions.
+    - Asynchronous nature of the Express.js backend is tested to ensure all game events occur as expected
+
+- **UI Component Interaction:**
+  With React, we focus on ensuring every component interacts with the backend:
+    - Unit tests validate that React components render the correct game state based on data retrieved via tRPC.
+    - Simulated user interactions confirm that these components trigger the appropriate tRPC calls.
+    - Also test React's hot reload and component lifecycle methods function seamlessly, ensuring real-time updates without diisrupting the user experience
+
+- **End-to-End Test Environment:**  
+  Establishing a reliable environment for comprehensive system testing is crucial. Our strategy includes:
+  - Running the complete application stack—React frontend, Express.js backend, and tRPC API—concurrently to mimic real-world usage.
+  - Seeding initial data and managing test isolation to ensure consistent, reproducible test conditions.
+  - Incorporating automated scripts and manual checks to validate the entire user journey, from authentication through to gameplay, ensuring that all components work harmoniously in a production-like environment.
+
+## 3. Problems Uncovered During Development (Manual Testing)
+
+- **Errors to Debug:** 
+  - **Gameplay:**
+    1. Ensure that game calculations for dice rolls are correct and consistently generate values between 1 and 20.
+    2. Debug prompts requiring dice rolls to guarantee that they are invoked every time.
+    3. Address issues where certain skill checks are not recognized by the dice roll mechanism, resulting in the XP not being updated and disrupting the overall game loop.
+    4. Resolve the problem of updating stats and XP—changes in the database are not reflected in the frontend without a manual page reload, which negatively affects the real-time game experience.
+    
+  - **Exiting the Game:**
+    1. Verify that the user is completely signed out of their account.
+    2. Implement a robust redirection page to prevent blank screens upon exit.
+
+  - **Settings:**
+    1. Review and adjust the text color contrast based on the background color of containers to ensure readability.
+    2. Resolve issues where updates are not hot-loaded, causing users to manually refresh the page to see changes—this leads to unexpected behavior.
+    3. Ensure that styling is consistent across all pages, as some pages do not currently display the correct styling.
+
+## 4. Areas of Concern
+
+**Main Area of Concern**
+
+- Our main are of concern is focusing on the gameplay to function properly as a whole. 
+
+## 5. Code Coverage
+
+**Code Coverage Estimation**
+
+- We believe these tests will cover anywhere from 70%-80% of our code. 
+- This is because there is a lot of static code that isn't necessarily testable like styling for instance. 
+
+## 6. System-Level (End-to-End) Tests
+
+Below are our system-level tests which simulate complete user journeys through our application. The tests utilize our React/Express.js application routes, ensuring that navigation through pages such as authentication, campaign management, and gameplay occurs as expected.
+
+### Test Case 1: User Authentication
+
+- **Sub-Case 1.1: Sign Up**
+  - **Route:** `/create_account`
+  - **Steps:**
+    1. Navigate to the application URL and go to the `/create_account` page.
+    2. Click the "Sign Up" button/link.
+    3. Enter a unique username/email and password.
+    4. Submit the sign-up form.
+  - **Expected Outcome:**
+    - The user account is created successfully.
+    - The user is automatically logged in.
+    - The user is redirected to the main application area  `/main_menu`.
+    - A success message is displayed.
+
+- **Sub-Case 1.2: Log In**
+  - **Route:** `/` 
+  - **Steps:**
+    1. Navigate to the application URL (`/`).
+    2. Click the "Log In" button/link if not immediately visible.
+    3. Enter credentials for an existing user.
+    4. Submit the login form.
+  - **Expected Outcome:**
+    - The user is logged in successfully.
+    - The user is redirected to the main application area (e.g., `/main_menu`).
+    - The UI reflects the logged-in state (e.g., displays main menu).
+
+- **Sub-Case 1.3: Log Out**
+  - **Route:** Accessible from `/main_menu`
+  - **Steps:**
+    1. Log in to the application.
+    2. Click the "Quit" button/link.
+  - **Expected Outcome:**
+    - The user is logged out.
+    - The user is redirected to the login or home page (e.g., `/`).
+    - The UI reflects the logged-out state.
+
+- **Sub-Case 1.4: Access Control**
+  - **Steps:**
+    1. Log out or open an incognito window.
+    2. Attempt to access a protected URL directly (e.g., `/campaign_list` or `/new_game`).
+  - **Expected Outcome:**
+    - The user is redirected to the login page.
+    - An error message or notification indicates that the user must log in.
+
+---
+
+### Test Case 2: Campaign Management
+
+- **Sub-Case 2.1: Create New Campaign**
+  - **Route:** `/create_campaign`
+  - **Steps:**
+    1. Log in to the application.
+    2. Navigate to the `/create_campaign` page via the New Game button on `/main_menu`
+    3. Enter required campaign details 
+    4. Submit the campaign creation form.
+  - **Expected Outcome:**
+    - A new campaign entry is created in the database.
+    - The user is redirected to the campaign list (e.g., `/campaign_list`) or directly into the newly created campaign.
+    - The new campaign appears in the user's campaign list.
+
+- **Sub-Case 2.2: View Campaign List**
+  - **Route:** `/campaign_list`
+  - **Steps:**
+    1. Log in to the application.
+    2. Navigate to the `/campaign_list` page.
+  - **Expected Outcome:**
+    - All campaigns created by the logged-in user are listed.
+    - Relevant details are displayed for each.
+
+- **Sub-Case 2.3: Load Existing Campaign**
+  - **Route:** `/load_game`
+  - **Steps:**
+    1. Log in and navigate to the `/campaign_list` page.
+    2. Select or click on an existing campaign.
+  - **Expected Outcome:**
+    - The main game interface loads
+    - The game state (events, context) for the selected campaign is displayed—this may involve fetching the latest state or generating the initial scene if it is the first load.
+
+---
+
+### Test Case 3: Core Gameplay Loop
+
+- **Sub-Case 3.1: Start New Game (First Load)**
+  - **Route:** `/new_game`
+  - **Steps:**
+    1. Create a new campaign (refer to Test Case 2.1).
+    2. Load the newly created campaign by navigating to `/new_game`.
+  - **Expected Outcome:**
+    - The server calls the Gemini AI (`loadMainGame` logic) to generate the initial scene based on campaign settings.
+    - The UI displays the initial story context and player options (typically four options based on the prompt).
+    - The generated game event is saved to the database.
+
+- **Sub-Case 3.2: Player Turn (Making a Choice)**
+  - **Route:** `/new_game` or remains in the current game session
+  - **Steps:**
+    1. Load an active campaign where options are available.
+    2. Read the current context and options.
+    3. Click/select one of the available options.
+  - **Expected Outcome:**
+    - The selected choice (and any previous context) is sent to the server (via the `generateResponse` mutation).
+    - The server calls Gemini AI with the updated prompt.
+    - A new JSON response containing the next story `context` and new `options` is received.
+    - The UI updates to display the new context and options.
+    - _(Assumption: The new game event/state is implicitly saved after the AI response—this must be verified.)_
+
+- **Sub-Case 3.3: Continue Game (Subsequent Load)**
+  - **Route:** `/load_game`
+  - **Steps:**
+    1. Play a few turns in a campaign (refer to Sub-Case 3.2).
+    2. Log out and log back in (or refresh the page).
+    3. Load the same campaign by navigating to `/load_game`.
+  - **Expected Outcome:**
+    - The game loads reflecting the latest saved state (including context and options from the last turn).
+
+---
+
+### Test Case 4: Error Handling & Edge Cases
+
+- **Sub-Case 4.1: Invalid Campaign Load**
+  - **Route:** `/load_game`
+  - **Steps:**
+    1. Log in.
+    2. Manually manipulate the URL or enter an invalid campaign ID in the `/load_game` route.
+  - **Expected Outcome:**
+    - A user-friendly error message is displayed (e.g., "Campaign not found").
+    - The user is either redirected to the campaign list or shown an error state in the UI.
+  
+- **Sub-Case 4.2: AI Service Failure**
+  - **Route:** `/new_game`
+  - **Steps:**
+    1. Simulate a scenario where the Gemini API call fails during either the `generateResponse` or `loadMainGame` process.
+  - **Expected Outcome:**
+    - A user-friendly error message is displayed (e.g., "Failed to generate response, please try again.").
+    - The application remains stable and does not crash.
+    - The user may be allowed to retry the action, ensuring that failure in the AI service does not halt game progress.
