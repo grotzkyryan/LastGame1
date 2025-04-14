@@ -19,6 +19,30 @@ This manual will help you through the steps to make an account and start a game 
 
 ## **Features and Functions**
 
+1. **Character Creation**
+
+   - Create and customize characters with unique stats, abilities, and appearances.
+   - Allocate skill points to tailor characters to your playstyle.
+
+2. **Dynamic Campaign Generator**
+
+   - Generate campaigns with any genre, location, and difficulty you can think of.
+   - Infinite storylines powered by AI for unique adventures every time.
+
+3. **Save and Load Progress**
+
+   - Save campaigns at any point and resume them later.
+   - Manage multiple saved campaigns.
+
+4. **AI-Powered Dungeon Master**
+
+   - An AI-driven system that adapts to player choices and creates dynamic storylines.
+
+5. **Level Up**
+
+   - Level up your character by gaining experience points through gameplay.
+   - Leveling up makes your character stronger and better at completing actions.
+
 ## **FAQs**
 
 1. Can I play the game offline?
@@ -86,13 +110,25 @@ Once you're logged in you'll be taken to the main menu. Here you can choose to s
 
 This is where you prompt how you want your campaign to be and create your character. You can give your campaign a name, and then give a description of the location and genre you'd like your campaign to be in.
 
-For your character, you give a description and are given x amount of points. With these points you can allocate them however you want between the different stats. This means that you could spread them evenly between the stats, or you could put all of them into one stat. Go to the [Gameplay](#gameplay) section to learn what the stats do.
+For your character, you give a name and description. You are also given 27 points. With these points you can allocate them however you want between the different stats. This means that you could spread them evenly between the stats, or you could put all of them into one stat. Go to the [Skill Check](#skill-check) section to learn what the stats do.
 
 #### Load Game
 
-Here you will see a list of all your saved campaigns. Click on the one you want to load and it will take you to the game. If you have no saved campaigns, the list will be empty.
+Here you will see a list of all your saved campaigns. Click on the one you want to load and it will take you to the game. If you have no saved campaigns, you will see a message saying "You have no campaigns yet." Click on the "Create Campaign" button to create a new campaign.
 
 #### Gameplay
+
+When loading into a new game, you will be given a description of where you are and what situation you are in. When loading from a saved game, you will be given a summary of what you have done so far. Underneath the AI's description/summary, you are given four AI generated options to choose from. The AI will decide whether the action requires a [Skill Check](#skill-check) or not.
+
+On the left of your screen, you'll see your character's name, current level, and progress to [Leveling Up](#leveling-up). You will also see a button that says "Save and Exit", this will save your current progress so you can come back to it later. **Make sure you save your game before exiting!** There is no autosave so if you do not save your game, you will lose all progress made since the last time you saved.
+
+On the right side of your screen, you will see your character's current stats. These stats will change as you [level up](#leveling-up) your character.
+
+##### Skill Check
+
+##### Leveling Up
+
+When you level up, you gain an additional point to allocate to your stats. As you level up, the amount of experience points needed to level up increases. You can see your current level and progress to the next level on the left side of your screen.
 
 #### Settings
 
