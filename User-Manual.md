@@ -46,13 +46,13 @@ This manual will help you through the steps to make an account and start a game 
 ## **FAQs**
 
 1. Can I play the game offline?
-   - No, this game does all of it's AI processing so it requires you to be online.
+   - No, this game does all of it's AI processing through the internet so it requires you to be online.
 2. Are there any system requirements?
    - No, the game is designed to run on any computer with a web browser.
 3. Can I play with friends?
-   - Currently, the game is single player only. However, we are working on adding multiplayer functionality in the future.
+   - Currently, the game is single player only. However, we do want to add multiplayer in the future.
 4. How do I save my game?
-   - See the [Gameplay](#gameplay) section for information on saving your game.
+   - When in a game session, press the "Save and Exit" button. See the [Gameplay](#gameplay) section for information.
 5. Can I play on my phone?
    - Possibly, this game has been exclusively tested on a computer. However, it should work on any device with a web browser.
 6. What do I do if I forget my password?
@@ -138,11 +138,13 @@ On the right side of your screen, you will see your character's current stats. T
 
 ![Skill Check](./screenshots/roll.png)
 
+For a skill check, just like rolling a 20 sided die in Dungeons and Dragons, you will get a random number between 1 and 20. This number will be added to the stat that is being checked. The AI will then determine if you pass or fail the check based on the difficulty of the action. If you pass, you will get the full XP listed in the option and given a description of what happens next. If you fail, you will get a partial amount of the XP listed in the option and given a description of what happens next, but it will not be good.
+
 ### Leveling Up
 
 ![Level Up](./screenshots/levelUp.png)
 
-When you level up, you gain an additional point to allocate to your stats. As you level up, the amount of experience points needed to level up increases. You can see your current level and progress to the next level on the left side of your screen.
+When you level up, you gain an additional point to allocate to one of your stats. As you level up, the amount of experience points needed to level up increases. You can see your current level and progress to the next level on the left side of your screen.
 
 ### Settings
 
