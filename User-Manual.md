@@ -123,6 +123,8 @@ This is where you prompt how you want your campaign to be and create your charac
 
 For your character, you give a name and description. You are also given 27 points. With these points you can allocate them however you want between the different stats. This means that you could spread them evenly between the stats, or you could put all of them into one stat. Go to the [Skill Check](#skill-check) section to learn what the stats do.
 
+Once you click the "Create Campaign & Character" button, you will be taken to your list of campaigns with the campaign you just created added to the list.
+
 ### Load Game
 
 ![Load Game Screen](./screenshots/loadGame.png)
