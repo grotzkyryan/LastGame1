@@ -1,9 +1,10 @@
 # User Manual
 
 ## **Overview**
+
 The Ultimate Last Game is an online infinite adventure game that allows players to explore creative new worlds that stretch as far as your imagination goes!
 
-Based on the classic roleplaying game Dungeons and Dragons (D&D), you can create and level up your own unique characters and play campaigns of any genre with infinite storylines and possiblities. 
+Based on the classic roleplaying game Dungeons and Dragons (D&D), you can create and level up your own unique characters and play campaigns of any genre with infinite storylines and possiblities.
 
 The game is designed to be easy to use and accessible to players of all skill levels, so no previous D&D experience is needed!
 
@@ -42,28 +43,19 @@ This manual will help you through the steps to make an account and start a game 
    - Leveling up makes your character stronger and better at completing actions.
    - Make more difficult or risky decisions to gain more XP!
 
-2. **Save and Load Progress**
+5. **Save and Load Progress**
 
    - Save campaigns at any point and resume them later.
    - Manage multiple saved campaigns.
 
-
 ## **FAQs**
 
 1. Can I play the game offline?
-<<<<<<< HEAD
-   - No, this game does all of it's AI processing through the internet so it requires you to be online.
-=======
    - No. All of the game's AI processing is done server-side, so an internet connection is required.
->>>>>>> ba0cb185812a50ccfed0f6903492716c03eb8473
 2. Are there any system requirements?
    - The game can run on any computer with a web browser.
 3. Can I play with friends?
-<<<<<<< HEAD
-   - Currently, the game is single player only. However, we do want to add multiplayer in the future.
-=======
    - No. Currently, the game is single player only. However, we are working on adding multiplayer functionality!
->>>>>>> ba0cb185812a50ccfed0f6903492716c03eb8473
 4. How do I save my game?
    - When in a game session, press the "Save and Exit" button. See the [Gameplay](#gameplay) section for information.
 5. Can I play on my phone?
