@@ -340,6 +340,7 @@ export default function MainGamePage() {
         option.text.includes("Persuasion") ||
         option.text.includes("Intimidation") ||
         option.text.includes("Deception") ||
+        option.text.includes("Diplomacy") ||
         option.text.includes("Performance"))
     ) {
       modifier = calculateAbilityModifier(stats.Charisma);
