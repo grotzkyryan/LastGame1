@@ -30,6 +30,13 @@ jest.mock('../../utils/trpc', () => ({
 
 
 
+// Mock the DiceIcon component
+jest.mock('../../components/DiceIcon', () => ({
+  DiceIcon: ({ color, size }: { color: string, size?: string }) => (
+    <div data-testid="mock-dice" data-color={color} data-size={size}></div>
+  )
+}));
+
 // Mock the ThemeContext
 const mockSetTheme = jest.fn();
 const mockThemeContextValue = { theme: 'light' as 'light' | 'dark', setTheme: mockSetTheme };
@@ -61,13 +68,14 @@ describe('CampaignListPage component', () => {
 
   test('renders the back button', () => {
     render(<CampaignListPage />);
-    const backButton = screen.getByText(/Back to Main Menu/i);
+    // The back button is now an SVG icon without text
+    const backButton = screen.getByRole('button');
     expect(backButton).toBeInTheDocument();
   });
 
   test('navigates back to main menu when back button is clicked', () => {
     render(<CampaignListPage />);
-    const backButton = screen.getByText(/Back to Main Menu/i);
+    const backButton = screen.getByRole('button');
     
     fireEvent.click(backButton);
     
@@ -83,7 +91,10 @@ describe('CampaignListPage component', () => {
     
     render(<CampaignListPage />);
     
+    // Loading text is in a div with a spinner now
     expect(screen.getByText('Loading campaigns...')).toBeInTheDocument();
+    // Check for the spinner
+    expect(screen.getByRole('status') || document.querySelector('.animate-spin')).toBeInTheDocument();
   });
 
   test('displays error message when there is an error', () => {
@@ -96,7 +107,8 @@ describe('CampaignListPage component', () => {
     
     render(<CampaignListPage />);
     
-    expect(screen.getByText('Error occurred while fetching campaigns.')).toBeInTheDocument();
+    // Updated to match the new error text (without period)
+    expect(screen.getByText('Error occurred while fetching campaigns')).toBeInTheDocument();
     expect(screen.getByText('Return to Menu')).toBeInTheDocument();
   });
 
@@ -110,6 +122,10 @@ describe('CampaignListPage component', () => {
     render(<CampaignListPage />);
     
     expect(screen.getByText('You have no campaigns yet.')).toBeInTheDocument();
+    // Check for the Create Campaign button
+    expect(screen.getByText('Create Campaign')).toBeInTheDocument();
+    // Check for dice icon
+    expect(screen.getByTestId('mock-dice')).toBeInTheDocument();
   });
 
   test('renders list of campaigns when data is loaded', () => {
@@ -196,7 +212,8 @@ describe('CampaignListPage component', () => {
     render(<CampaignListPage />);
     
     const container = screen.getByText('My Campaigns').closest('div')?.parentElement;
-    expect(container).toHaveClass('bg-gray-900');
+    // Updated to match the new dark theme color
+    expect(container).toHaveClass('bg-black');
   });
 
   test('calls tRPC useQuery with correct options', () => {

@@ -7,6 +7,8 @@ import { useTheme } from "../ThemeContext";
 import { useLocation, useNavigate } from "react-router-dom";
 import parchment from "../assets/parchment.jpg";
 import { DiceRollDisplay, getRollContext, isDiceRollNeeded, type DiceRollResult } from "../utils/DiceRoller";
+import StatsMenu from "../components/StatsMenu";
+import { DiceIcon } from "../components/DiceIcon";
 
 interface ChatMessage {
   id: number;
@@ -77,7 +79,9 @@ export default function MainGamePage() {
   const [localXp, setLocalXp] = useState(0);
   // Track the last level at which we showed the upgrade popup
   const [lastPopupLevel, setLastPopupLevel] = useState(1);
-
+  // Counter to trigger stats refresh
+  const [statsRefreshCounter, setStatsRefreshCounter] = useState(0);
+  
   // TRPC mutations and queries
   const mutation = useMutation(trpc.generateResponse.mutationOptions());
   const statsQuery = useQuery(
@@ -222,6 +226,39 @@ export default function MainGamePage() {
     }
     const newXp = localXp + rewardXp;
     console.log("New XP computed (localXp + rewardXp):", localXp, "+", rewardXp, "=", newXp);
+    
+    // Create an XP gain animation
+    const xpGainElement = document.createElement('div');
+    xpGainElement.textContent = `+${Math.round(rewardXp)} XP`;
+    xpGainElement.className = 'absolute top-24 right-8 text-yellow-300 font-bold text-2xl';
+    xpGainElement.style.animation = 'float-up 2s ease-out forwards';
+    xpGainElement.style.zIndex = '100';
+    
+    // Add keyframes animation if not already in the document
+    if (!document.getElementById('xp-animation-style')) {
+      const styleElement = document.createElement('style');
+      styleElement.id = 'xp-animation-style';
+      styleElement.textContent = `
+        @keyframes float-up {
+          0% { opacity: 0; transform: translateY(20px); }
+          20% { opacity: 1; }
+          80% { opacity: 1; }
+          100% { opacity: 0; transform: translateY(-40px); }
+        }
+      `;
+      document.head.appendChild(styleElement);
+    }
+    
+    const statsColumn = document.querySelector('.stats-column');
+    if (statsColumn) {
+      statsColumn.appendChild(xpGainElement);
+      setTimeout(() => {
+        if (statsColumn.contains(xpGainElement)) {
+          statsColumn.removeChild(xpGainElement);
+        }
+      }, 2000);
+    }
+    
     setLocalXp(newXp); // optimistic update
     updateXP.mutateAsync({
       characterId: Number(campaignData.characterModel?.id),
@@ -410,7 +447,21 @@ export default function MainGamePage() {
     const computedLevel = Math.floor(localXp / 100) + 1;
     console.log("Checking level up: localXp =", localXp, "Computed Level =", computedLevel, "Last Popup Level =", lastPopupLevel);
     if (computedLevel > lastPopupLevel) {
-      setShowStatsUpgradePopup(true);
+      // Add a level-up animation effect before showing the popup
+      const levelElement = document.querySelector('.level-flash');
+      if (levelElement) {
+        levelElement.classList.add('animate-pulse', 'text-yellow-300', 'scale-150');
+        // Play a sound effect if available
+        // const levelUpSound = new Audio('/level-up-sound.mp3');
+        // levelUpSound.play().catch(e => console.log('Error playing sound:', e));
+        
+        setTimeout(() => {
+          levelElement.classList.remove('animate-pulse', 'text-yellow-300', 'scale-150');
+          setShowStatsUpgradePopup(true);
+        }, 1500);
+      } else {
+        setShowStatsUpgradePopup(true);
+      }
     }
   }, [localXp, lastPopupLevel]);
 
@@ -431,6 +482,10 @@ export default function MainGamePage() {
       },
     })
       .then(() => {
+        // Increment the refresh counter to trigger the StatsMenu to update
+        setStatsRefreshCounter(prev => prev + 1);
+        
+        // Close the stats upgrade popup
         setShowStatsUpgradePopup(false);
         setLastPopupLevel(newLevel); // update lastPopupLevel so the popup only shows once per level-up
       })
@@ -466,18 +521,42 @@ export default function MainGamePage() {
   
       <div className="flex flex-1 overflow-hidden">
         {/* LEFT COLUMN: Player Stats */}
-        <div className="w-1/5 min-w-[180px] px-4 py-6 text-white">
-          <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">Player Level</span>
-            <span className="text-green-400">{Math.floor(localXp / 100) + 1}</span>
+        <div className="w-1/5 min-w-[180px] px-4 py-6">
+          {/* Character Card */}
+          <div className="bg-[#f4e4bc] rounded-lg shadow-md border-2 border-[#d4b48c] p-4 mb-6">
+            <h3 className="font-[cursive] text-xl text-red-700 font-bold text-center mb-1 border-b-2 border-[#d4b48c] pb-1">
+              {campaignData.characterModel?.name || campaignData.character}
+            </h3>
+            
+            {/* Level Display with Animation */}
+            <div className="mb-4 text-center">
+              <div className="relative inline-block">
+                <div className="font-[cursive] text-3xl text-red-700 font-bold transition-all duration-500 transform level-flash">
+                  {Math.floor(localXp / 100) + 1}
+                </div>
+                <span className="block text-xs text-red-700 uppercase font-semibold">Level</span>
+              </div>
+            </div>
+            
+            {/* XP Display with Progress Bar */}
+            <div className="mb-4">
+              <div className="flex justify-between text-xs text-red-900 mb-1">
+                <span>XP: {localXp}</span>
+                <span>Next: {(Math.floor(localXp / 100) + 1) * 100}</span>
+              </div>
+              <div className="h-3 bg-[#e0cda0] rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-gradient-to-r from-yellow-400 to-yellow-600 transition-all duration-1000 ease-out" 
+                  style={{ width: `${(localXp % 100)}%` }}
+                ></div>
+              </div>
+            </div>
           </div>
+          
 
-          <div className="mb-4">
-            <span className="block font-semibold text-sm uppercase opacity-75">XP</span>
-            <span className="text-blue-400">{localXp}</span>
-          </div>
-
+          
           <div className="mt-4">
+          
             <button
               className="btn"
               onClick={() =>
@@ -507,35 +586,34 @@ export default function MainGamePage() {
               }}
             >
               {chatMessages.map((msg) => (
-                <div key={msg.id} className="mb-2">
+                <div key={msg.id} className="mb-4">
                   {msg.sender === "ai" ? (
-                    <div className="italic text-gray-800">
-                      {msg.text === "Dungeon Master is typing..." && (
-                        <svg
-                          className="inline-block animate-spin h-5 w-5 text-blue-500 mr-2"
-                          xmlns="http://www.w3.org/2000/svg"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                        >
-                          <circle
-                            className="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            strokeWidth="4"
-                          ></circle>
-                          <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8v8z"
-                          ></path>
-                        </svg>
+                    <div className="relative bg-[#f4e4bc] p-4 rounded-lg shadow-md border-2 border-[#d4b48c] max-w-[95%]">
+                      {msg.text === "Dungeon Master is typing..." ? (
+                        <div className="flex items-center">
+                          <div className="mr-2">
+                            <DiceIcon color="text-yellow-600" size="w-6 h-6" />
+                          </div>
+                          <span className="font-[cursive] text-lg text-red-700">{msg.text}</span>
+                        </div>
+                      ) : (
+                        <>
+                          <div className="font-[cursive] text-xl text-red-700 mb-1 font-bold">Dungeon Master:</div>
+                          <div className="font-serif text-gray-800 whitespace-pre-wrap">
+                            {msg.text.split('\n').map((paragraph, i) => (
+                              <p key={i} className="mb-2">{paragraph}</p>
+                            ))}
+                          </div>
+                          <div className="absolute -bottom-2 right-4 w-6 h-6 bg-[#f4e4bc] border-r-2 border-b-2 border-[#d4b48c] transform rotate-45"></div>
+                        </>
                       )}
-                      {msg.text}
                     </div>
                   ) : (
-                    <div className="font-semibold text-right text-blue-900">{msg.text}</div>
+                    <div className="ml-auto text-right mb-2">
+                      <div className="inline-block bg-blue-100 p-3 rounded-lg shadow-md border border-blue-200 font-medium text-blue-900 max-w-[95%]">
+                        {msg.text}
+                      </div>
+                    </div>
                   )}
                 </div>
               ))}
@@ -584,8 +662,19 @@ export default function MainGamePage() {
             {/* Stats Upgrade Popup */}
             {showStatsUpgradePopup && (
               <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
-                <div className="bg-[#f4e4bc] p-6 rounded-lg shadow-lg text-center">
-                  <h3 className="text-2xl font-[cursive] text-red-700 mb-4">Level Up!</h3>
+                <div className="bg-[#f4e4bc] p-6 rounded-lg shadow-lg text-center animate-fadeIn">
+                  <div className="relative">
+                    <div className="absolute -top-16 left-1/2 transform -translate-x-1/2 animate-bounce">
+                      <svg className="h-12 w-12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3L20 13H4L12 3Z" fill="#EAB308" />
+                        <rect x="10" y="11" width="4" height="10" fill="#EAB308" />
+                      </svg>
+                    </div>
+                  </div>
+                  <h3 className="text-3xl font-[cursive] text-red-700 mb-4 animate-pulse">Level Up!</h3>
+                  <div className="mb-4 inline-block px-6 py-2 bg-yellow-600/30 rounded-full">
+                    <span className="text-2xl font-bold text-red-800">Level {Math.floor(localXp / 100) + 1}</span>
+                  </div>
                   <p className="mb-4 text-lg text-gray-800">
                     Congratulations! You have reached {localXp} XP, which qualifies you for a new level.
                     Choose one stat to upgrade:
@@ -614,15 +703,12 @@ export default function MainGamePage() {
         </div>
   
         {/* RIGHT COLUMN: Character Stats */}
-        <div className="w-1/5 min-w-[180px] px-4 py-6 text-white">
-          {["Charisma", "Constitution", "Dexterity", "Intelligence", "Wisdom", "Strength"].map((stat) => (
-            <div key={stat} className="mb-4">
-              <span className="block font-semibold text-sm uppercase opacity-75">{stat}</span>
-              <span className="text-yellow-400">
-                {campaignData.characterModel?.stats?.[stat as keyof typeof campaignData.characterModel.stats]}
-              </span>
-            </div>
-          ))}
+        <div className="w-1/5 min-w-[180px] px-4 py-6 stats-column relative">
+          {campaignData.characterModel?.id && 
+            <StatsMenu 
+              characterId={Number(campaignData.characterModel.id)} 
+              refreshTrigger={statsRefreshCounter} 
+            />}
         </div>
       </div>
     </div>
