@@ -1,8 +1,11 @@
 # User Manual
 
 ## **Overview**
+The Ultimate Last Game is an online infinite adventure game that allows players to explore creative new worlds that stretch as far as your imagination goes!
 
-The Ultimate Last Game is an online Dungeons & Dragons experience that allows players to create and level up their own characters and play campaigns of any genre with infinite storylines. The game is designed to be easy to use and accessible to players of all skill levels, so no previous D&D experience is needed!
+Based on the classic roleplaying game Dungeons and Dragons (D&D), you can create and level up your own unique characters and play campaigns of any genre with infinite storylines and possiblities. 
+
+The game is designed to be easy to use and accessible to players of all skill levels, so no previous D&D experience is needed!
 
 This manual will help you through the steps to make an account and start a game so you can start playing right away. It will also help you with any issues you may encounter while playing the game.
 
@@ -21,7 +24,7 @@ This manual will help you through the steps to make an account and start a game 
 
 1. **Character Creation**
 
-   - Create and customize characters with unique stats, abilities, and appearances.
+   - Create and customize characters with unique stats and abilities.
    - Allocate skill points to tailor characters to your playstyle.
 
 2. **Dynamic Campaign Generator**
@@ -29,34 +32,44 @@ This manual will help you through the steps to make an account and start a game 
    - Generate campaigns with any genre, location, and difficulty you can think of.
    - Infinite storylines powered by AI for unique adventures every time.
 
-3. **Save and Load Progress**
+3. **AI-Powered Dungeon Master**
+
+   - An AI-driven system that adapts to player choices and creates dynamic storylines.
+
+4. **Level Up**
+
+   - Level up your character by gaining experience points (XP) through gameplay.
+   - Leveling up makes your character stronger and better at completing actions.
+   - Make more difficult or risky decisions to gain more XP!
+
+2. **Save and Load Progress**
 
    - Save campaigns at any point and resume them later.
    - Manage multiple saved campaigns.
 
-4. **AI-Powered Dungeon Master**
-
-   - An AI-driven system that adapts to player choices and creates dynamic storylines.
-
-5. **Level Up**
-
-   - Level up your character by gaining experience points through gameplay.
-   - Leveling up makes your character stronger and better at completing actions.
 
 ## **FAQs**
 
 1. Can I play the game offline?
+<<<<<<< HEAD
    - No, this game does all of it's AI processing through the internet so it requires you to be online.
+=======
+   - No. All of the game's AI processing is done server-side, so an internet connection is required.
+>>>>>>> ba0cb185812a50ccfed0f6903492716c03eb8473
 2. Are there any system requirements?
-   - No, the game is designed to run on any computer with a web browser.
+   - The game can run on any computer with a web browser.
 3. Can I play with friends?
+<<<<<<< HEAD
    - Currently, the game is single player only. However, we do want to add multiplayer in the future.
+=======
+   - No. Currently, the game is single player only. However, we are working on adding multiplayer functionality!
+>>>>>>> ba0cb185812a50ccfed0f6903492716c03eb8473
 4. How do I save my game?
    - When in a game session, press the "Save and Exit" button. See the [Gameplay](#gameplay) section for information.
 5. Can I play on my phone?
-   - Possibly, this game has been exclusively tested on a computer. However, it should work on any device with a web browser.
+   - Possibly; this game has been exclusively tested on a computer. However, it should work on any device with a web browser.
 6. What do I do if I forget my password?
-   - At the moment there's no functionality to recover/reset your password.
+   - Unfortunately, there is no way to recover/reset your password.
 7. How do I report a bug?
    - See the [Contact Us](#contact-us) section for contact information. Send us a message with a description of the bug and any steps to reproduce it. We will get back to you as soon as possible.
 
@@ -166,7 +179,7 @@ This button will sign you out and bring you back to the login screen.
    - `project/finalGame/apps/client`
    - `project/finalgame`
 3. In `project/finalgame/apps/server`, run `$ npx prisma generate`
-4. In `project/finalGame/apps/server`, create a `.env` file and add the following lines:
+4. In `project/finalGame/apps/server`, create a `.env` file that has the same values of `example.env`.
 5. Run `$ npm run dev` in the `project/finalgame` directory to run the client and server concurrently.
 6. Open your browser browser of choice and navigate to `http://localhost:5173` to access the game.
 

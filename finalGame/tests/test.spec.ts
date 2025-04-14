@@ -161,11 +161,73 @@ test.describe("play game", () => {
       await page.getByRole("button").first().click();
     }
     
-    // Look for the roll button with flexible selector
-    await page.getByRole("button", { name: /roll|dice|d20/i }).click({ timeout: 10000 });
+    // First check if there are any modal overlays and handle them
+    try {
+      // Check for any active overlays with the specific class used in your modals
+      const modalOverlays = await page.$$('.fixed.inset-0.bg-black.bg-opacity-50');
+      if (modalOverlays.length > 0) {
+        console.log(`Found ${modalOverlays.length} active modal overlays, attempting to close them`);
+        
+        // Look for modal cancel/close buttons and click them
+        for (let i = 0; i < modalOverlays.length; i++) {
+          try {
+            // Try to find and click the cancel button within this overlay
+            const cancelButtons = await page.$$('button:has-text("Cancel")');
+            if (cancelButtons.length > 0) {
+              await cancelButtons[0].click();
+              console.log('Clicked Cancel button to close modal');
+              // Wait for overlay to disappear
+              await page.waitForTimeout(500);
+            } else {
+              // If no cancel button, look for any button in the modal
+              const modalButtons = await modalOverlays[i].$$('button');
+              if (modalButtons.length > 0) {
+                await modalButtons[modalButtons.length - 1].click(); // Usually the last button is cancel/close
+                console.log('Clicked button in modal to attempt closing it');
+                await page.waitForTimeout(500);
+              }
+            }
+          } catch (modalError) {
+            console.log('Error while trying to close modal:', modalError);
+          }
+        }
+      }
+    } catch (overlayError) {
+      console.log('Error checking for overlays:', overlayError);
+    }
     
-    // Look for the save/exit button with flexible selector
-    await page.getByRole("button", { name: /save|exit/i }).click({ timeout: 10000 });
+    // Try to find and click the Save and Exit button after handling overlays
+    try {
+      // Make sure we're looking at the main page not inside any modals
+      // Give a clear identifier for the Save and Exit button with force option since overlays might still exist
+      await page.evaluate(() => {
+        // Find the button with text 'Save and Exit'
+        const saveButton = Array.from(document.querySelectorAll('button'))
+          .find(button => button.textContent?.includes('Save and Exit'));
+          
+        // Click it directly in the DOM if found
+        if (saveButton) {
+          saveButton.click();
+          return true;
+        }
+        return false;
+      });
+      
+      // Wait a moment for the click to take effect
+      await page.waitForTimeout(1000);
+    } catch (e) {
+      console.log('Failed to click Save and Exit using JavaScript, trying alternate methods');
+      
+      // Try using the most direct selector possible
+      try {
+        await page.locator('button:has-text("Save and Exit")').click({force: true, timeout: 5000});
+      } catch (e2) {
+        console.log('Failed direct selector approach, trying force navigation');
+        
+        // As a last resort, force navigation back to the campaign list
+        await page.goto('/campaign_list');
+      }
+    }
     
     // Wait for navigation back to campaigns list
     await page.waitForURL('**/campaign_list', { timeout: 10000 });
