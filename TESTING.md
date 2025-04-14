@@ -234,3 +234,84 @@ Below are our system-level tests which simulate complete user journeys through o
     - A user-friendly error message is displayed (e.g., "Failed to generate response, please try again.").
     - The application remains stable and does not crash.
     - The user may be allowed to retry the action, ensuring that failure in the AI service does not halt game progress.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Ryan's part of second draft (note: some are provided in screenshots from user manual, to run tests
+go to client and run npm test, otherwise go to finalgame root and run npm run test)
+
+
+# Login System Validation
+- Verified authentication flows with both valid and invalid credentials
+- Tested error messaging and form validation for login/registration
+- Confirmed proper state management between authenticated/unauthenticated states
+
+# Game Flow and Navigation
+- Tested the entire user journey from login through campaign creation, gameplay, and saving progress
+- Validated that critical game components like the dice roller and action selection functioned correctly
+- Ensured navigation between different game sections (main menu, campaign list, gameplay) worked seamlessly
+
+# UI Component Behavior
+- Implemented comprehensive tests for the Settings page with theme switching functionality
+- Verified that the "Quit" button properly unauthenticates users and returns them to the login screen
+- Enhanced error message display with animations and styling for improved user feedback
+
+# Modal Interactions
+- Tested complex modal interactions including dice rolling popups and level-up notifications
+- Verified that modals could be dismissed and wouldn't interfere with core gameplay
+
+# What We Learned
+Through our testing process, several important insights emerged:
+
+## Modal Handling Challenges
+- Discovered that modal overlays could intercept click events, preventing proper test execution
+- Learned that DOM structure and z-index management are critical for reliable UI testing
+
+## Error Messaging Effectiveness
+- Found that default browser alerts provided insufficient user feedback for authentication failures
+- Determined that styled, in-context error messages significantly improved user experience
+
+## State Management Complexities
+- Identified potential race conditions when loading saved games with asynchronous data
+- Discovered edge cases where component state wasn't properly refreshed when navigating between pages
+
+## Testing Resilience Requirements
+- Recognized the need for multiple fallback approaches in test selectors to handle UI variations
+- Found that direct DOM manipulation sometimes provides more reliable test automation than standard selectors
+
+# What Was Fixed
+Based on our testing insights, we implemented several important fixes:
+
+## Enhanced Error Handling
+- Replaced basic browser alerts with styled, theme-aware error messages for login failures
+- Added shake animations to draw attention to error states, improving user experience
+- Implemented proper error state management with automatic clearing on retry
+
+## Improved Test Resilience
+- Developed sophisticated modal detection and dismissal logic for automated tests
+- Implemented multi-layered selector strategies with progressive fallbacks for UI interactions
+- Added direct DOM manipulation capabilities to bypass overlay issues during testing
+
+## Edge Case Management
+- Added robust fallback options for campaign loading when data is partially available
+- Ensured proper game state initialization even when backend responses are incomplete
+- Improved key prop usage in React components to force proper re-rendering when needed
+
+## Authentication Flow Refinement
+- Ensured the "Quit" button properly clears authentication state and redirects users
+- Improved form validation to prevent invalid submission attempts
+- Enhanced the visual feedback cycle during authentication attempts
