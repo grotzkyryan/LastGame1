@@ -442,3 +442,8 @@ Dice Roller Triggering:
 - Tested light and dark mode to make sure they were consistent throughout the application.
 - Made sure help-page endpoint worked properly.
 - Tested Quit Game endpoint
+
+### Examples of Light/Dark Mode
+
+![themeMenu](./screenshots/themeMenu.png)
+![themeCampaign](./screenshots/themeCampaign.png)
