@@ -341,9 +341,9 @@ Based on our testing insights, we implemented several important fixes:
 
 - Navigated to /create_campaign via the New Game button on the /main_menu.
 
-![Create Campaign Screen](./screenshots/campaign.png)
-
 - Filled out all required fields in the campaign creation form (e.g., campaign name, description, etc.).
+
+![Create Campaign Screen](./screenshots/campaign.png)
 
 ![Create Character Screen](./screenshots/character.png)
 
