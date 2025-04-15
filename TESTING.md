@@ -1,6 +1,7 @@
 # Project Testing Documentation
 
 This document outlines the testing approach for the finalGame project.
+![Click this](#login-system-validation) to see what tests we were able to complete!
 
 ## 1. Unit Tests Overview
 
@@ -247,30 +248,30 @@ Below are our system-level tests which simulate complete user journeys through o
 Ryan's part of second draft (note: some are provided in screenshots from user manual, to run tests
 go to client and run npm test, otherwise go to finalGame root and run npm run test)
 
-# Login System Validation
+## Login System Validation
 
 - Verified authentication flows with both valid and invalid credentials
 - Tested error messaging and form validation for login/registration
 - Confirmed proper state management between authenticated/unauthenticated states
 
-# Game Flow and Navigation
+## Game Flow and Navigation
 
 - Tested the entire user journey from login through campaign creation, gameplay, and saving progress
 - Validated that critical game components like the dice roller and action selection functioned correctly
 - Ensured navigation between different game sections (main menu, campaign list, gameplay) worked seamlessly
 
-# UI Component Behavior
+## UI Component Behavior
 
 - Implemented comprehensive tests for the Settings page with theme switching functionality
 - Verified that the "Quit" button properly unauthenticates users and returns them to the login screen
 - Enhanced error message display with animations and styling for improved user feedback
 
-# Modal Interactions
+## Modal Interactions
 
 - Tested complex modal interactions including dice rolling popups and level-up notifications
 - Verified that modals could be dismissed and wouldn't interfere with core gameplay
 
-# What We Learned
+## What We Learned
 
 Through our testing process, several important insights emerged:
 
