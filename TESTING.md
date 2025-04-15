@@ -315,3 +315,75 @@ Based on our testing insights, we implemented several important fixes:
 - Ensured the "Quit" button properly clears authentication state and redirects users
 - Improved form validation to prevent invalid submission attempts
 - Enhanced the visual feedback cycle during authentication attempts
+
+
+# Eh The Moo's part of second draft
+
+## What I Did: Campaign Management Testing
+### Sub-Case 2.1: Create new Campaign
+- Logged into the application successfully.
+- Navigated to /create_campaign via the New Game button on the /main_menu.
+- Filled out all required fields in the campaign creation form (e.g., campaign name, description, etc.).
+- Submitted the form.
+- Verified that:
+  - A new campaign was created and stored in the database.
+  - I was redirected appropriately (to /campaign_list).
+  - The new campaign appeared in the campaign list.
+  
+### Sub-Case 2.2: View Campaign List
+- Logged in and navigated to /campaign_list.
+- Confirmed that all previously created campaigns (including the newly created one) were visible.
+- Verified that relevant campaign details (e.g., title, creation date, etc.) were displayed correctly.
+
+### Sub-Case 2.3: Load Existing Campaign
+- Logged in and accessed /campaign_list.
+- Clicked on an existing campaign entry.
+- Confirmed that:
+  - The main game interface loaded successfully.
+  - The correct campaign data was loaded—either the most recent state or an initial state if the campaign was being loaded for the first time.
+  - The campaign context (e.g., story intro, character setup, etc.) was displayed as expected. 
+
+
+
+## What I Did: Core Gameplay Loop Testing
+### Sub-Case 3.1: Start New Game (First Load)
+- Created a new campaign successfully (per Test Case 2.1).
+- Navigated to /new_game to begin the campaign.
+- Verified the following:
+  - The server called the Gemini AI (loadMainGame logic) to generate the initial scene.
+  - The initial story context was displayed with a clear narrative and multiple player choices (four options).
+  - The generated event was successfully stored in the database.
+
+### Sub-Case 3.2: Player Turn (Making a Choice)
+- Loaded an active campaign session on /new_game.
+- Read the displayed story context and reviewed the player options.
+- Selected an option to proceed with the next action in the story.
+- Confirmed that:
+  - The selected choice and prior context were sent to the server via the generateResponse mutation.
+  - The Gemini AI was invoked with the updated prompt.
+  - A new story event (JSON response) was received and rendered.
+  - The UI updated properly with the new context and a fresh set of choices.
+  - The updated game state appeared to be saved automatically (further backend verification recommended for confirmation).
+
+### Sub-Case 3.3: Continue Game (Subsequent Load)
+- Played several turns in the campaign.
+- Logged out and logged back in.
+- Navigated to /load_game and selected the previously played campaign.
+- Verified that:
+  - The game resumed from the most recent saved state.
+  - The story context and options from the last played turn were loaded correctly.
+  - Gameplay continued seamlessly from where it left off.
+
+### Additional Validations:
+- Tested dice roller and ensured randomness and range were consistent.
+- Confirmed action selection was responsive and updated the game state.
+- Verified that the Level Up window triggered once the XP threshold was reached.
+- Confirmed that player stats updated correctly post-level-up (e.g., Stats increase, ability point allocation, etc.).
+
+
+### What Bug Was Fixed?
+Dice Roller Triggering:
+- Fixed an issue where the dice roll mechanic wasn't being activated consistently. The trigger now correctly responds to specific keywords or story events that require a dice roll, ensuring game mechanics are respected.
+
+Character Context Passing to AI:
+- Resolved a bug where the character name and description were not being properly included in the prompt sent to the Gemini AI. This fix ensures the AI now receives full context, leading to more personalized and coherent story generation.
