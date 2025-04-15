@@ -90,7 +90,6 @@ Unit tests will form the backbone of our testing strategy assuring our applicati
 **Main Area of Concern**
 
 - Our main are of concern is focusing on the gameplay to function properly as a whole.
-- 
 
 ## 5. Code Coverage
 
@@ -307,6 +306,7 @@ Based on our testing insights, we implemented several important fixes:
 - Implemented proper error state management with automatic clearing on retry
 
 ### **Dice Roll Modifier Display**
+
 - **Issue**: The dice roll result text and the actual modifier used in calculations could mismatch. Previously, the result message fell back to `diceRollResult.modifier || 0`, while the real math used `currentModifier`. This caused confusion for players trying to understand how the final roll total was computed.
 - **Fix**: We replaced references to `(diceRollResult.modifier || 0)` with the correct `currentModifier`, ensuring the displayed roll total and the computed total both match. Now, the user can clearly see `diceRollResult.value + currentModifier` in the game log/message.
 - **Result**: Players now see consistent, accurate totals on every dice roll, preventing confusion and maintaining transparency in gameplay outcomes.
@@ -404,8 +404,7 @@ Based on our testing insights, we implemented several important fixes:
 Dice Roller Triggering:
 
 - Fixed an issue where the dice roll mechanic wasn't being activated consistently. The trigger now correctly responds to specific keywords or story events that require a dice roll, ensuring game mechanics are respected.
-
-Character Context Passing to AI:
+  Character Context Passing to AI:
 
 - Resolved a bug where the character name and description were not being properly included in the prompt sent to the Gemini AI. This fix ensures the AI now receives full context, leading to more personalized and coherent story generation.
 
