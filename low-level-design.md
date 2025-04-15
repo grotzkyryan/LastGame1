@@ -4,52 +4,51 @@
 
 Welcome to the Low Level Design document for LastGame, an AI-driven Dungeon Master. This document provides a detailed description of the system's frontend architecture, component structure, page implementations, user interface considerations, and sprint breakdown for the initial development phase. This document aims to keep developers, designers, and stakeholders aligned during the development process.
 
-This section was written with assistance by AI.
+This was written with AI assistance.
 
 ## 2. Development Plan
 
 ### Sprint Summaries
 
 - Sprint 1
-    - Focus: Core page structure and basic functionality, including the flow of data between frontend and backend systems
-    - Key Deliverables: Home Page, Sign In Page, Create Account Page
+  - Focus: Core page structure and basic functionality, including the flow of data between frontend and backend systems
+  - Key Deliverables: Home Page, Sign In Page, Create Account Page, Main Game Page
 - Sprint 2
-    - Focus: Gameplay UI and basic game state management
-    - Key Deliverables: Main Game Screen, basic stat display, AI response integration
-    - Finish any remaining must-have features not completed in previous sprint
+  - Focus: Gameplay UI and basic game state management
+  - Key Deliverables: Main Game Screen, Save & Load, AI response integration
+  - Finish any remaining must-have features not completed in previous sprint
 - Sprint 3
-    - Focus: Enhancements and secondary pages
-    - Key Deliverables: Stats Page, Inventory Page, Loading Screen
-    - Frontend visual polish and performance enhancements
+  - Focus: Enhancements and secondary pages
+  - Key Deliverables: Stats, Loading Screen
+  - Frontend visual polish and performance enhancements
 
 ### Sprint 1: Core Pages
 
 #### Frontend Team:
 
 - Create These Pages:
-    - Home Page:
-        - Implement React component with buttons for:
-            - New Game / Create Session
-            - Load Game / Continue Session
-            - Settings
-            - Help
-            - Quit / Exit
-        - Basic styling and layout
-        - Set up React Router links
-    - Sign In Page:
-        - Implement form with username and password inputs
-        - Error message display on failed authentication
-        - Link to Create Account Page
-        - Basic form validation
-    - Create Account Page:
-        - integrate Google Oauth services
+  - Home Page:
+    - Implement React component with buttons for:
+      - New Game / Create Session
+      - Load Game / Continue Session
+      - Settings
+      - Help
+      - Quit / Exit
+    - Basic styling and layout
+    - Set up React Router links
+  - Sign In Page:
+    - Implement form with username and password inputs
+    - Error message display on failed authentication
+    - Link to Create Account Page
+    - Basic form validation
+  - Create Account Page
   
 #### Backend Team:
 
 - API Integration
-    - Implement `/auth/login` endpoint
-    - Implement `/auth/register` endpoint
-    - Ensure proper authentication and session management
+  - Implement `/auth/login` endpoint
+  - Implement `/auth/register` endpoint
+  - Ensure proper authentication and session management
 - Focus: Implement persistent navigation bar throughout all pages for ease of navigation
 
 ### Sprint 2: Gameplay and AI Integration
@@ -57,94 +56,54 @@ This section was written with assistance by AI.
 #### Frontend Team:
 
 - Create Main Game Screen:
-    - Implement React component with the following sections:
-        - Left Panel: Important stats (Player Level, Health, Energy, etc.)
-        - Right Panel: AI input/response area with "Request Guide Assistance" caption
-        - Top-Right: Access to Help, Settings, Inventory, Stats, and Quit options
-        - Middle: AI-generated response display
-        - Automatic save mechanism
-    - Integrate AI response display
+  - Implement React component with the following sections:
+    - Left Panel: Important stats (Player Level, Health, Energy, etc.)
+    - Top-Right: Access to Help, Settings, Inventory, Stats, and Quit options
+    - Middle: user input and AI response
+- AI dungeon master provides the player with four options of what to do
+- Save and load mechanisms
 
 #### Backend Team:
 
 - API Integration:
-    - Implement `/game/updateState` endpoint to handle player actions and AI responses
-    - Integrate game state updates in React components
+  - Implement `/game/updateState` endpoint to handle player actions and AI responses
+  - Integrate game state updates in React components
 - Focus: Basic game state management
 - Have AI response checked and unable to hallucinate
 
-### Sprint 3: Enhancements and Secondary Pages
+
+### Sprint 3: Game Enhancements and Secondary Pages
+
+- Stats:
+  - Add stats object in database
+  - AI analyzes the player's options and decides what stats, if any, need to be checked to perform that action.
+  - Player is given an xp amount for successfully completing an option.
+  - Level ups are possible every x amout of xp gained and allow the user to increase a stat.
+- Themes:
+  - Ensure light and dark mode consistiency.
+  - Ensure WCAG compliance.
 
 #### Frontend Team:
 
-- Create Stats Page:
-    - Simple hover-over navbar page that shows users their stats
-- Create Inventory Page:
-    - Shows users their current gear as well as inventory they have
+- Stats:
+  - Simple component that shows user stats
 - Create Loading Screen:
-    - some fun art (dice? nature scene?) to represent loading progress
+  - Some fun art (dice?) on menus or while loading
+- Main Game Page:
+  - Level ups are possible every x amout of xp gained and allow the user to increase a stat.
+- Themes:
+  - Ensure light and dark mode consistiency.
+  - Ensure WCAG compliance.
+
 
 #### Backend Team:
-- AI
+- AI:
   - Continue touching up AI prompts, cleaning up output and input
   - Ensure the AI does what user expects from input
+- Stats:
+  - Add stats object in database
+  - AI analyzes the player's options and decides what stat, if any, needs to be checked with a dice roll in order to perform that action.
 
-### Frontend (React with TypeScript)
-#### Component Structure:
-- Functional components using React Hooks
-- TypeScript interfaces for prop types and state
-
-#### State Management:
-- React Context API for global state
-- useState for local component state
-
-#### Routing:
-- Mainly processed through React Router
-- Allows for ease of redirecting users to endpoints within existing React architecture
-
-#### API Integration:
-- tRPC client helps to ensure type safety
-- Increases ease of communicating data between front and back end by working with APIs
-
-
-### Backend (Express.js with TypeScript)
-#### Server Setup:
-- Express application with TypeScript
-- Middleware for parsing requests, CORS, etc.
-
-#### Route Handlers:
-- Express routes organized by feature
-- TypeScript interfaces for request and response objects
-
-#### Error Handling:
-- Custom error middleware for consistent error responses given by either server or AI 
-
-#### Database Integration:
-- TypeScript interfaces for data models
-- Async/await for database operations
-
-### API Layer (tRPC)
-#### Procedure Definitions:
-- Define type-safe procedures using tRPC router
-- Input validation using Zod schemas
-
-#### Integration with Express:
-- Mount tRPC middleware on Express app
-
-#### Client-Side Integration:
-- Generate type-safe hooks for React components
-- Development Workflow
-  
-#### TypeScript Configuration:
-- Strict mode enabled to ensure type consistency throughout the project
-- Path aliases for cleaner imports to ensure higher code quality
-
-#### Build Process:
-- Separate tsconfig.json for frontend and backend to fulfill each project portion's unique needs.
-- Use of environment variables for configuration
-
-#### Development Server:
-- Concurrent running of frontend and backend servers
 
 ## 3. Architecture Design
 
@@ -156,22 +115,22 @@ The architecture of the project is designed to facilitate seamless interaction b
 
   -[**React**](https://react.dev/): The frontend is built using React, providing a dynamic and responsive user interface. We have chosen React due to its extensive ecosystem, active community, and wide range of libraries and tools available. This allows for a more efficient development process and a great user experience.
 
+  -**[TailwindCSS](https://tailwindcss.com) and [DaisyUI](https://daisyui.com/)**: We knew that wanted some simple building blocks for the frontend - most of the menus didn't require many custom or moving parts. So we used DaisyUI's pre-built components to more quickly flesh out the look and function of most of the frontend. Tailwind helped up quickly iterate on everything, especially the parts that we did custom.
+
 ### **Server**
 
   - [**Express Server**](https://expressjs.com/): Acts as the backend server, handling requests from the React client. It routes these requests to appropriate services such as tRPC procedures and authentication handlers. Chosen for its minimal overhead, extensive middleware ecosystem (3000+ modules), and proven scalability in production environments (handles 30k+ RPS in benchmark tests). We chose Express due to its flexibility, large community, extensive middleware support, and its ability to handle a high volume of requests efficiently, which simplifies the development of robust APIs and allows for better scalability.
 
   - [**tRPC Procedures**](https://trpc.io/): These are used to define and handle remote procedure calls, allowing the client to interact with the server in a type-safe manner. Selected for end-to-end TypeScript safety (100% typed APIs), 60% reduction in API boilerplate, and seamless React integration through hooks. tRPC communicates with external services like Google Gemini and the Postgres SQL database for additional functionalities.
 
-  - [**PassportJS Auth Handler**](https://www.passportjs.org/): Manages user authentication using PassportJS, integrating with Google OAuth and password login to provide secure login options. Chosen for its modular strategy architecture and robust session management capabilities. PassportJS was chosen for its comprehensive support for various authentication strategies, ease of integration with Express, and its modular design that allows us to implement authentication logic cleanly and securely.
+  - **Authentication**: Simple custom authentication API. We didn't need a lot of bells and whistles - simply something to keep track of users and their data.
 
-  - [**Postgres SQL**](https://www.postgresql.org/): Serves as the database, storing and managing application data. Selected for its ACID compliance, JSONB support, and mature replication capabilities. It interacts with both the tRPC procedures and the authentication handler to ensure data consistency and security. We opted for PostgreSQL due to its reliability, ACID compliance, advanced feature set (e.g., JSON support, full-text search), and its open-source nature, making it a cost-effective and powerful choice for data storage.
-
-  - [**Google OAuth**](https://developers.google.com/identity/sign-in/web/sign-in): Provides OAuth authentication, enabling users to log in using their Google accounts. Chosen to leverage Google's security infrastructure and reduce credential management overhead, and providing a seamless login experience for users.
+  - [**Postgres SQL**](https://www.postgresql.org/): Serves as the database, storing and managing application data. It interacts with the tRPC procedures to ensure data consistency and security. We opted for PostgreSQL due to its reliability, ACID compliance, advanced feature set (e.g., JSON support, full-text search), and its open-source nature, making it a cost-effective and powerful choice for data storage.
 
   - [**Google Gemini**](https://ai.google.dev/gemini-api/docs): AI service integrated via tRPC procedures for generating dynamic content. Selected for its state-of-the-art NLP capabilities and enterprise-grade SLA. Google Gemini was chosen for its advanced AI capabilities, allowing us to generate dynamic and engaging content, enhancing user interaction and providing intelligent features within our application.
 
 
-We chose a modular TypeScript-based stack with Prisma for streamlined database management, tRPC for type-safe endpoints, and PassportJS for flexible authentication. Each component is deliberately decoupled to allow incremental upgrades over time, ensuring that the system remains maintainable and scalable as requirements evolve.
+We chose a modular TypeScript-based stack with Prisma for streamlined database management, tRPC for type-safe endpoints. Each component is deliberately decoupled to allow incremental upgrades over time, ensuring that the system remains maintainable and scalable as requirements evolve.
 
 ## 4. Data Design
 
@@ -335,10 +294,10 @@ model Stats {
 - Database connection pooling for reliability
 - Auto-retries on failed queries
 
-**Authentication Service (Passport.js with JWT & Session-Based Authentication)**
+**Authentication Service (Session-Based Authentication)**
 **Purpose:** Manages user login, session persistence, and role-based access control.
 
-**Integration Method:** Express middleware using Passport.js
+**Integration Method:** Custom middleware
 
 **Endpoints Used:**
 
@@ -348,7 +307,6 @@ model Stats {
 
 **Security Considerations:**
 
-- Multi-factor authentication (for admin users)
 - JWT expiration and session invalidation
 - Rate limiting to prevent brute-force attacks
 
@@ -356,15 +314,6 @@ model Stats {
 
 - Graceful session expiration and refresh
 - Automatic logout after inactivity timeout
-
-**Content Moderation API**
-**Purpose:** Ensures AI-generated responses are appropriate and adhere to content guidelines.
-
-**Integration Method:** Custom moderation with TypeScript
-
-**Endpoints Used:**
-
-- `/moderateText` - Analyzes AI-generated content and flags inappropriate responses.
 
 **Security Considerations:**
 
@@ -385,7 +334,6 @@ model Stats {
 
 - `playerAction` - Transmits player commands
 - `aiResponse` - Sends AI-generated replies to the frontend
-- `gameUpdate` - Notifies players of world changes
 
 **Security Considerations:**
 
@@ -399,8 +347,8 @@ model Stats {
 
 **Expected Data Flow**
 
-1. **User Input** → Sent via frontend (React) to Express server.
-2. **Authentication Check** → User verified via Passport.js.
+1. **User Selection** → Sent via frontend (React) to Express server.
+2. **Authentication Check** → User verified.
 3. **Game Action** → Processed by backend logic(TS) and stored in PostgreSQL.
 4. **AI Processing** → User input sent to Google Gemini API, response moderated.
 5. **Response Displayed** → AI-generated response delivered via WebSocket.
@@ -436,10 +384,7 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
 
 - User **enters username and password** on the **Sign-In** Page.
 - If successful, they are redirected to the **Main Menu** page.
-  - Authentication is done via `getUserByGoogleId(googleId:int)`, using PassportJS Auth Handler and Google OAuth.
 - If they don't have an account, they can navigate to the **Sign-Up** page, where they create an account 
-  - Done via `createUser(name : string, email : string, googleId: int): User`
-
 
 **Starting/Continuing a Campaign**
 
@@ -453,30 +398,24 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
 
 - The user interacts with the game world via:
   - Stats Panel(left-side) to monitor progress (`getStatById(id : int): Stat`)
-  - AI Input Box (right-side) for in-game assistance (`getNPCsByLocation(locationId:int)NPC[]`)
+  - Options (bottom) for in-game assistance (`getNPCsByLocation(locationId:int)NPC[]`)
   - Game Display Panel where story progression unfolds (`getEventsByCampaignId(campaignId:int):Event[]`)
-- The player's actions dynamically update stats, items, or events
-
-**Inventory and Equipment**
-- User access inventory via the top-right drawer icon
-- They can:
-  - Equip/Unequip gear (`updateCharacter(id:int, name: string, description: string, isPlayerCharacter: boolean, location:Id : int): Character`)
-  - Use consumable items (`updateStat(id:int, health:int, experience: int, level: int, strength: int, dexterity: int, constitution: int, intelligence: int, wisdom: int, charisma: int, characterId: int, itemId: int): Stat`)
-  - Check all collect items (`getItemsByCampaign(campaignId: int): Item[]`)
-- Changes persist when they return to gameplay
+- The player's actions dynamically update stats or events
 
 **Checking Stats**
-- The user opens the Stats Page
-- It displays
-  - Health & Energy levels
-  - Core attributes (Dexterity, Strength, etc.)
+- The user looks at the Stats panel on the left
+- It displays:
+  - Health & Energy levels on the left side
+  - Core attributes (Dexterity, Strength, etc.) on the right side
 - If leveling up or using items, stats update dynamically through `updateStat(id:int, health:int, experience: int, level: int, strength: int, dexterity: int, constitution: int, intelligence: int, wisdom: int, charisma: int, characterId: int, itemId: int): Stat`.
 
 **Exiting & Auto-Saving**
-- The game automatically saves at intervals 
+- The game automatically saves when the user exits 
 - The user can:
-  - Access Settings to adjust preferences via gear icon
   - Quit via the menu, ensuring the last save is retained
+
+**Settings**
+- The user can change the color scheme - we will offer a light or dark mode.
 
 ### Navigation Principles
 - We will have React components that use minimal props, are well-divided by functionality, and have clear + semantic naming.
@@ -484,7 +423,7 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
 - The aesthetic style of the pages will be consistent. 
     - Tailwind CSS will help us keep palletes and icons consistient throughout the game's pages.
     - We will make components dynamic and reuseable.
-- We want a nav bar element that is consistient throughout all game pages, so navigation is intuitive.
+- We want a nav bar element that is consistient throughout all game pages so that navigation is intuitive.
 - We also are aiming for all functionality to be reachable in 3 clicks or less.
 
 ## 7. UML Diagrams
@@ -492,20 +431,14 @@ The **color palette** was carefully chosen to align with the **D&D aesthetic** w
 ![UML Diagram](./images/UML_diagram.png)
 
 ## 8. Security and Privacy
-The LastGame app prioritizes user security and fair play. The core security challenges include unauthorized access to user accounts (mitigated via Passport.js and potential OAuth integration), manipulation of game data leading to cheating, potential abuse of social features, and risks related to handling user data and game integrity. Data security measures is a core principle to LastGame to prevent breaches. These risks are addressed through a layered approach, incorporating strong authentication practices, input validation, content moderation, cheat detection mechanisms, and ongoing monitoring and logging of security events.
+The LastGame app prioritizes user security and fair play. The core security challenges include unauthorized access to user accounts (mitigated via authentication) and risks related to handling user data and game integrity. Data security is a core principle for us. These risks are addressed through a layered approach, incorporating strong authentication practices, input validation, and content moderation.
 
-### 9 Authentication and Authorization
-#### Authentication Framework
-* Library: Passport.js (session-based and JWT authentication)
+### 8.1 Authentication Framework
 
 * **Sessions**: Use sessions for core game interactions (character management, game state updates, real time interactions). Store sessions data in PostgreSQL.
 
-* **JWTs**: Use JWTs for less sensitive API endpoints or microservices communication.
-
 * Middleware Used:
     * **express-session** for session management (core game interactions).
-    * **passport.session()** for deserializing user sessions
-    * **passport.authenticate()** for protected routes
 
 * Authentication Strategy Decision:
 
@@ -515,7 +448,7 @@ The LastGame app prioritizes user security and fair play. The core security chal
 
         * Game state updates (player actions, AI decisions, world changes)
 
-        * Real-time interactions (chat, combat)
+        * Real-time interactions (chat)
 
         * Anything where immediate session invalidation is needed.
 
@@ -554,10 +487,6 @@ The LastGame app prioritizes user security and fair play. The core security chal
     * **Production**: PostgreSQL session store via connect-pg-simple
     * **Development**: In-memory session store (non-persistent)
 
-* **Session Expiry**:
-    * User sessions: 30 minutes of inactivity
-    * Admin sessions: 15 minutes of inactivity
-
 #### Role-Based Access Control (RBAC) 
 
 | Role   | Permission                                                          |
@@ -572,12 +501,10 @@ The LastGame app prioritizes user security and fair play. The core security chal
     * Successful logins
     * Failed login attempts
     * Password resets
-    * MFA events
 * Use structured logging format (JSON) for easy parsing
 * Implement alerts for suspicious activities:
     * Multiple failed login attempts
     * Unusual login patterns
-    * Repeated MFA failures
 
 #### Security Headers
 Implement security headers using helmet middleware:
@@ -586,7 +513,7 @@ Implement security headers using helmet middleware:
 * X-XSS-Protection
 * Content-Security-Policy
 
-### 9.2 Data Encryption
+### 8.2 Data Encryption
 #### Encryption at Rest
 * **Sensitive Data**: Emails, passwords, session Data
     * These types of data are considered sensitive because they can be used to indentify individuals or gain unauthorized access to user accounts. Protecting them is essential for maintaining user privacy and preventing security breaches.
@@ -599,7 +526,7 @@ Implement security headers using helmet middleware:
 
         3. **Performance**: AES-256 offers a good balance between security and performance, making it suitable for database operations.
 
-        4. **Compliance**: Many data protection regulations, such as GDPR and HIPAA, require the use of strong encryption methods like AES-256.
+        4. **Compliance**: Many data protection regulations, such as GDPR, require the use of strong encryption methods like AES-256.
 
     * **Password Hashing**: bcrypt with a salt factor of 10
         * Context:
@@ -630,7 +557,7 @@ HSTS is enabled to prevent downgrade attacks and enhance security:
 
 By implementing both TLS 1.3 and HSTS, the system ensures robust encryption in transit, protecting against various security threats and providing a secure communication channel for API interactions.
 
-### 9.3 Compliance and Privacy Policies
+### 8.3 Compliance and Privacy Policies
 #### GDPR Compliance
 ##### Data Deletion Requests
 Users can request data deletion through the /user/deleteAccount. This process adheres to GDPR requirements by:
@@ -643,6 +570,7 @@ Explicit consent is required for AI interactions involving personal data. This a
 
 #### OWASP Top 10 Mitigation
 - Pay attention to the OSWASP top 10: <https://owasp.org/www-project-top-ten/>
+
 ##### SQL Injection Prevention
 The use of Prisma ORM for database interactions provides built-in protection against SQL injection attacks by automatically sanitizing queries.
 
@@ -654,7 +582,8 @@ CSRF middleware (csurf) is applied to POST requests, protecting against Cross-Si
 
 These measures collectively address several key OWASP Top 10 security risks, enhancing the overall security posture of the application.
 
-### 9.4 Rate Limiting and API Security
+
+### 8.4 Rate Limiting and API Security
 #### Rate Limiting
 Rate limiting is implemented using the express-rate-limit middleware to protect the API from abuse and ensure fair usage.
 
@@ -690,7 +619,7 @@ Implementation example:
         };
 
 #### Logging & Monitoring
-Structured logging is implemented using winston for log management and morgan for HTTP request logging3.
+Structured logging is implemented using winston for log management and morgan for HTTP request logging.
 
 #### Alerts for Suspicious Activity
 Alerts are configured to detect:
@@ -719,9 +648,9 @@ Example logging configuration:
                 
 These measures enhance API security by preventing abuse, monitoring usage patterns, and enabling quick response to potential threats.
 
-## 11. Testing Strategy
+## 9. Testing Strategy
 ### Unit Testing
-#### Authentication Workflows (Passport.js)
+#### Authentication Workflows
 ##### Login Functionality
 
 * Test case: Successful login with valid credentials
@@ -864,10 +793,9 @@ These measures enhance API security by preventing abuse, monitoring usage patter
 * Identify untested areas or scenarios
 * Prioritize additional test cases needed
 
-## 11. Deployment Plan
+## 10. Deployment Plan
 
 We will integrate our project with [**Railway**](https://railway.com/) using **GitLab Pipelines** for a complete **CI/CD** workflow. 
-
 
 ### Code Push to Repository
 - **Trigger:** Any push to the **master** (or main) branch automatically starts our **GitLab Pipeline** (defined in `.gitlab-ci.yml`).
@@ -1020,7 +948,7 @@ deploy_job:
 - Notify the team if error rates spike, memory usage climbs, or any critical threshold is exceeded.
 
 
-## 12. Performance Considerations
+## 11. Performance Considerations
 
 ### Potential Bottlenecks
 
@@ -1038,18 +966,19 @@ deploy_job:
      - **Connection Pooling**: Ensure efficient database connections. Prisma + PostgreSQL connection pool can handle concurrency.
      - **Sharding or Partitioning** (future consideration): If data volume grows significantly, partition large tables by campaign ID or date.
 
-3. **Real-Time Updates (WebSockets)**
+3. **Server-Side Rendering / React**
+   - **CPU Usage**: If you adopt SSR for SEO or faster initial loads, rendering complex pages can spike CPU usage.
+   - **Mitigation**:
+     - **Code Splitting & Lazy Loading**: Reduce payload sizes by loading only necessary components.
+     - **Caching / Memoization**: Cache SSR results if the content doesn’t change frequently.
+
+4. **Real-Time Updates (WebSockets) (Will be used for Multiplayer)**
     - **CPU/Memory Usage**: Handling large numbers of simultaneous WebSocket connections can tax server resources (the Express server).
     - **Mitigation**:
       - **Scalable Infrastructure**: Use load-balancing across multiple Express server instances or microservices if concurrency grows.
       - **Event-Driven Architecture**: Offload heavy processing to background workers using message queues (e.g., RabbitMQ, Redis pub/sub).
       - **Session Store Efficiency**: Store session data in a robust layer (e.g., Redis) if high-frequency interactions strain the default session mechanism.
 
-4. **Server-Side Rendering / React**
-   - **CPU Usage**: If you adopt SSR for SEO or faster initial loads, rendering complex pages can spike CPU usage.
-   - **Mitigation**:
-     - **Code Splitting & Lazy Loading**: Reduce payload sizes by loading only necessary components.
-     - **Caching / Memoization**: Cache SSR results if the content doesn’t change frequently.
 
 ### Monitoring & Scaling
 
