@@ -402,3 +402,20 @@ Dice Roller Triggering:
 Character Context Passing to AI:
 
 - Resolved a bug where the character name and description were not being properly included in the prompt sent to the Gemini AI. This fix ensures the AI now receives full context, leading to more personalized and coherent story generation.
+
+## What Carter Did
+
+- Completed the [System-Level (End-to-End) Tests](#6-system-level-end-to-end-tests)
+- Fixed session storage
+
+## What Parker Did
+
+- Ensured themes and color schemes were consistent throughout the entire application.
+- Ensured WCAG accessibility standards were met for all text and UI elements.
+- Graceful error handling for API calls and user interactions.
+
+## What Dillon Did
+
+- Tested light and dark mode to make sure they were consistent throughout the application.
+- Made sure help-page endpoint worked properly.
+- Tested Quit Game endpoint
