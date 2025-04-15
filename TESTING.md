@@ -90,6 +90,7 @@ Unit tests will form the backbone of our testing strategy assuring our applicati
 **Main Area of Concern**
 
 - Our main are of concern is focusing on the gameplay to function properly as a whole.
+- 
 
 ## 5. Code Coverage
 
@@ -304,6 +305,11 @@ Based on our testing insights, we implemented several important fixes:
 - Replaced basic browser alerts with styled, theme-aware error messages for login failures
 - Added shake animations to draw attention to error states, improving user experience
 - Implemented proper error state management with automatic clearing on retry
+
+### **Dice Roll Modifier Display**
+- **Issue**: The dice roll result text and the actual modifier used in calculations could mismatch. Previously, the result message fell back to `diceRollResult.modifier || 0`, while the real math used `currentModifier`. This caused confusion for players trying to understand how the final roll total was computed.
+- **Fix**: We replaced references to `(diceRollResult.modifier || 0)` with the correct `currentModifier`, ensuring the displayed roll total and the computed total both match. Now, the user can clearly see `diceRollResult.value + currentModifier` in the game log/message.
+- **Result**: Players now see consistent, accurate totals on every dice roll, preventing confusion and maintaining transparency in gameplay outcomes.
 
 ## Improved Test Resilience
 
