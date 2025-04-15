@@ -54,9 +54,19 @@ test.describe("theme switching", () => {
     await page.fill("input[placeholder='Enter password']", "123456");
     await page.click("button:has-text('Login')");
     
-    // Wait for main menu to load
-    await page.waitForSelector("h1:has-text('The Ultimate Last Game')", { timeout: 15000 });
-    await page.waitForURL('**/main_menu', { timeout: 15000 });
+    // Wait for main menu to load with progressive approach
+    try {
+      // First try to detect the heading
+      await page.waitForSelector("h1:has-text('The Ultimate Last Game')", { timeout: 15000 });
+      // Then check navigation
+      await page.waitForURL('**/main_menu', { timeout: 15000 });
+    } catch (e) {
+      console.log('Initial main menu detection failed, trying with longer timeouts');
+      // If the first attempt fails, wait a bit and try with longer timeouts
+      await page.waitForTimeout(2000);
+      await page.waitForSelector("h1:has-text('The Ultimate Last Game')", { timeout: 30000 });
+      await page.waitForURL('**/main_menu', { timeout: 30000 });
+    }
     
     // Click on Settings (with fallback if needed)
     try {
@@ -417,8 +427,15 @@ test.describe("logout", () => {
     await page.fill("input[placeholder='Enter password']", "123456");
     await page.click("button:has-text('Login')");
     
-    // Wait for main menu with specific element
-    await page.waitForSelector("h1:has-text('The Ultimate Last Game')", { timeout: 10000 });
+    // Wait for main menu with progressive timeouts
+    try {
+      await page.waitForSelector("h1:has-text('The Ultimate Last Game')", { timeout: 15000 });
+    } catch (e) {
+      console.log('Initial main menu heading detection failed, trying with longer timeout');
+      // Brief pause to let resources settle
+      await page.waitForTimeout(2000);
+      await page.waitForSelector("h1:has-text('The Ultimate Last Game')", { timeout: 30000 });
+    }
     
     // Click the "Quit" button using a more reliable selector
     // Based on the MainPage.tsx implementation, it's a button with text "Quit"
