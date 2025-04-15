@@ -336,8 +336,17 @@ Based on our testing insights, we implemented several important fixes:
 ### Sub-Case 2.1: Create new Campaign
 
 - Logged into the application successfully.
+
+![Login Screen](./screenshots/login.png)
+
 - Navigated to /create_campaign via the New Game button on the /main_menu.
+
 - Filled out all required fields in the campaign creation form (e.g., campaign name, description, etc.).
+
+![Create Campaign Screen](./screenshots/campaign.png)
+
+![Create Character Screen](./screenshots/character.png)
+
 - Submitted the form.
 - Verified that:
   - A new campaign was created and stored in the database.
@@ -349,6 +358,8 @@ Based on our testing insights, we implemented several important fixes:
 - Logged in and navigated to /campaign_list.
 - Confirmed that all previously created campaigns (including the newly created one) were visible.
 - Verified that relevant campaign details (e.g., title, creation date, etc.) were displayed correctly.
+
+![Load Game Screen](./screenshots/loadGame.png)
 
 ### Sub-Case 2.3: Load Existing Campaign
 
@@ -369,6 +380,8 @@ Based on our testing insights, we implemented several important fixes:
   - The server called the Gemini AI (loadMainGame logic) to generate the initial scene.
   - The initial story context was displayed with a clear narrative and multiple player choices (four options).
   - The generated event was successfully stored in the database.
+
+![Gameplay](./screenshots/gameplay.png)
 
 ### Sub-Case 3.2: Player Turn (Making a Choice)
 
@@ -391,6 +404,10 @@ Based on our testing insights, we implemented several important fixes:
   - The game resumed from the most recent saved state.
   - The story context and options from the last played turn were loaded correctly.
   - Gameplay continued seamlessly from where it left off.
+
+![Skill Check](./screenshots/roll.png)
+
+![Level Up](./screenshots/levelUp.png)
 
 ### Additional Validations
 
