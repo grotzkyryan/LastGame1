@@ -161,6 +161,21 @@ Currently the only setting available is Light/Dark mode. Click on which you pref
 
 ### Help
 
+
+This section functions as a **mini version of the full user manual**, designed specifically for end-user needs. Here you can quickly reference common issues and troubleshooting steps.
+
+#### Help Page Images
+
+Below are the images included in the Help section:
+
+- ![Help Page 1](./screenshots/helppage1.png)
+- ![Help Page 2](./screenshots/helppage2.png)
+- ![Help Page 3](./screenshots/helppage3.png)
+- ![Help Page 4](./screenshots/helppage4.png)
+- ![Help Page 5](./screenshots/helppage5.png)
+- ![Help Page 6](./screenshots/helppage6.png)
+
+
 ### Quit
 
 This button will sign you out and bring you back to the login screen.
