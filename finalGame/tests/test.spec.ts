@@ -6,6 +6,9 @@ test.describe("auth", () => {
   });
 
   test("register", async ({ page }) => {
+    await expect(
+      page.getByRole("heading", { name: "The Ultimate Last Game" })
+    ).toBeVisible();
     await page
       .getByRole("link", { name: "Don't have an account? Create" })
       .click();
@@ -20,22 +23,21 @@ test.describe("auth", () => {
       .getByRole("textbox", { name: "Confirm Password" })
       .fill("123456");
     await page.getByRole("button", { name: "Create Account" }).click();
-    await expect(
-      page.getByRole("heading", { name: "The Ultimate Last Game" })
-    ).toBeVisible();
   });
 
   test("login", async ({ page }) => {
+    await expect(
+      page.getByRole("heading", { name: "The Ultimate Last Game" })
+    ).toBeVisible();
     await page
       .getByRole("textbox", { name: "Enter username" })
       .fill("endtoendtest");
     await page.getByRole("textbox", { name: "Enter password" }).fill("123456");
     await page.getByRole("button", { name: "Login" }).click();
-    await expect(
-      page.getByRole("heading", { name: "The Ultimate Last Game" })
-    ).toBeVisible();
   });
 });
+
+
 
 test.describe("game menu", () => {
   // login
@@ -46,6 +48,34 @@ test.describe("game menu", () => {
       .fill("endtoendtest");
     await page.getByRole("textbox", { name: "Enter password" }).fill("123456");
     await page.getByRole("button", { name: "Login" }).click();
+
+    await page.waitForURL('**/main_menu', { timeout: 10000 });
+  });
+
+  test("light mode", async ({ page }) => {
+    await page.getByRole("link", { name: "Settings" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Settings" })
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Light" }).click();
+  });
+  
+  test("dark mode", async ({ page }) => {
+    await page.getByRole("link", { name: "Settings" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Settings" })
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Dark" }).click();
+  });
+  
+  test("help page", async ({ page }) => {
+    await page.getByRole("link", { name: "Help" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Game Help & Support" })
+    ).toBeVisible();
+    await expect(
+      page.getByText(/Welcome to the help section!/i)
+    ).toBeVisible();
   });
 
   test("create and load game", async ({ page }) => {
@@ -74,23 +104,9 @@ test.describe("game menu", () => {
     await expect(page.getByText(/john/i)).toBeVisible({ timeout: 10000 });
   });
 
-  test("light mode", async ({ page }) => {
-    await page.getByRole("link", { name: "Settings" }).click();
-    await expect(
-      page.getByRole("heading", { name: "Settings" })
-    ).toBeVisible();
-    await page.getByRole("button", { name: "Light" }).click();
-  });
-
-  test("dark mode", async ({ page }) => {
-    await page.getByRole("link", { name: "Settings" }).click();
-    await expect(
-      page.getByRole("heading", { name: "Settings" })
-    ).toBeVisible();
-    await page.getByRole("button", { name: "Dark" }).click();
-  });
-
   test("load game page", async ({ page }) => {
+    // await page.goto("/main_menu");
+    // await page.waitForLoadState('networkidle', { timeout: 10000 });
     await page.getByRole("link", { name: "Load Game" }).click();
     
     // Wait for navigation to campaign list page
@@ -236,5 +252,44 @@ test.describe("play game", () => {
     await expect(
       page.getByRole("heading", { name: "My Campaigns" })
     ).toBeVisible({ timeout: 10000 });
+
+    await page.goto("/main_menu");
+    await page.waitForURL('**/main_menu', { timeout: 10000 });
   });
 });
+
+test.describe("logout", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle", { timeout: 10000 });
+
+    // Login
+    await page
+      .getByRole("textbox", { name: "Enter username" })
+      .fill("endtoendtest");
+    await page.getByRole("textbox", { name: "Enter password" }).fill("123456");
+    await page.getByRole("button", { name: "Login" }).click();
+
+    // Wait for main menu
+    await page.waitForURL("**/main_menu", { timeout: 10000 });
+  });
+
+  test("quit game", async ({ page }) => {
+    // Click the "Quit" button
+    await page.getByRole("button", { name: "Quit" }).click();
+
+    // Wait for the notification to appear
+    await expect(
+      page.locator("text=Successfully logged out!")
+    ).toBeVisible({ timeout: 3000 });
+
+    // Wait for navigation to the login page
+    await page.waitForURL("**/", { timeout: 5000 });
+
+    // Verify that the login page is displayed
+    await expect(
+      page.getByRole("heading", { name: "The Ultimate Last Game" })
+    ).toBeVisible();
+  });
+});
+
