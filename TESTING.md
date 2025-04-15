@@ -427,7 +427,7 @@ Dice Roller Triggering:
 ## What Carter Did
 
 - Completed the [System-Level (End-to-End) Tests](#6-system-level-end-to-end-tests)
-  - To run these tests yourself, go to `project/finalGame` and run the command `$ npm run tests`
+  - To run these tests yourself, go to `project/finalGame` and run the command `$ npm run test`
 - Fixed session storage
 
 ## What Parker Did
