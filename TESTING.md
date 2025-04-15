@@ -1,7 +1,7 @@
 # Project Testing Documentation
 
 This document outlines the testing approach for the finalGame project.
-![Click this](#login-system-validation) to see what tests we were able to complete!
+[Click this](#login-system-validation) to see what tests we were able to complete!
 
 ## 1. Unit Tests Overview
 
