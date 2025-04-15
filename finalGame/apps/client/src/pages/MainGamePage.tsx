@@ -1,172 +1,155 @@
-"use client";
+"use client"
 
-import { useState, useRef, useEffect } from "react";
-import { useTRPC } from "../utils/trpc";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { useTheme } from "../ThemeContext";
-import { useLocation, useNavigate } from "react-router-dom";
-import parchment from "../assets/parchment.jpg";
-import {
-  DiceRollDisplay,
-  getRollContext,
-  isDiceRollNeeded,
-  type DiceRollResult,
-} from "../utils/DiceRoller";
-import StatsMenu from "../components/StatsMenu";
-import { DiceIcon } from "../components/DiceIcon";
+import { useState, useRef, useEffect } from "react"
+import { useTRPC } from "../utils/trpc"
+import { useMutation, useQuery } from "@tanstack/react-query"
+import { useTheme } from "../ThemeContext"
+import { useLocation, useNavigate } from "react-router-dom"
+import parchment from "../assets/parchment.jpg"
+import { DiceRollDisplay, getRollContext, type DiceRollResult } from "../utils/DiceRoller"
+import StatsMenu from "../components/StatsMenu"
+import { DiceIcon } from "../components/DiceIcon"
 interface ChatMessage {
-  id: number;
-  sender: "user" | "ai";
-  text: string;
+  id: number
+  sender: "user" | "ai"
+  text: string
 }
 
 interface GameOption {
-  id: string;
-  text: string;
+  id: string
+  text: string
 }
 
 interface LocationState {
-  campaignId: string;
-  character: string;
-  setting: string;
+  campaignId: string
+  character: string
+  setting: string
   characterModel?: {
-    name: string;
-    description: string;
-    id: number;
+    name: string
+    description: string
+    id: number
     stats?: {
-      xp: number;
+      xp: number
       // level is computed from xp (each 100 xp is a new level)
-      Strength: number;
-      Dexterity: number;
-      Constitution: number;
-      Intelligence: number;
-      Wisdom: number;
-      Charisma: number;
-    };
-  };
+      Strength: number
+      Dexterity: number
+      Constitution: number
+      Intelligence: number
+      Wisdom: number
+      Charisma: number
+    }
+  }
 }
 
 // Define a type for the stats data returned from the server
 type CharacterStats = {
-  xp: number;
-  Strength: number;
-  Dexterity: number;
-  Constitution: number;
-  Intelligence: number;
-  Wisdom: number;
-  Charisma: number;
-  [key: string]: number; // Index signature for dynamic stat access
+  xp: number
+  Strength: number
+  Dexterity: number
+  Constitution: number
+  Intelligence: number
+  Wisdom: number
+  Charisma: number
+  [key: string]: number // Index signature for dynamic stat access
 }
 
 export default function MainGamePage() {
-  const { theme } = useTheme();
-  const trpc = useTRPC();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const campaignData = location.state as LocationState;
+  const { theme } = useTheme()
+  const trpc = useTRPC()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const campaignData = location.state as LocationState
 
   // Chat and game state
-  const [inputValue, setInputValue] = useState("");
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
-  const [gameContext, setGameContext] = useState("");
-  const [gameOptions, setGameOptions] = useState<GameOption[]>([]);
-  const [diceRollResult, setDiceRollResult] = useState<
-    DiceRollResult | undefined
-  >(undefined);
-  const [showDiceRoller, setShowDiceRoller] = useState(false);
-  const nextId = useRef(0);
-  const chatRef = useRef<HTMLDivElement>(null);
-  const [isAtBottom, setIsAtBottom] = useState(true);
-  const [currentOption, setCurrentOption] = useState<GameOption | null>(null);
-  const [currentModifier, setCurrentModifier] = useState(0);
-  const [showStatsUpgradePopup, setShowStatsUpgradePopup] = useState(false);
+  const [inputValue, setInputValue] = useState("")
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([])
+  const [gameContext, setGameContext] = useState("")
+  const [gameOptions, setGameOptions] = useState<GameOption[]>([])
+  const [diceRollResult, setDiceRollResult] = useState<DiceRollResult | undefined>(undefined)
+  const [showDiceRoller, setShowDiceRoller] = useState(false)
+  const nextId = useRef(0)
+  const chatRef = useRef<HTMLDivElement>(null)
+  const [isAtBottom, setIsAtBottom] = useState(true)
+  const [currentOption, setCurrentOption] = useState<GameOption | null>(null)
+  const [currentModifier, setCurrentModifier] = useState(0)
+  const [showStatsUpgradePopup, setShowStatsUpgradePopup] = useState(false)
 
   // Local XP state for optimistic updates—this will be our single source for XP.
-  const [localXp, setLocalXp] = useState(0);
+  const [localXp, setLocalXp] = useState(0)
   // Track the last level at which we showed the upgrade popup
-  const [lastPopupLevel, setLastPopupLevel] = useState(1);
+  const [lastPopupLevel, setLastPopupLevel] = useState(1)
   // Counter to trigger stats refresh
-  const [statsRefreshCounter, setStatsRefreshCounter] = useState(0);
-  
+  const [statsRefreshCounter, setStatsRefreshCounter] = useState(0)
+
   // TRPC mutations and queries
-  const mutation = useMutation(trpc.generateResponse.mutationOptions());
+  const mutation = useMutation(trpc.generateResponse.mutationOptions())
   const statsQuery = useQuery(
     trpc.getStats.queryOptions({
       characterId: Number(campaignData.characterModel?.id),
-    })
-  );
-  const updateXP = useMutation(trpc.updateXP.mutationOptions());
-  const updateStats = useMutation(trpc.updateStats.mutationOptions());
+    }),
+  )
+  const updateXP = useMutation(trpc.updateXP.mutationOptions())
+  const updateStats = useMutation(trpc.updateStats.mutationOptions())
 
   // (Optional) Log backend stats for debugging.
   useEffect(() => {
     if (statsQuery.data) {
-      console.log("Backend stats:", statsQuery.data);
+      console.log("Backend stats:", statsQuery.data)
       // Uncomment the following line to sync local XP on first load.
       // const stats = statsQuery.data as unknown as CharacterStats;
       // setLocalXp(stats.xp);
     }
-  }, [statsQuery.data]);
+  }, [statsQuery.data])
 
   function extractJsonFromResponse(response: string): string {
-    const regex = /```json\s*([\s\S]*?)\s*```/;
-    const match = regex.exec(response);
-    return match ? match[1] : response;
+    const regex = /```json\s*([\s\S]*?)\s*```/
+    const match = regex.exec(response)
+    return match ? match[1] : response
   }
 
   const handleResponse = (response: string, placeholderId: number) => {
-    const cleanResponse = extractJsonFromResponse(response);
-    console.log("Cleaned JSON response:", cleanResponse);
+    const cleanResponse = extractJsonFromResponse(response)
+    console.log("Cleaned JSON response:", cleanResponse)
     try {
-      const parsed = JSON.parse(cleanResponse);
+      const parsed = JSON.parse(cleanResponse)
       if (parsed.context && parsed.options) {
-        setGameContext(parsed.context);
-        setGameOptions(parsed.options);
+        setGameContext(parsed.context)
+        setGameOptions(parsed.options)
         setChatMessages((prev) =>
-          prev.map((msg) =>
-            msg.id === placeholderId ? { ...msg, text: parsed.context } : msg
-          )
-        );
+          prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: parsed.context } : msg)),
+        )
       } else {
-        setChatMessages((prev) =>
-          prev.map((msg) =>
-            msg.id === placeholderId ? { ...msg, text: cleanResponse } : msg
-          )
-        );
+        setChatMessages((prev) => prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: cleanResponse } : msg)))
       }
     } catch (e) {
-      console.error("Error parsing response JSON:", e);
-      setChatMessages((prev) =>
-        prev.map((msg) =>
-          msg.id === placeholderId ? { ...msg, text: cleanResponse } : msg
-        )
-      );
+      console.error("Error parsing response JSON:", e)
+      setChatMessages((prev) => prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: cleanResponse } : msg)))
     }
-  };
+  }
 
   // Use the original query setup but with proper type annotation
   const { data: gameData } = useQuery(
     trpc.loadMainGame.queryOptions({
       campaignId: Number(campaignData.campaignId),
-    })
-  ) as { data: { events: { description: string }[] } };
+    }),
+  ) as { data: { events: { description: string }[] } }
 
   useEffect(() => {
     if (campaignData && gameData && gameData.events && gameData.events.length > 0) {
-      const savedSummary = gameData.events[gameData.events.length - 1].description;
-      const optionsPrompt = `You are a Dungeon Master. Given the following campaign summary: "${savedSummary}", please output ONLY a valid JSON object with exactly two keys: "context" and "options". The "context" key must be exactly the provided campaign summary, and the "options" key should be an array of exactly four objects. Each object must have an "id" and a "text" property. Do not modify the context.`;
-      const placeholderId = nextId.current++;
+      const savedSummary = gameData.events[gameData.events.length - 1].description
+      const optionsPrompt = `You are a Dungeon Master. Given the following campaign summary: "${savedSummary}", please output ONLY a valid JSON object with exactly two keys: "context" and "options". The "context" key must be exactly the provided campaign summary, and the "options" key should be an array of exactly four objects. Each object must have an "id" and a "text" property. Do not modify the context.`
+      const placeholderId = nextId.current++
       const placeholderMessage: ChatMessage = {
         id: placeholderId,
         sender: "ai",
         text: "Loading campaign...",
-      };
-      setChatMessages([placeholderMessage]);
+      }
+      setChatMessages([placeholderMessage])
       mutation.mutate(
         { prompt: optionsPrompt },
         {
           onSuccess: (response) => {
-            handleResponse(response, placeholderId);
+            handleResponse(response, placeholderId)
           },
           onError: (error) => {
             setChatMessages([
@@ -175,85 +158,81 @@ export default function MainGamePage() {
                 sender: "ai",
                 text: "Error: Failed to generate options. Please try again.",
               },
-            ]);
+            ])
           },
-        }
-      );
+        },
+      )
     }
-  }, [campaignData, gameData]);
+  }, [campaignData, gameData])
 
   // Use the original mutation pattern with proper type annotation
   const saveMutation = useMutation(
     trpc.saveGame.mutationOptions({
       onSuccess: () => {
-        navigate("/campaign_list");
+        navigate("/campaign_list")
       },
       onError: (error) => {
-        console.error("Error saving game:", error);
+        console.error("Error saving game:", error)
       },
-    })
-  );
+    }),
+  )
 
   useEffect(() => {
     if (isAtBottom && chatRef.current) {
       chatRef.current.scrollTo({
         top: chatRef.current.scrollHeight,
         behavior: "smooth",
-      });
+      })
     }
-  }, [chatMessages, isAtBottom]);
+  }, [chatMessages, isAtBottom])
 
   const handleSend = () => {
-    if (inputValue.trim() === "") return;
+    if (inputValue.trim() === "") return
     const userMessage: ChatMessage = {
       id: nextId.current++,
       sender: "user",
       text: inputValue,
-    };
-    setChatMessages((prev) => [...prev, userMessage]);
-    const placeholderId = nextId.current++;
+    }
+    setChatMessages((prev) => [...prev, userMessage])
+    const placeholderId = nextId.current++
     const placeholderMessage: ChatMessage = {
       id: placeholderId,
       sender: "ai",
       text: "Dungeon Master is typing...",
-    };
-    setChatMessages((prev) => [...prev, placeholderMessage]);
+    }
+    setChatMessages((prev) => [...prev, placeholderMessage])
     mutation.mutate(
       { prompt: inputValue },
       {
         onSuccess: (data) => {
-          handleResponse(data, placeholderId);
+          handleResponse(data, placeholderId)
         },
         onError: (error) => {
-          console.error("Error:", error);
+          console.error("Error:", error)
           setChatMessages((prev) =>
-            prev.map((msg) =>
-              msg.id === placeholderId
-                ? { ...msg, text: "Error retrieving response" }
-                : msg
-            )
-          );
+            prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: "Error retrieving response" } : msg)),
+          )
         },
-      }
-    );
-    setInputValue("");
-  };
+      },
+    )
+    setInputValue("")
+  }
 
   function calculateAbilityModifier(score: number): number {
-    return Math.floor(score / 2) - 5;
+    return Math.floor(score / 2) - 5
   }
 
   function rollDice(numDice: number, sides: number): number {
-    return Math.floor(Math.random() * sides) + 1;
+    return Math.floor(Math.random() * sides) + 1
   }
 
   // --- XP update function using localXp with debug logging
   const handleXpUpdate = (optionText: string, totalRoll: number) => {
-    const xpMatch = optionText.match(/(\d+)\s*XP/);
-    if (!xpMatch) return 0;
-    let rewardXp = Number(xpMatch[1]);
-    const difficultyMatch = optionText.match(/DC\s*(\d+)/);
-    const difficulty = difficultyMatch ? Number(difficultyMatch[1]) : 0;
+    const xpMatch = optionText.match(/(\d+)\s*XP/)
+    if (!xpMatch) return 0
+    let rewardXp = Number(xpMatch[1])
+    const difficultyMatch = optionText.match(/DC\s*(\d+)/)
+    const difficulty = difficultyMatch ? Number(difficultyMatch[1]) : 0
 
     console.log(
       "Before update: localXp =",
@@ -263,29 +242,29 @@ export default function MainGamePage() {
       "Total Roll =",
       totalRoll,
       "Difficulty =",
-      difficulty
-    );
+      difficulty,
+    )
 
     if (totalRoll >= difficulty) {
-      console.log("Dice roll success: Reward XP =", rewardXp);
+      console.log("Dice roll success: Reward XP =", rewardXp)
     } else {
-      rewardXp = rewardXp / 2;
-      console.log("Dice roll failure: Reward XP =", rewardXp);
+      rewardXp = rewardXp / 2
+      console.log("Dice roll failure: Reward XP =", rewardXp)
     }
-    const newXp = localXp + rewardXp;
-    console.log("New XP computed (localXp + rewardXp):", localXp, "+", rewardXp, "=", newXp);
-    
+    const newXp = localXp + rewardXp
+    console.log("New XP computed (localXp + rewardXp):", localXp, "+", rewardXp, "=", newXp)
+
     // Create an XP gain animation
-    const xpGainElement = document.createElement('div');
-    xpGainElement.textContent = `+${Math.round(rewardXp)} XP`;
-    xpGainElement.className = 'absolute top-24 right-8 text-yellow-300 font-bold text-2xl';
-    xpGainElement.style.animation = 'float-up 2s ease-out forwards';
-    xpGainElement.style.zIndex = '100';
-    
+    const xpGainElement = document.createElement("div")
+    xpGainElement.textContent = `+${Math.round(rewardXp)} XP`
+    xpGainElement.className = "absolute top-24 right-8 text-yellow-300 font-bold text-2xl"
+    xpGainElement.style.animation = "float-up 2s ease-out forwards"
+    xpGainElement.style.zIndex = "100"
+
     // Add keyframes animation if not already in the document
-    if (!document.getElementById('xp-animation-style')) {
-      const styleElement = document.createElement('style');
-      styleElement.id = 'xp-animation-style';
+    if (!document.getElementById("xp-animation-style")) {
+      const styleElement = document.createElement("style")
+      styleElement.id = "xp-animation-style"
       styleElement.textContent = `
         @keyframes float-up {
           0% { opacity: 0; transform: translateY(20px); }
@@ -293,31 +272,31 @@ export default function MainGamePage() {
           80% { opacity: 1; }
           100% { opacity: 0; transform: translateY(-40px); }
         }
-      `;
-      document.head.appendChild(styleElement);
+      `
+      document.head.appendChild(styleElement)
     }
-    
-    const statsColumn = document.querySelector('.stats-column');
+
+    const statsColumn = document.querySelector(".stats-column")
     if (statsColumn) {
-      statsColumn.appendChild(xpGainElement);
+      statsColumn.appendChild(xpGainElement)
       setTimeout(() => {
         if (statsColumn.contains(xpGainElement)) {
-          statsColumn.removeChild(xpGainElement);
+          statsColumn.removeChild(xpGainElement)
         }
-      }, 2000);
+      }, 2000)
     }
-    
-    setLocalXp(newXp); // optimistic update
+
+    setLocalXp(newXp) // optimistic update
     updateXP
       .mutateAsync({
         characterId: Number(campaignData.characterModel?.id),
         xp: rewardXp,
       })
       .then(() => {
-        console.log("XP mutation completed.");
-      });
-    return rewardXp;
-  };
+        console.log("XP mutation completed.")
+      })
+    return rewardXp
+  }
 
   const handleRollComplete = (result: DiceRollResult) => {
     // Create a new object that extends DiceRollResult with our additional properties
@@ -327,13 +306,13 @@ export default function MainGamePage() {
       // We'll handle this with type assertion
       totalValue: result.value + currentModifier,
       modifier: currentModifier,
-    } as DiceRollResult & { totalValue: number; modifier: number });
-    console.log("Dice roll completed:", result, "with modifier:", currentModifier);
-  };
+    } as DiceRollResult & { totalValue: number; modifier: number })
+    console.log("Dice roll completed:", result, "with modifier:", currentModifier)
+  }
 
   const handleOptionSelect = (option: GameOption) => {
-    const stats = campaignData?.characterModel?.stats;
-    let modifier = 0;
+    const stats = campaignData?.characterModel?.stats
+    let modifier = 0
     if (
       stats &&
       (option.text.includes("Charisma") ||
@@ -343,11 +322,11 @@ export default function MainGamePage() {
         option.text.includes("Diplomacy") ||
         option.text.includes("Performance"))
     ) {
-      modifier = calculateAbilityModifier(stats.Charisma);
-      setCurrentOption(option);
-      setCurrentModifier(modifier);
-      setShowDiceRoller(true);
-      return;
+      modifier = calculateAbilityModifier(stats.Charisma)
+      setCurrentOption(option)
+      setCurrentModifier(modifier)
+      setShowDiceRoller(true)
+      return
     } else if (
       stats &&
       (option.text.includes("Dexterity") ||
@@ -355,11 +334,11 @@ export default function MainGamePage() {
         option.text.includes("Acrobatics") ||
         option.text.includes("Sleight of Hand"))
     ) {
-      modifier = calculateAbilityModifier(stats.Dexterity);
-      setCurrentOption(option);
-      setCurrentModifier(modifier);
-      setShowDiceRoller(true);
-      return;
+      modifier = calculateAbilityModifier(stats.Dexterity)
+      setCurrentOption(option)
+      setCurrentModifier(modifier)
+      setShowDiceRoller(true)
+      return
     } else if (
       stats &&
       (option.text.includes("Strength") ||
@@ -370,11 +349,11 @@ export default function MainGamePage() {
         option.text.includes("Attack Roll") ||
         option.text.includes("Grapple"))
     ) {
-      modifier = calculateAbilityModifier(stats.Strength);
-      setCurrentOption(option);
-      setCurrentModifier(modifier);
-      setShowDiceRoller(true);
-      return;
+      modifier = calculateAbilityModifier(stats.Strength)
+      setCurrentOption(option)
+      setCurrentModifier(modifier)
+      setShowDiceRoller(true)
+      return
     } else if (
       stats &&
       (option.text.includes("History") ||
@@ -385,11 +364,11 @@ export default function MainGamePage() {
         option.text.includes("Religion") ||
         option.text.includes("Intelligence"))
     ) {
-      modifier = calculateAbilityModifier(stats.Intelligence);
-      setCurrentOption(option);
-      setCurrentModifier(modifier);
-      setShowDiceRoller(true);
-      return;
+      modifier = calculateAbilityModifier(stats.Intelligence)
+      setCurrentOption(option)
+      setCurrentModifier(modifier)
+      setShowDiceRoller(true)
+      return
     } else if (
       stats &&
       (option.text.includes("Wisdom") ||
@@ -399,61 +378,57 @@ export default function MainGamePage() {
         option.text.includes("Insight") ||
         option.text.includes("Medicine"))
     ) {
-      modifier = calculateAbilityModifier(stats.Wisdom);
-      setCurrentOption(option);
-      setCurrentModifier(modifier);
-      setShowDiceRoller(true);
-      return;
+      modifier = calculateAbilityModifier(stats.Wisdom)
+      setCurrentOption(option)
+      setCurrentModifier(modifier)
+      setShowDiceRoller(true)
+      return
     } else if (stats && option.text.includes("Constitution")) {
-      modifier = calculateAbilityModifier(stats.Constitution);
-      setCurrentOption(option);
-      setCurrentModifier(modifier);
-      setShowDiceRoller(true);
-      return;
+      modifier = calculateAbilityModifier(stats.Constitution)
+      setCurrentOption(option)
+      setCurrentModifier(modifier)
+      setShowDiceRoller(true)
+      return
     }
-    
-    const newPrompt = `Context: ${gameContext}\nSelected Option: ${option.text}\n`;
+
+    const newPrompt = `Context: ${gameContext}\nSelected Option: ${option.text}\n`
     const userDecisionMessage: ChatMessage = {
       id: nextId.current++,
       sender: "user",
       text: `I choose: ${option.text}\n`,
-    };
-    setChatMessages((prev) => [...prev, userDecisionMessage]);
-    setGameOptions([]);
-    const placeholderId = nextId.current++;
+    }
+    setChatMessages((prev) => [...prev, userDecisionMessage])
+    setGameOptions([])
+    const placeholderId = nextId.current++
     const placeholderMessage: ChatMessage = {
       id: placeholderId,
       sender: "ai",
       text: "Dungeon Master is typing...",
-    };
-    setChatMessages((prev) => [...prev, placeholderMessage]);
+    }
+    setChatMessages((prev) => [...prev, placeholderMessage])
     mutation.mutate(
       { prompt: newPrompt },
       {
         onSuccess: (data) => {
-          handleResponse(data, placeholderId);
+          handleResponse(data, placeholderId)
         },
         onError: (error) => {
-          console.error("Error:", error);
+          console.error("Error:", error)
           setChatMessages((prev) =>
-            prev.map((msg) =>
-              msg.id === placeholderId
-                ? { ...msg, text: "Error retrieving response" }
-                : msg
-            )
-          );
+            prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: "Error retrieving response" } : msg)),
+          )
         },
-      }
-    );
-  };
+      },
+    )
+  }
 
   const handleDiceRollResult = () => {
-    if (!diceRollResult || !currentOption) return;
-    const totalValue = diceRollResult.value + (diceRollResult.modifier || 0);
-    let xpAwardedText = "";
+    if (!diceRollResult || !currentOption) return
+    const totalValue = diceRollResult.value + currentModifier
+    let xpAwardedText = ""
     if (currentOption.text.includes("XP")) {
-      const reward = handleXpUpdate(currentOption.text, totalValue);
-      xpAwardedText = `\nEarned ${reward} XP`;
+      const reward = handleXpUpdate(currentOption.text, totalValue)
+      xpAwardedText = `\nEarned ${reward} XP`
     }
     const newPrompt = `Context: ${gameContext}\nSelected Option: ${
       currentOption.text
@@ -461,98 +436,92 @@ export default function MainGamePage() {
       diceRollResult.modifier || 0
     } = ${totalValue} (${diceRollResult.success ? "Success" : "Failure"}${
       diceRollResult.critical ? ", Critical" : ""
-    })\nWhat happens next?`;
+    })\nWhat happens next?`
     const userDecisionMessage: ChatMessage = {
       id: nextId.current++,
       sender: "user",
       text: `I choose: ${currentOption.text}\n(Dice Roll: ${
         diceRollResult.value
-      } + ${diceRollResult.modifier || 0} = ${totalValue})\n${
+      } + ${currentModifier} = ${totalValue})\n${
         diceRollResult.success ? "Success!" : "Failure"
       } ${diceRollResult.critical ? "(Critical!)" : ""}${xpAwardedText}`,
-    };
-    setChatMessages((prev) => [...prev, userDecisionMessage]);
-    setGameOptions([]);
-    setShowDiceRoller(false);
-    setDiceRollResult(undefined);
-    setCurrentOption(null);
-    setCurrentModifier(0);
+    }
+    setChatMessages((prev) => [...prev, userDecisionMessage])
+    setGameOptions([])
+    setShowDiceRoller(false)
+    setDiceRollResult(undefined)
+    setCurrentOption(null)
+    setCurrentModifier(0)
 
-    const placeholderId = nextId.current++;
+    const placeholderId = nextId.current++
     const placeholderMessage: ChatMessage = {
       id: placeholderId,
       sender: "ai",
       text: "Dungeon Master is typing...",
-    };
-    setChatMessages((prev) => [...prev, placeholderMessage]);
+    }
+    setChatMessages((prev) => [...prev, placeholderMessage])
 
     mutation.mutate(
       { prompt: newPrompt },
       {
         onSuccess: (data) => {
-          handleResponse(data, placeholderId);
+          handleResponse(data, placeholderId)
         },
         onError: (error) => {
-          console.error("Error:", error);
+          console.error("Error:", error)
           setChatMessages((prev) =>
-            prev.map((msg) =>
-              msg.id === placeholderId
-                ? { ...msg, text: "Error retrieving response" }
-                : msg
-            )
-          );
+            prev.map((msg) => (msg.id === placeholderId ? { ...msg, text: "Error retrieving response" } : msg)),
+          )
         },
-      }
-    );
-  };
+      },
+    )
+  }
 
   useEffect(() => {
     if (diceRollResult) {
-      handleDiceRollResult();
+      handleDiceRollResult()
     }
-  }, [diceRollResult]);
+  }, [diceRollResult])
 
   // Check for level-up using localXp exclusively.
   useEffect(() => {
-    const computedLevel = Math.floor(localXp / 100) + 1;
+    const computedLevel = Math.floor(localXp / 100) + 1
     console.log(
       "Checking level up: localXp =",
       localXp,
       "Computed Level =",
       computedLevel,
       "Last Popup Level =",
-      lastPopupLevel
-    );
+      lastPopupLevel,
+    )
     if (computedLevel > lastPopupLevel) {
       // Add a level-up animation effect before showing the popup
-      const levelElement = document.querySelector('.level-flash');
+      const levelElement = document.querySelector(".level-flash")
       if (levelElement) {
-        levelElement.classList.add('animate-pulse', 'text-yellow-300', 'scale-150');
+        levelElement.classList.add("animate-pulse", "text-yellow-300", "scale-150")
         // Play a sound effect if available
         // const levelUpSound = new Audio('/level-up-sound.mp3');
         // levelUpSound.play().catch(e => console.log('Error playing sound:', e));
-        
+
         setTimeout(() => {
-          levelElement.classList.remove('animate-pulse', 'text-yellow-300', 'scale-150');
-          setShowStatsUpgradePopup(true);
-        }, 1500);
+          levelElement.classList.remove("animate-pulse", "text-yellow-300", "scale-150")
+          setShowStatsUpgradePopup(true)
+        }, 1500)
       } else {
-        setShowStatsUpgradePopup(true);
+        setShowStatsUpgradePopup(true)
       }
     }
-  }, [localXp, lastPopupLevel]);
+  }, [localXp, lastPopupLevel])
 
   // Use localXp for level calculation in stat upgrades.
   const handleStatUpgrade = (statName: keyof CharacterStats) => {
-    if (!statsQuery.data) return;
+    if (!statsQuery.data) return
     // We need to cast statsQuery.data to our CharacterStats type
-    const stats = statsQuery.data as unknown as CharacterStats;
-    const currentValue = stats[statName];
-    const updatedValue = currentValue + 1;
-    const newLevel = Math.floor(localXp / 100) + 1; // computed new level using localXp
-    console.log(
-      `Leveling up! Upgrading ${statName}: ${currentValue} -> ${updatedValue}, New Level = ${newLevel}`
-    );
+    const stats = statsQuery.data as unknown as CharacterStats
+    const currentValue = stats[statName]
+    const updatedValue = currentValue + 1
+    const newLevel = Math.floor(localXp / 100) + 1 // computed new level using localXp
+    console.log(`Leveling up! Upgrading ${statName}: ${currentValue} -> ${updatedValue}, New Level = ${newLevel}`)
     updateStats
       .mutateAsync({
         characterId: Number(campaignData.characterModel?.id),
@@ -563,31 +532,30 @@ export default function MainGamePage() {
       })
       .then(() => {
         // Increment the refresh counter to trigger the StatsMenu to update
-        setStatsRefreshCounter(prev => prev + 1);
-        
+        setStatsRefreshCounter((prev) => prev + 1)
+
         // Close the stats upgrade popup
-        setShowStatsUpgradePopup(false);
-        setLastPopupLevel(newLevel); // update lastPopupLevel so the popup only shows once per level-up
+        setShowStatsUpgradePopup(false)
+        setLastPopupLevel(newLevel) // update lastPopupLevel so the popup only shows once per level-up
       })
       .catch((error) => {
-        console.error("Error updating stat:", error);
-      });
-  };
+        console.error("Error updating stat:", error)
+      })
+  }
 
   // Static campaign stats for non-updating values.
 
-  
   // Add this useEffect after the statsQuery declaration
   useEffect(() => {
-    const data = statsQuery.data as any;
+    const data = statsQuery.data as any
     // Check if the data exists and has the expected structure
-    if (data && typeof data === 'object' && 'xp' in data) {
+    if (data && typeof data === "object" && "xp" in data) {
       // Initialize localXP from server stats
-      setLocalXp(data.xp);
+      setLocalXp(data.xp)
       // Also initialize lastPopupLevel based on current XP
-      setLastPopupLevel(Math.floor(data.xp / 100) + 1);
+      setLastPopupLevel(Math.floor(data.xp / 100) + 1)
     }
-  }, [statsQuery.data]);
+  }, [statsQuery.data])
 
   return (
     <div className="h-screen w-screen flex flex-col bg-black overflow-hidden">
@@ -606,7 +574,7 @@ export default function MainGamePage() {
             <h3 className="font-[cursive] text-xl text-red-700 font-bold text-center mb-1 border-b-2 border-[#d4b48c] pb-1">
               {campaignData.characterModel?.name || campaignData.character}
             </h3>
-            
+
             {/* Level Display with Animation */}
             <div className="mb-4 text-center">
               <div className="relative inline-block">
@@ -616,7 +584,7 @@ export default function MainGamePage() {
                 <span className="block text-xs text-red-700 uppercase font-semibold">Level</span>
               </div>
             </div>
-            
+
             {/* XP Display with Progress Bar */}
             <div className="mb-4">
               <div className="flex justify-between text-xs text-red-900 mb-1">
@@ -624,18 +592,15 @@ export default function MainGamePage() {
                 <span>Next: {(Math.floor(localXp / 100) + 1) * 100}</span>
               </div>
               <div className="h-3 bg-[#e0cda0] rounded-full overflow-hidden">
-                <div 
-                  className="h-full bg-gradient-to-r from-yellow-400 to-yellow-600 transition-all duration-1000 ease-out" 
-                  style={{ width: `${(localXp % 100)}%` }}
+                <div
+                  className="h-full bg-gradient-to-r from-yellow-400 to-yellow-600 transition-all duration-1000 ease-out"
+                  style={{ width: `${localXp % 100}%` }}
                 ></div>
               </div>
             </div>
           </div>
-          
 
-          
           <div className="mt-4">
-          
             <button
               className="btn"
               onClick={() =>
@@ -660,11 +625,8 @@ export default function MainGamePage() {
               ref={chatRef}
               className="flex flex-col flex-grow overflow-y-auto"
               onScroll={(e) => {
-                const element = e.target as HTMLDivElement;
-                setIsAtBottom(
-                  element.scrollTop + element.offsetHeight >=
-                    element.scrollHeight
-                );
+                const element = e.target as HTMLDivElement
+                setIsAtBottom(element.scrollTop + element.offsetHeight >= element.scrollHeight)
               }}
             >
               {chatMessages.map((msg) => (
@@ -682,8 +644,10 @@ export default function MainGamePage() {
                         <>
                           <div className="font-[cursive] text-xl text-red-700 mb-1 font-bold">Dungeon Master:</div>
                           <div className="font-serif text-gray-800 whitespace-pre-wrap">
-                            {msg.text.split('\n').map((paragraph, i) => (
-                              <p key={i} className="mb-2">{paragraph}</p>
+                            {msg.text.split("\n").map((paragraph, i) => (
+                              <p key={i} className="mb-2">
+                                {paragraph}
+                              </p>
                             ))}
                           </div>
                           <div className="absolute -bottom-2 right-4 w-6 h-6 bg-[#f4e4bc] border-r-2 border-b-2 border-[#d4b48c] transform rotate-45"></div>
@@ -725,9 +689,7 @@ export default function MainGamePage() {
             {showDiceRoller && (
               <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
                 <div className="bg-[#f4e4bc] p-6 rounded-lg shadow-lg text-center">
-                  <h3 className="text-2xl font-[cursive] text-red-700 mb-4">
-                    Roll the Dice!
-                  </h3>
+                  <h3 className="text-2xl font-[cursive] text-red-700 mb-4">Roll the Dice!</h3>
                   <DiceRollDisplay
                     onRollComplete={handleRollComplete}
                     autoRoll={false}
@@ -761,18 +723,11 @@ export default function MainGamePage() {
                     <span className="text-2xl font-bold text-red-800">Level {Math.floor(localXp / 100) + 1}</span>
                   </div>
                   <p className="mb-4 text-lg text-gray-800">
-                    Congratulations! You have reached {localXp} XP, which
-                    qualifies you for a new level. Choose one stat to upgrade:
+                    Congratulations! You have reached {localXp} XP, which qualifies you for a new level. Choose one stat
+                    to upgrade:
                   </p>
                   <div className="flex flex-wrap justify-center gap-3">
-                    {[
-                      "Strength",
-                      "Dexterity",
-                      "Constitution",
-                      "Intelligence",
-                      "Wisdom",
-                      "Charisma",
-                    ].map((stat) => (
+                    {["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"].map((stat) => (
                       <button
                         key={stat}
                         onClick={() => handleStatUpgrade(stat as keyof CharacterStats)}
@@ -796,13 +751,11 @@ export default function MainGamePage() {
 
         {/* RIGHT COLUMN: Character Stats */}
         <div className="w-1/5 min-w-[180px] px-4 py-6 stats-column relative">
-          {campaignData.characterModel?.id && 
-            <StatsMenu 
-              characterId={Number(campaignData.characterModel.id)} 
-              refreshTrigger={statsRefreshCounter} 
-            />}
+          {campaignData.characterModel?.id && (
+            <StatsMenu characterId={Number(campaignData.characterModel.id)} refreshTrigger={statsRefreshCounter} />
+          )}
         </div>
       </div>
     </div>
-  );
+  )
 }
