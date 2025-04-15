@@ -245,8 +245,7 @@ Below are our system-level tests which simulate complete user journeys through o
     - The application remains stable and does not crash.
     - The user may be allowed to retry the action, ensuring that failure in the AI service does not halt game progress.
 
-Ryan's part of second draft (note: some are provided in screenshots from user manual, to run tests
-go to client and run npm test, otherwise go to finalGame root and run npm run test)
+What Ryan Did: Front-end component testing
 
 ## Login System Validation
 
@@ -271,9 +270,9 @@ go to client and run npm test, otherwise go to finalGame root and run npm run te
 - Tested complex modal interactions including dice rolling popups and level-up notifications
 - Verified that modals could be dismissed and wouldn't interfere with core gameplay
 
-## What We Learned
 
-Through our testing process, several important insights emerged:
+
+
 
 ## Modal Handling Challenges
 
@@ -295,21 +294,13 @@ Through our testing process, several important insights emerged:
 - Recognized the need for multiple fallback approaches in test selectors to handle UI variations
 - Found that direct DOM manipulation sometimes provides more reliable test automation than standard selectors
 
-# What Was Fixed
-
-Based on our testing insights, we implemented several important fixes:
-
 ## Enhanced Error Handling
 
 - Replaced basic browser alerts with styled, theme-aware error messages for login failures
 - Added shake animations to draw attention to error states, improving user experience
 - Implemented proper error state management with automatic clearing on retry
 
-### **Dice Roll Modifier Display**
 
-- **Issue**: The dice roll result text and the actual modifier used in calculations could mismatch. Previously, the result message fell back to `diceRollResult.modifier || 0`, while the real math used `currentModifier`. This caused confusion for players trying to understand how the final roll total was computed.
-- **Fix**: We replaced references to `(diceRollResult.modifier || 0)` with the correct `currentModifier`, ensuring the displayed roll total and the computed total both match. Now, the user can clearly see `diceRollResult.value + currentModifier` in the game log/message.
-- **Result**: Players now see consistent, accurate totals on every dice roll, preventing confusion and maintaining transparency in gameplay outcomes.
 
 ## Improved Test Resilience
 
@@ -329,9 +320,17 @@ Based on our testing insights, we implemented several important fixes:
 - Improved form validation to prevent invalid submission attempts
 - Enhanced the visual feedback cycle during authentication attempts
 
-# Eh The Moo's part of second draft
+## Running the Tests
+  - To run these tests yourself, go to `project/finalGame/apps/client` and run the command `$ npm test`
 
-## What I Did: Campaign Management Testing
+## What I Did **Dice Roll Modifier Display** (Hans)
+
+- **Issue**: The dice roll result text and the actual modifier used in calculations could mismatch. Previously, the result message fell back to `diceRollResult.modifier || 0`, while the real math used `currentModifier`. This caused confusion for players trying to understand how the final roll total was computed.
+- **Fix**: We replaced references to `(diceRollResult.modifier || 0)` with the correct `currentModifier`, ensuring the displayed roll total and the computed total both match. Now, the user can clearly see `diceRollResult.value + currentModifier` in the game log/message.
+- **Result**: Players now see consistent, accurate totals on every dice roll, preventing confusion and maintaining transparency in gameplay outcomes.
+
+
+## What I Did: Campaign Management Testing (Eh The Moo)
 
 ### Sub-Case 2.1: Create new Campaign
 
@@ -442,3 +441,5 @@ Dice Roller Triggering:
 - Tested light and dark mode to make sure they were consistent throughout the application.
 - Made sure help-page endpoint worked properly.
 - Tested Quit Game endpoint
+
+
