@@ -7,7 +7,7 @@ export default function CreateAccountPage() {
   const navigate = useNavigate();
   const containerClasses = theme === "light" ? "bg-gray-100" : "bg-black";
   const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
-  const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
+  const borderClasses = theme === "light" ? "border-gray-300" : "border-yellow-300";
 
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");

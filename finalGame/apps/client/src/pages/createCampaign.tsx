@@ -4,6 +4,7 @@ import { useTRPC } from "../utils/trpc";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DiceIcon } from "../components/DiceIcon";
+import BackButton from "../components/BackButton";
 
 export default function CreateCampaignAndCharacterPage() {
   const { theme } = useTheme();
@@ -14,7 +15,6 @@ export default function CreateCampaignAndCharacterPage() {
   const [campaignName, setCampaignName] = useState("");
   const [setting, setSetting] = useState("");
   const [campaignCharacterSummary, setCampaignCharacterSummary] = useState("");
-  
 
   // Character fields
   const [characterName, setCharacterName] = useState("");
@@ -32,6 +32,7 @@ export default function CreateCampaignAndCharacterPage() {
     wisdom: 8,
     charisma: 8,
   });
+
   // Points available for allocation (for example)
   const [STATPOINTS, setSTATPOINTS] = useState(27);
 
@@ -43,7 +44,7 @@ export default function CreateCampaignAndCharacterPage() {
   const cardClasses = theme === "light" ? "bg-white" : "bg-gray-900/60";
   const textClasses = theme === "light" ? "text-gray-800" : "text-white";
   const borderClasses = theme === "light" ? "border-gray-300" : "border-yellow-300";
-  const headerClasses = "text-yellow-300 font-[cursive]";
+  const headerClasses = "text-yellow-500 font-[cursive]";
   const labelClasses = `${theme === "light" ? "text-gray-700" : "text-gray-200"} font-[cursive]`;
   const inputClasses = "w-full px-3 py-2 input input-bordered focus:outline-none focus:border-yellow-400 rounded-md " + 
     (theme === "light" ? "text-gray-800 bg-white placeholder-gray-500" : "text-white bg-gray-800 placeholder-gray-300");
@@ -83,14 +84,7 @@ export default function CreateCampaignAndCharacterPage() {
 
   return (
     <div className={`min-h-screen ${containerClasses} ${textClasses} flex items-center justify-center p-4 transition-colors duration-300`}>
-      <button
-        onClick={() => navigate('/main_menu')}
-        className={`p-2 rounded-full transition-all transform hover:scale-110 bg-gradient-to-br from-yellow-300 to-yellow-500 shadow-lg absolute left-4 top-4 border-2 border-yellow-600`}
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-yellow-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-      </button>
+      <BackButton />
       <div className={`relative z-10 w-full max-w-md p-8 ${cardClasses} border-2 ${borderClasses} rounded-lg shadow-lg text-center`} style={{backdropFilter: 'blur(8px)'}}>
         <div className="absolute -top-3 -left-3 h-16 w-16 bg-yellow-300 rounded-full flex items-center justify-center shadow-lg transform -rotate-12 z-0">
           <span className="font-[cursive] text-gray-800 text-2xl font-bold">RPG</span>

@@ -3,6 +3,7 @@ import { useTRPC} from "../utils/trpc";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, Link } from "react-router-dom";
 import { DiceIcon } from "../components/DiceIcon";
+import BackButton from "../components/BackButton";
 
 // Define an interface for the Campaign object
 interface CharacterModel {
@@ -69,42 +70,29 @@ export default function CampaignListPage() {
         }
       });
     };
-
-    const handleBackClick = () => {
-      navigate("/main_menu");
-    }
-    
   
     console.log(campaigns); // Log campaigns to check if they contain all items
 
     return (
       <div className={`min-h-screen ${containerClasses} ${textClasses} flex flex-col p-4 transition-colors duration-300`}>
+          <BackButton />
         <div className="max-w-4xl mx-auto">
-          {/* Back button */}
-          <button
-            onClick={handleBackClick}
-            className={`p-2 rounded-full transition-all transform hover:scale-110 bg-gradient-to-br from-yellow-300 to-yellow-500 shadow-lg absolute left-4 top-4 border-2 border-yellow-600`}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-yellow-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-          </button>
 
-          <h1 className={`text-4xl ${headerClasses} text-center my-8`}>My Campaigns</h1>
+          <h1 className={`text-4xl ${accentClasses} text-center my-8 font-[cursive]`}>My Campaigns</h1>
           {isLoading ? (
-            <div className="flex justify-center items-center my-12">
+            <main className="flex justify-center items-center my-12">
               <div role="status" className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-yellow-300"></div>
               <span className="ml-3 font-[cursive]">Loading campaigns...</span>
-            </div>
+            </main>
           ) : error ? (
-            <div className="p-8 text-center transition-colors duration-300">
+            <main className="p-8 text-center transition-colors duration-300">
               <h2 className={`text-2xl ${headerClasses} mb-4`}>Error occurred while fetching campaigns</h2>
               <button className={`px-6 py-3 mt-4 font-bold ${theme === "light" ? "bg-yellow-300 text-gray-800": "bg-yellow-600 text-white"} ${theme === "light" ? "hover:bg-yellow-400": "hover:bg-yellow-700"} rounded-lg transition-colors shadow-md`}>
                 <Link to="/main_menu">Return to Menu</Link>
               </button>
-            </div>
+            </main>
           ) : campaigns && Array.isArray(campaigns) && campaigns.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            <main className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
               {campaigns.map((campaign: Campaign) => (
                 <div
                   key={campaign.id}
@@ -113,7 +101,7 @@ export default function CampaignListPage() {
                   style={{backdropFilter: 'blur(8px)'}}
                 >
                   <h2 className={`text-2xl font-[cursive] ${accentClasses} mb-3`}>
-                    {campaign.name}
+                    {campaign.name || `My Campaign`}
                   </h2>
                   <div className="space-y-2">
                     <p className="flex items-center">
@@ -133,9 +121,9 @@ export default function CampaignListPage() {
                   </div>
                 </div>
               ))}
-            </div>
+            </main>
           ) : (
-            <div className="text-center p-8 max-w-2xl mx-auto">
+            <main className="text-center p-8 max-w-2xl mx-auto">
               <div className="mx-auto w-24 h-24 opacity-30 mb-4">
                 <DiceIcon color={accentClasses} size="w-24 h-24" />
               </div>
@@ -144,7 +132,7 @@ export default function CampaignListPage() {
               <Link to="/create_campaign" className={`inline-block px-6 py-3 font-bold ${theme === "light" ? "bg-yellow-300 text-gray-800": "bg-yellow-600 text-white"} ${theme === "light" ? "hover:bg-yellow-400": "hover:bg-yellow-700"} rounded-lg transition-colors shadow-md`}>
                 Create Campaign
               </Link>
-            </div>
+            </main>
           )}
         </div>
       </div>

@@ -10,7 +10,7 @@ export default function IndexPage() {
   const { theme } = useTheme();
   const containerClasses = theme === "light" ? "bg-gray-100" : "bg-black";
   const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
-  const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
+  const borderClasses = theme === "light" ? "border-gray-300" : "border-yellow-300";
   const diceColor = theme === "light" ? "light-txt" : "text-yellow-500";
   const errorBgClass = theme === "light" ? "bg-red-100" : "bg-red-900/60";
   const errorTextClass = theme === "light" ? "text-red-700" : "text-red-300";
@@ -89,7 +89,7 @@ export default function IndexPage() {
           The Ultimate Last Game
         </h1>
 
-                {/* Error message display */}
+        {/* Error message display */}
         {errorMessage && (
           <div 
             className={`${errorBgClass} ${errorTextClass} ${errorBorderClass} border-2 rounded-md p-4 mb-6 w-full
