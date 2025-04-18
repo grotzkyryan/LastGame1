@@ -271,7 +271,7 @@ model Stats {
 - Implement retries for failed requests
 - Fallback responses for unresponsive AI
 
-**Database**  (PostgreSQL with Prisma ORM)
+### Database  (PostgreSQL with Prisma ORM)
 **Purpose:** Stores user data, game states, campaign history, and AI-generated content.
 
 **Integration Method:** Prisma ORM with PostgreSQL
@@ -294,10 +294,10 @@ model Stats {
 - Database connection pooling for reliability
 - Auto-retries on failed queries
 
-**Authentication Service (Session-Based Authentication)**
+### Passport: Authentication Service (Session-Based Authentication)
 **Purpose:** Manages user login, session persistence, and role-based access control.
 
-**Integration Method:** Custom middleware
+**Integration Method:** PassportJS library
 
 **Endpoints Used:**
 
@@ -325,7 +325,7 @@ model Stats {
 - Default filtering based on internal rules if the API fails
 - User-reported content mechanism
 
-**WebSocket Communication (Real-time Events & Multiplayer Support)**
+### WebSocket Communication (Real-time Events & Multiplayer Support)
 **Purpose:** Enables real-time interactions such as dice rolls, combat actions, and AI responses.
 
 **Integration Method:** WebSocket protocol using Socket.IO
@@ -985,3 +985,34 @@ deploy_job:
 - **Metrics & Alerts**: Use tools like **Prometheus** or **New Relic** to monitor CPU, memory, and I/O usage. Set alerts for threshold breaches.
 - **Auto-Scaling Policies**: For cloud deployments (AWS, GCP, etc.), configure auto-scaling based on CPU usage or request load.
 - **Load Testing**: Perform load/stress tests with tools like **k6** or **Artillery** to validate throughput and identify bottlenecks early.
+
+## Appendix
+
+Over the course of development, quite a few things changed. The sprint schedule above has already been updated to reflect what actually happened.
+
+### Architecture Design
+
+
+### Integration Points (External Interfaces)
+
+**Purpose:** Processes user input and generates dynamic story elements, NPC interactions, and game events.
+
+**Integration Method:** REST API
+
+**Endpoints Used:**
+
+- `loadMainGame`: Loads a campaign into the main game page.
+- `saveGame`: Saves a campaign's progress, summarizing all messages sent and recieved.
+- `updateStats`: Updates the player's stats.
+- `getCurrentUser`, `getStats`, `getCampaigns`: Some getter functions.
+- `makeCampaign`: Makes a campaign based on the player's form input from `/newgame`.
+- `makeStat`: Makes the stat objects. Also run from the form input of `\newgame`.
+
+**Expected Data Flow**
+
+1. **User Selection** → Sent via frontend (React) to Express server.
+2. **Authentication Check** → User verified.
+3. **Game Action** → Processed by backend logic(TS) and stored in PostgreSQL.
+4. **AI Processing** → User input sent to Google Gemini API, response moderated.
+5. **Response Displayed** → AI-generated response delivered.
+6. **Game State Update** → Changes logged in database and UI refreshed.
