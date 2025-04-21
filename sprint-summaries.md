@@ -102,7 +102,7 @@ Attendees:
 ## Summary
 - **No tasks were left unfinished**—every assigned task was completed.
 - **No tasks were particularly difficult** to the point of blocking progress; the main challenge was scheduling meeting times that fit everyone’s availability.  
-- My MacBook’s repair requirement at the end of the sprint was an unforeseen issue, but everyone adapted well.  
+- My MacBook’s repair at the end of the sprint was an unforeseen issue, but everyone adapted well.  
 - The team remained **cooperative, proactive, and not at all lazy**—each member contributed to the final deliverables.
 
 
