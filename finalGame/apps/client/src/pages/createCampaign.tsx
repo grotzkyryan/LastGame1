@@ -4,6 +4,8 @@ import { useTRPC } from "../utils/trpc";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DiceIcon } from "../components/DiceIcon";
+import BackButton from "../components/BackButton";
+import StatAllocator from "../components/StatAllocator";
 
 export default function CreateCampaignAndCharacterPage() {
   const { theme } = useTheme();
@@ -14,7 +16,6 @@ export default function CreateCampaignAndCharacterPage() {
   const [campaignName, setCampaignName] = useState("");
   const [setting, setSetting] = useState("");
   const [campaignCharacterSummary, setCampaignCharacterSummary] = useState("");
-  
 
   // Character fields
   const [characterName, setCharacterName] = useState("");
@@ -32,6 +33,7 @@ export default function CreateCampaignAndCharacterPage() {
     wisdom: 8,
     charisma: 8,
   });
+
   // Points available for allocation (for example)
   const [STATPOINTS, setSTATPOINTS] = useState(27);
 
@@ -43,7 +45,7 @@ export default function CreateCampaignAndCharacterPage() {
   const cardClasses = theme === "light" ? "bg-white" : "bg-gray-900/60";
   const textClasses = theme === "light" ? "text-gray-800" : "text-white";
   const borderClasses = theme === "light" ? "border-gray-300" : "border-yellow-300";
-  const headerClasses = "text-yellow-300 font-[cursive]";
+  const headerClasses = "text-yellow-500 font-[cursive]";
   const labelClasses = `${theme === "light" ? "text-gray-700" : "text-gray-200"} font-[cursive]`;
   const inputClasses = "w-full px-3 py-2 input input-bordered focus:outline-none focus:border-yellow-400 rounded-md " + 
     (theme === "light" ? "text-gray-800 bg-white placeholder-gray-500" : "text-white bg-gray-800 placeholder-gray-300");
@@ -83,15 +85,8 @@ export default function CreateCampaignAndCharacterPage() {
 
   return (
     <div className={`min-h-screen ${containerClasses} ${textClasses} flex items-center justify-center p-4 transition-colors duration-300`}>
-      <button
-        onClick={() => navigate('/main_menu')}
-        className={`p-2 rounded-full transition-all transform hover:scale-110 bg-gradient-to-br from-yellow-300 to-yellow-500 shadow-lg absolute left-4 top-4 border-2 border-yellow-600`}
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-yellow-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-      </button>
-      <div className={`relative z-10 w-full max-w-md p-8 ${cardClasses} border-2 ${borderClasses} rounded-lg shadow-lg text-center`} style={{backdropFilter: 'blur(8px)'}}>
+      <BackButton />
+      <main className={`relative z-10 w-full max-w-md p-8 ${cardClasses} border-2 ${borderClasses} rounded-lg shadow-lg text-center`} style={{backdropFilter: 'blur(8px)'}}>
         <div className="absolute -top-3 -left-3 h-16 w-16 bg-yellow-300 rounded-full flex items-center justify-center shadow-lg transform -rotate-12 z-0">
           <span className="font-[cursive] text-gray-800 text-2xl font-bold">RPG</span>
         </div>
@@ -172,275 +167,59 @@ export default function CreateCampaignAndCharacterPage() {
             />
 
             {/* Stat Allocation Inputs */}
-            <div className="mb-4">
-              <div className="flex items-center justify-between mb-1">
-                <label className={`${labelClasses} text-lg`}>Strength</label>
-                <div className="text-xs font-[cursive] text-gray-500">d20</div>
-              </div>
-              <div className="flex items-center">
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (stats.strength > 8) {
-                      const newValue = stats.strength - 1;
-                      setStats({ ...stats, strength: newValue });
-                      setSTATPOINTS(STATPOINTS + 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-                <div className={`flex-1 mx-2 py-3 rounded-lg ${theme === 'light' ? 'bg-yellow-50' : 'bg-gray-800'} font-[cursive] text-xl font-bold ${theme === 'light' ? 'text-gray-800' : 'text-yellow-300'} relative`}>
-                  <span className="absolute left-2 top-1/2 transform -translate-y-1/2 opacity-80">
-                    <DiceIcon color="text-red-500" size="w-10 h-10" />
-                  </span>
-                  <div className="text-center">{stats.strength}</div>
-                </div>
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (STATPOINTS > 0) {
-                      const newValue = stats.strength + 1;
-                      setStats({ ...stats, strength: newValue });
-                      setSTATPOINTS(STATPOINTS - 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <StatAllocator
+              statName={"strength"}
+              stats={stats}
+              setStats={setStats}
+              STATPOINTS={STATPOINTS}
+              setSTATPOINTS={setSTATPOINTS}
+              diceColor="text-red-500"
+               />
 
-            <div className="mb-4">
-              <div className="flex items-center justify-between mb-1">
-                <label className={`${labelClasses} text-lg`}>Dexterity</label>
-                <div className="text-xs font-[cursive] text-gray-500">d20</div>
-              </div>
-              <div className="flex items-center">
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (stats.dexterity > 8) {
-                      const newValue = stats.dexterity - 1;
-                      setStats({ ...stats, dexterity: newValue });
-                      setSTATPOINTS(STATPOINTS + 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-                <div className={`flex-1 mx-2 py-3 rounded-lg ${theme === 'light' ? 'bg-yellow-50' : 'bg-gray-800'} font-[cursive] text-xl font-bold ${theme === 'light' ? 'text-gray-800' : 'text-yellow-300'} relative`}>
-                  <span className="absolute left-2 top-1/2 transform -translate-y-1/2 opacity-80">
-                    <DiceIcon color="text-green-500" size="w-10 h-10" />
-                  </span>
-                  <div className="text-center">{stats.dexterity}</div>
-                </div>
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (STATPOINTS > 0) {
-                      const newValue = stats.dexterity + 1;
-                      setStats({ ...stats, dexterity: newValue });
-                      setSTATPOINTS(STATPOINTS - 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <StatAllocator
+              statName={"dexterity"}
+              stats={stats}
+              setStats={setStats}
+              STATPOINTS={STATPOINTS}
+              setSTATPOINTS={setSTATPOINTS}
+              diceColor="text-green-500"
+               />
 
-            <div className="mb-4">
-              <div className="flex items-center justify-between mb-1">
-                <label className={`${labelClasses} text-lg`}>Constitution</label>
-                <div className="text-xs font-[cursive] text-gray-500">d20</div>
-              </div>
-              <div className="flex items-center">
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (stats.constitution > 8) {
-                      const newValue = stats.constitution - 1;
-                      setStats({ ...stats, constitution: newValue });
-                      setSTATPOINTS(STATPOINTS + 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-                <div className={`flex-1 mx-2 py-3 rounded-lg ${theme === 'light' ? 'bg-yellow-50' : 'bg-gray-800'} font-[cursive] text-xl font-bold ${theme === 'light' ? 'text-gray-800' : 'text-yellow-300'} relative`}>
-                  <span className="absolute left-2 top-1/2 transform -translate-y-1/2 opacity-80">
-                    <DiceIcon color="text-yellow-500" size="w-10 h-10" />
-                  </span>
-                  <div className="text-center">{stats.constitution}</div>
-                </div>
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (STATPOINTS > 0) {
-                      const newValue = stats.constitution + 1;
-                      setStats({ ...stats, constitution: newValue });
-                      setSTATPOINTS(STATPOINTS - 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <StatAllocator
+              statName={"constitution"}
+              stats={stats}
+              setStats={setStats}
+              STATPOINTS={STATPOINTS}
+              setSTATPOINTS={setSTATPOINTS}
+              diceColor="text-yellow-500"
+               />
 
-            <div className="mb-4">
-              <div className="flex items-center justify-between mb-1">
-                <label className={`${labelClasses} text-lg`}>Intelligence</label>
-                <div className="text-xs font-[cursive] text-gray-500">d20</div>
-              </div>
-              <div className="flex items-center">
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (stats.intelligence > 8) {
-                      const newValue = stats.intelligence - 1;
-                      setStats({ ...stats, intelligence: newValue });
-                      setSTATPOINTS(STATPOINTS + 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-                <div className={`flex-1 mx-2 py-3 rounded-lg ${theme === 'light' ? 'bg-yellow-50' : 'bg-gray-800'} font-[cursive] text-xl font-bold ${theme === 'light' ? 'text-gray-800' : 'text-yellow-300'} relative`}>
-                  <span className="absolute left-2 top-1/2 transform -translate-y-1/2 opacity-80">
-                    <DiceIcon color="text-blue-500" size="w-10 h-10" />
-                  </span>
-                  <div className="text-center">{stats.intelligence}</div>
-                </div>
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (STATPOINTS > 0) {
-                      const newValue = stats.intelligence + 1;
-                      setStats({ ...stats, intelligence: newValue });
-                      setSTATPOINTS(STATPOINTS - 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <StatAllocator
+              statName={"intelligence"}
+              stats={stats}
+              setStats={setStats}
+              STATPOINTS={STATPOINTS}
+              setSTATPOINTS={setSTATPOINTS}
+              diceColor="text-blue-500"
+               />
 
-            <div className="mb-4">
-              <div className="flex items-center justify-between mb-1">
-                <label className={`${labelClasses} text-lg`}>Wisdom</label>
-                <div className="text-xs font-[cursive] text-gray-500">d20</div>
-              </div>
-              <div className="flex items-center">
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (stats.wisdom > 8) {
-                      const newValue = stats.wisdom - 1;
-                      setStats({ ...stats, wisdom: newValue });
-                      setSTATPOINTS(STATPOINTS + 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-                <div className={`flex-1 mx-2 py-3 rounded-lg ${theme === 'light' ? 'bg-yellow-50' : 'bg-gray-800'} font-[cursive] text-xl font-bold ${theme === 'light' ? 'text-gray-800' : 'text-yellow-300'} relative`}>
-                  <span className="absolute left-2 top-1/2 transform -translate-y-1/2 opacity-80">
-                    <DiceIcon color="text-purple-500" size="w-10 h-10" />
-                  </span>
-                  <div className="text-center">{stats.wisdom}</div>
-                </div>
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (STATPOINTS > 0) {
-                      const newValue = stats.wisdom + 1;
-                      setStats({ ...stats, wisdom: newValue });
-                      setSTATPOINTS(STATPOINTS - 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <StatAllocator
+              statName={"wisdom"}
+              stats={stats}
+              setStats={setStats}
+              STATPOINTS={STATPOINTS}
+              setSTATPOINTS={setSTATPOINTS}
+              diceColor="text-purple-500"
+               />
 
-            <div className="mb-4">
-              <div className="flex items-center justify-between mb-1">
-                <label className={`${labelClasses} text-lg`}>Charisma</label>
-                <div className="text-xs font-[cursive] text-gray-500">d20</div>
-              </div>
-              <div className="flex items-center">
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (stats.charisma > 8) {
-                      const newValue = stats.charisma - 1;
-                      setStats({ ...stats, charisma: newValue });
-                      setSTATPOINTS(STATPOINTS + 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-                <div className={`flex-1 mx-2 py-3 rounded-lg ${theme === 'light' ? 'bg-yellow-50' : 'bg-gray-800'} font-[cursive] text-xl font-bold ${theme === 'light' ? 'text-gray-800' : 'text-yellow-300'} relative`}>
-                  <span className="absolute left-2 top-1/2 transform -translate-y-1/2 opacity-80">
-                    <DiceIcon color="text-pink-500" size="w-10 h-10" />
-                  </span>
-                  <div className="text-center">{stats.charisma}</div>
-                </div>
-                <button 
-                  type="button"
-                  className={statButtonClasses}
-                  onClick={() => {
-                    if (STATPOINTS > 0) {
-                      const newValue = stats.charisma + 1;
-                      setStats({ ...stats, charisma: newValue });
-                      setSTATPOINTS(STATPOINTS - 1);
-                    }
-                  }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <StatAllocator
+              statName={"charisma"}
+              stats={stats}
+              setStats={setStats}
+              STATPOINTS={STATPOINTS}
+              setSTATPOINTS={setSTATPOINTS}
+              diceColor="text-pink-500"
+               />
           </fieldset>
 
           <button
@@ -461,7 +240,7 @@ export default function CreateCampaignAndCharacterPage() {
             )}
           </button>
         </form>
-      </div>
+      </main>
     </div>
   );
 }

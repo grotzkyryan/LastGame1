@@ -13,6 +13,7 @@ export default function MainMenuPage() {
 
   // Conditionally set container background based on theme
   const containerClasses = theme === "light" ? "bg-gray-100" : "bg-black";
+  const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
   
   // Hide notification after timeout
   useEffect(() => {
@@ -66,7 +67,7 @@ export default function MainMenuPage() {
   };
 
   return (
-    <div className={`min-h-screen ${containerClasses} flex items-center justify-center relative`}>
+    <div className={`min-h-screen ${containerClasses} ${textClasses} flex items-center justify-center relative`}>
       {/* Custom Notification */}
       {showNotification && (
         <div className="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 animate-bounce">
@@ -84,7 +85,7 @@ export default function MainMenuPage() {
       )}
       
       <div className="flex flex-col items-center">
-        {/* Optional logo at the top */}
+        {/* Logo at the top */}
         <img
           src={myLogo}
           alt="Logo"
@@ -92,9 +93,9 @@ export default function MainMenuPage() {
         />
 
         {/* Main content container (no border) */}
-        <div className="w-full max-w-md p-8">
+        <main className="w-full max-w-md p-8">
           {/* Title in a fancy cursive font */}
-          <h1 className="text-center text-5xl text-yellow-300 font-[cursive] mb-8">
+          <h1 className="text-center text-5xl font-[cursive] mb-8">
             {mainMenuData.title}
           </h1>
 
@@ -146,7 +147,7 @@ export default function MainMenuPage() {
               </li>
             ))}
           </ul>
-        </div>
+        </main>
       </div>
     </div>
   );

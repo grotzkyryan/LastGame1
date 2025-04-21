@@ -10,7 +10,7 @@ export default function IndexPage() {
   const { theme } = useTheme();
   const containerClasses = theme === "light" ? "bg-gray-100" : "bg-black";
   const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
-  const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
+  const borderClasses = theme === "light" ? "border-gray-300" : "border-yellow-300";
   const diceColor = theme === "light" ? "light-txt" : "text-yellow-500";
   const errorBgClass = theme === "light" ? "bg-red-100" : "bg-red-900/60";
   const errorTextClass = theme === "light" ? "text-red-700" : "text-red-300";
@@ -78,10 +78,10 @@ export default function IndexPage() {
         </div>
       </div>
       {/* Content container (stack above the frame) */}
-      <div className="relative z-10 w-full max-w-md p-8 border-2 rounded-md">
+      <main className="relative z-10 w-full max-w-md p-8 border-2 rounded-md">
         {/* Logo at the top (optional) */}
         <div className="flex justify-center mb-4">
-          <img src={myLogo} alt="Logo" className="w-24 h-24" />
+          <img src={myLogo} alt="Logo; Wizard head with hat" className="w-24 h-24" />
         </div>
 
         {/* Title */}
@@ -89,7 +89,7 @@ export default function IndexPage() {
           The Ultimate Last Game
         </h1>
 
-                {/* Error message display */}
+        {/* Error message display */}
         {errorMessage && (
           <div 
             className={`${errorBgClass} ${errorTextClass} ${errorBorderClass} border-2 rounded-md p-4 mb-6 w-full
@@ -102,32 +102,34 @@ export default function IndexPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="flex flex-col items-center">
+        <form onSubmit={handleSubmit} className={`flex flex-col items-center ${textClasses}`}>
           {/* Username field */}
           <div className="form-control mb-4 w-5/6">
-            <label className="label">
+            <label className="label" htmlFor="username-input">
               <span className="label-text">Username</span>
             </label>
             <input
+              id="username-input"
               type="text"
               placeholder="Enter username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className={`input input-bordered focus:outline-none ${borderClasses} focus:border-yellow-400`}
+              className={`input input-bordered bg-inherit focus:outline-none ${borderClasses} focus:border-yellow-400`}
             />
           </div>
 
           {/* Password field */}
           <div className="form-control mb-4 w-5/6">
-            <label className="label">
+            <label className="label" htmlFor="password-input">
               <span className="label-text">Password</span>
             </label>
             <input
+              id="password-input"
               type="password"
               placeholder="Enter password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className={`input input-bordered focus:outline-none ${borderClasses} focus:border-yellow-400`}
+              className={`input input-bordered bg-inherit focus:outline-none ${borderClasses} focus:border-yellow-400`}
             />
           </div>
 
@@ -151,7 +153,7 @@ export default function IndexPage() {
             </button>
           </div>
         </form>
-      </div>
+      </main>
 
       <div className="relative min-h-screen flex items-center justify-center">
         <div className="full-page-container flex items-center justify-center">

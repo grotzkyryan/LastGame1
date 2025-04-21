@@ -7,7 +7,7 @@ export default function CreateAccountPage() {
   const navigate = useNavigate();
   const containerClasses = theme === "light" ? "bg-gray-100" : "bg-black";
   const textClasses = theme === "light" ? "text-light-txt" : "text-yellow-300";
-  const borderClasses = theme === "light" ? "border-light-txt" : "border-yellow-300";
+  const borderClasses = theme === "light" ? "border-gray-300" : "border-yellow-300";
 
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -93,7 +93,7 @@ export default function CreateAccountPage() {
               <input
                 type="text"
                 id="username"
-                className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
+                className={`w-full ${borderClasses} bg-inherit px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400`}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
@@ -106,7 +106,7 @@ export default function CreateAccountPage() {
               <input
                 type="email"
                 id="email"
-                className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
+                className={`w-full ${borderClasses} bg-inherit px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400`}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -119,7 +119,7 @@ export default function CreateAccountPage() {
               <input
                 type="password"
                 id="password"
-                className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
+                className={`w-full ${borderClasses} bg-inherit px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400`}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -132,7 +132,7 @@ export default function CreateAccountPage() {
               <input
                 type="password"
                 id="confirmPassword"
-                className="w-full px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400"
+                className={`w-full ${borderClasses} bg-inherit px-3 py-2 input input-bordered placeholder-yellow-500 focus:outline-none focus:border-yellow-400`}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
