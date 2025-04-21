@@ -47,6 +47,46 @@ Upon final read of the requirements document, there was a lot of unexpected typo
 
 # Sprint 1
 
+Our process for design was pretty simple: We split into two teams - frontend and backend
+The frontend team was over UI and UX. They answered the following questions: 
+- What kinds of pages are needed? 
+- What information do users need to see? 
+- What kind of info will the user input? 
+- What settings and accessibility options should users have access to? 
+- What frameworks are we going to use? What actions will the user take?
+And so on. 
+
+The backend team had a few more people, and was in charge of the AI and database. They answered questions such as: 
+- What data needs to be stored? How will we store it? 
+- In what ways will the AI interact with data? 
+- How can we ensure that our AI is consistent in responding to the user and performing certain actions? 
+
+Once we were divided into those two teams, we met separately in those teams to continue forward. Each team met individually and divided their work between their team members.
+As the high-level deadline approached, we met again as a full team and went over the draft we had. We made some small adjustments there. 
+
+The night it was due, I went in and wrote any missing content and made the structure consistent and more readable.
+
+We then followed a similar process for the low-level design - meeting separately as needed (though most people just did the low-level versions of what they did for the high-level document), then meeting together on Sunday to discuss any snags we came across. Then, we finalized our changes on Monday by merging everybody's content branches and making the content and structure more consistent.
+
+## Victories and Setbacks
+The process went relatively smooth, but here are some walls that we hit: Getting our feedback for our requirements document was a pretty big blow. We had a good amount of energy going into the high-level planning and were working hard, but we were starting to hit roadblocks just before we got the feedback. We were already feeling a little stressed, so the news that we were at the bottom hit pretty hard and ended up being more discouraging than motivating.
+
+That being said, I think we've bounced back from that discouragement. We came together pretty well to finish the low-level design, and we had some good meetings together. 
+
+A few expressed that it seems paralyzing to have such an open structure for this project. It's exciting, but also a lot to take in - figuring out our own "requirements" and having the project be whatever we want it to be. 
+
+And I get that - it's hard to know how ambitious we can be, especially considering 1) our collective current experience and 2) the fact that yes, we are full-time students that have a lot of other things to worry about.
+
+## Incomplete Tasks
+Speaking of ambition, I do think we all have the feeling that we might be a little in over our heads in leaning into AI so heavily, but we are excited for the challenge. 
+
+There are a lot of aspects of that challenge that I believe are hard because they are difficult to conceptualize without having an extensive prototype. So there are definitely some holes in our design when it comes to that, as the shorter design time didn't give us a ton of room to experiment with that a lot before this development phase. 
+
+That being said, we were able to get a lot of specifics for the other parts of our game sorted out. That way, we should be able to dedicate lots of development resources on fine-tuning the AI prompting and text generation to get it the way we want it.
+
+
+# Sprint 2
+
 ### Dates, Times, and Topics
 | Date        | Time   | Attendees                                 | Topics Covered                                        |
 |-------------|--------|-------------------------------------------|-------------------------------------------------------|
@@ -104,44 +144,6 @@ Attendees:
 - **No tasks were particularly difficult** to the point of blocking progress; the main challenge was scheduling meeting times that fit everyone’s availability.  
 - My MacBook’s repair at the end of the sprint was an unforeseen issue, but everyone adapted well.  
 - The team remained **cooperative, proactive, and not at all lazy**—each member contributed to the final deliverables.
-
-# Sprint 2
-Our process for design was pretty simple: We split into two teams - frontend and backend
-The frontend team was over UI and UX. They answered the following questions: 
-- What kinds of pages are needed? 
-- What information do users need to see? 
-- What kind of info will the user input? 
-- What settings and accessibility options should users have access to? 
-- What frameworks are we going to use? What actions will the user take?
-And so on. 
-
-The backend team had a few more people, and was in charge of the AI and database. They answered questions such as: 
-- What data needs to be stored? How will we store it? 
-- In what ways will the AI interact with data? 
-- How can we ensure that our AI is consistent in responding to the user and performing certain actions? 
-
-Once we were divided into those two teams, we met separately in those teams to continue forward. Each team met individually and divided their work between their team members.
-As the high-level deadline approached, we met again as a full team and went over the draft we had. We made some small adjustments there. 
-
-The night it was due, I went in and wrote any missing content and made the structure consistent and more readable.
-
-We then followed a similar process for the low-level design - meeting separately as needed (though most people just did the low-level versions of what they did for the high-level document), then meeting together on Sunday to discuss any snags we came across. Then, we finalized our changes on Monday by merging everybody's content branches and making the content and structure more consistent.
-
-## Victories and Setbacks
-The process went relatively smooth, but here are some walls that we hit: Getting our feedback for our requirements document was a pretty big blow. We had a good amount of energy going into the high-level planning and were working hard, but we were starting to hit roadblocks just before we got the feedback. We were already feeling a little stressed, so the news that we were at the bottom hit pretty hard and ended up being more discouraging than motivating.
-
-That being said, I think we've bounced back from that discouragement. We came together pretty well to finish the low-level design, and we had some good meetings together. 
-
-A few expressed that it seems paralyzing to have such an open structure for this project. It's exciting, but also a lot to take in - figuring out our own "requirements" and having the project be whatever we want it to be. 
-
-And I get that - it's hard to know how ambitious we can be, especially considering 1) our collective current experience and 2) the fact that yes, we are full-time students that have a lot of other things to worry about.
-
-## Incomplete Tasks
-Speaking of ambition, I do think we all have the feeling that we might be a little in over our heads in leaning into AI so heavily, but we are excited for the challenge. 
-
-There are a lot of aspects of that challenge that I believe are hard because they are difficult to conceptualize without having an extensive prototype. So there are definitely some holes in our design when it comes to that, as the shorter design time didn't give us a ton of room to experiment with that a lot before this development phase. 
-
-That being said, we were able to get a lot of specifics for the other parts of our game sorted out. That way, we should be able to dedicate lots of development resources on fine-tuning the AI prompting and text generation to get it the way we want it.
 
 
 # Sprint 3
