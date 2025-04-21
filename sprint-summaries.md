@@ -279,3 +279,137 @@ Meeting length:
 * Setbacks:
     * Late functionality with campaign saving delayed progress on some backend tasks.
     * Debugging and ensuring the AI endpoint handled complex D&D context required more time than anticipated.
+
+
+# Sprint 5
+
+
+## 1. Hours Spent per Task by Team Member
+
+| **Team Member / Task** | **Task Description**                                                                                           | **Hours Spent**  |
+|------------------------|---------------------------------------------------------------------------------------------------------------|------------------|
+| **Ryan**               | - Creating the React component testing<br>- Fixing errors in code/testing<br>- Fixing UI elements<br>- Quit button functionality (unauthenticate and return to login)<br>- Simpler settings page update         | 5 + 2 + 1 + 0.5 + 0.5 = **9 hours** |
+| **Eh The Moo**         | - Dice roller bug<br>- Test Case 2<br>- Test Case 3                                                           | 2 + 2 + 2.5 = **6.5 hours** |
+| **Hans**               | - Manual Testing (Tests 1 & 4) *(Completed)*<br>- Fixing dice roller modifier display                          | **6 hours** |
+| **Parker**             | - Theming & initial points functionality *(previous work)*<br>- Continued integration of themes/color schemes and ensuring WCAG accessibility compliance                  | **5 hours** |
+| **Carter**             | - Bug Fix: Ensure authorized users do not become unauthorized on protected pages <br>- End-to-end testing and fixed session storage                                            |  **5 hours** |
+| **Zane**               | - Documentation (User’s Manual and Testing Design Report Second Draft)<br>- Additional document updates (documentation, planning docs, manual)                                    | 2 + **3 hours**  |
+| **Dillon**             | - More prominent error messaging on log-in page **<br>- Error handling improvements                                             | **5 hours**  |
+
+*Note: Hours listed for previous contributions are maintained; the additional hours in each row reflect the new tasks added to the sprint.*
+
+---
+
+## 2. Tasks Worked on in the Sprint
+
+### 2.1 Bug Fixes
+- **Ensure authorized users do not become unauthorized at authorized pages**  
+  - *Accepted by:* Carter  
+  - *Status:* Completed ✅
+
+- **Dice roll not triggered due to not picking up keywords**  
+  - *Accepted by:* Eh The Moo  
+  - *Status:* Completed ✅
+
+- **Fixing dice roller modifier display**  
+  - *Accepted by:* Hans  
+  - *Status:* Completed ✅
+
+- **Theming Consistency & Display of Initial Points**  
+  - *Accepted by:* Parker (theming) and Ryan (initial points functionality)  
+  - *Status:* Completed ✅
+
+- **Quit Button Functionality (unauthenticate and return to login screen)**  
+  - *Accepted by:* Ryan  
+  - *Status:* Completed ✅
+
+- **More Prominent Error Messaging (Log-in page with incorrect credentials)**  
+  - *Accepted by:* Dillon  
+  - *Status:* Completed ✅
+
+- **Error Handling Improvements**  
+  - *Accepted by:* Dillon  
+  - *Status:* Completed ✅
+
+- **Simpler Settings Page Update**  
+  - *Accepted by:* Ryan  
+  - *Status:* Completed ✅
+
+### 2.2 Testing Tasks
+
+#### Manual Testing
+- **Test First-Time User Experience**  
+  - *Details:* User signs up, starts the game, and goes through the testing workflow  
+  - *Accepted by:*  
+    - Eh The Moo (Test Cases 2 & 3)  
+    - Hans (Tests 1 & 4)  
+  - *Status:* Completed ✅
+
+#### Unit Testing (React Components)
+- **React Component Tests**  
+  - *Accepted by:* Carter & Ryan  
+  - *Status:* Completed ✅  
+- **React Component Install Review**  
+  - *Note:* Adjustments to package configuration (see branch for details)  
+  - *Status:* Completed ✅
+
+#### End-to-End Testing
+- **Vite Test – Running the Entire Application**  
+  - *Accepted by:* Dillon and Carter  
+  - *Status:* Completed ✅
+
+- **Session Storage Fixes**  
+  - *Accepted by:* Carter  
+  - *Status:* Completed ✅
+
+#### Documentation & Code Fixes
+- **Documentation Updates (User’s Manual, Testing Design Report Second Draft, planning docs)**  
+  - *Accepted by:* Zane  
+  - *Status:* Completed ✅
+- **General Code Polish and Error Corrections**  
+  - *Accepted by:* Everyone (collaborative effort)  
+
+
+
+
+---
+
+## 3. Rejected Tasks
+
+- **Ensure unauthorized access triggers proper tRPC error messages**  
+- **Add regression tests for past bugs (e.g., XP not updating on skill check failure)**  
+- **Test rendering with missing or malformed props to ensure graceful fallback behavior**
+
+**Reasoning:**  
+These tasks were not chosen for this sprint because the team determined that the time and complexity involved outweighed the immediate benefit. In light of the sprint’s high-priority fixes and testing coverage, these tasks were set aside for future consideration.
+
+---
+
+## 4. Disposition of Incomplete Tasks
+
+- **Pending Tasks:**
+  - **Help Page Small Version Integration:**  
+    - *Disposition:* Waited for Zane to complete the corresponding documentation; to be revisited once the documentation is finalized.
+  - **More Prominent Error Messaging & Error Handling Improvements:**  
+    - *Disposition:* Work remained in progress over sprint with iterative improvements planned in the current sprint.
+
+- **Task Organization:**  
+  - No incomplete tasks were further broken down into smaller tasks during this sprint.
+  - No tasks have been formally pushed off to the next sprint or canceled; the incomplete items continue to be prioritized based on resource availability.
+
+---
+
+## 5. Additional Notes
+
+- **Team Observations:**  
+  - The interconnected nature of our backend and frontend modules made testing particularly challenging; isolating individual components for thorough testing remains an ongoing struggle.
+
+- **Victories:**  
+  - Successful resolution of key bug fixes and robust collaboration on manual, unit, and end-to-end testing tasks.
+  - The addition of session storage fixes and enhanced testing coverage improved overall system stability.
+
+- **Setbacks:**  
+  - The error handling improvements and major code refactoring required more time than initially anticipated.  
+  - Some tasks were deprioritized as their implementation complexity did not justify their impact on the current sprint goals.
+
+---
