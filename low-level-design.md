@@ -1016,3 +1016,21 @@ Over the course of development, quite a few things changed. The sprint schedule 
 4. **AI Processing** → User input sent to Google Gemini API, response moderated.
 5. **Response Displayed** → AI-generated response delivered.
 6. **Game State Update** → Changes logged in database and UI refreshed.
+
+### Database
+We decided to focus on the main game loop for version 1.0. This means that a few features and things were cut / pushed to later.
+
+This included having items, events, and NPCs in the game. These would have been stored as seperate objects in the database, and created and changed during the game loop as the player interacted with them.
+
+### User Interfaces
+The user interface turned out great. We stuck to our principles: keeping the navigation very simple. Users are able to get anywhere in just a few clicks.
+
+We ended up not having a menu. Because we did not have items (and therefore no inventory), We had plenty of room for all of the important information on the main game screen.
+
+Thanks to us using web frameworks, there are lots of opportunities and established methods to make content accessible. We were able to get most of our pages 100% accessible with the help of WebAIM's great [WAVE tool](https://wave.webaim.org/) (which originated here at USU)!
+
+### Deployment
+We also had planned to deploy this application using Railway and Github. That didn't happen because it ended up not being as high of a priority as other features. Running it locally gave a few problems, but the time to setup railway and hosting and GitHub Actions and all of that would have meant less features.
+
+### Security and Privacy
+While we got the role-based control working great with some basic authentication, we did not spend time to implement rigorous encryption policies. 
