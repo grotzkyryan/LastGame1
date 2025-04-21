@@ -47,6 +47,65 @@ Upon final read of the requirements document, there was a lot of unexpected typo
 
 # Sprint 1
 
+### Dates, Times, and Topics
+| Date        | Time   | Attendees                                 | Topics Covered                                        |
+|-------------|--------|-------------------------------------------|-------------------------------------------------------|
+| Thu, Feb 20 | 8 P.M  | Back-End Team & Front-End Team            | Introductory Meeting                                  |
+| Wed, Feb 26 | 9 A.M  | Back-End Team & Front-End Team            | Work Day – Reserved Meeting Room to Collaborate       |
+| Sun, Feb 23 | 8 P.M  | Back-End Team & Front-End Team            | Establish & Finalize Very Basic Prototype |
+
+Attendees:
+* Eh The Moo
+* Ryan
+* Zane
+* Hans
+* Parker
+* Carter
+* Dillon
+
+> **Note**: We faced some scheduling issues toward the end because my MacBook had to be checked in for repair. Despite this, everyone did their best to coordinate times so that no one fell behind.
+
+---
+
+## Task Assignments
+
+### Back-End Team
+**Members**: Carter, Eh the Moo Htoo, Hans, Zane  
+**Focus**: 
+- Text box functionality.  
+- Full A.I. client.  
+- Some sort of authentication.
+
+| Task                                                       | Assigned To        | Status   |
+|------------------------------------------------------------|--------------------|----------|
+| Finalized Stack                                            | Carter, Zane       | Done     |
+| Obtain Gemini 2.0 API Key                                  | Hans               | Done     |
+| Implement Working Gemini 2.0 Integration in Stack          | Eh the Moo Htoo    | Done     |
+| User Authentication                                        | Carter, Zane       | Done     |
+| Implement Prisma as Game Database                          | Zane, Hans         | Done     |
+| Train Gemini 2.0                                           | Eh the Moo Htoo    | Done     |
+| Explore Feasibility of Partitioning Storage Buckets (Maybe)| Zane               | Tabled   |
+
+### Front-End Team
+**Members**: Parker, Ryan, DJ  
+**Focus**: 
+| Task                                                           | Assigned To       | Status   |
+|----------------------------------------------------------------|-------------------|----------|
+| Basic Dynamic Game Pages                                       | Parker, Ryan, DJ  | Done     |
+| Enhance the CSS and Design of the Game Pages                   | Parker, Ryan,   | Done     |
+| Integrate Starting Values (e.g., Character Names) into Database| Parker, Ryan,   | Done     |
+| React Components? (Maybe)                                      | All FrontEnd              | Tabled   |
+
+
+---
+
+## Summary
+- **No tasks were left unfinished**—every assigned task was completed.
+- **No tasks were particularly difficult** to the point of blocking progress; the main challenge was scheduling meeting times that fit everyone’s availability.  
+- My MacBook’s repair requirement at the end of the sprint was an unforeseen issue, but everyone adapted well.  
+- The team remained **cooperative, proactive, and not at all lazy**—each member contributed to the final deliverables.
+
+
 # Sprint 3
 ## Meeting minutes
 ### March 5, 2025
