@@ -21,6 +21,63 @@ This manual will help you through the steps to make an account and start a game 
 - [Help](#help)
 - [Quit](#quit)
 
+## Use Cases - These are use cases that are specifically designed for the demo. (Navigate through the table of contents if you need any assistance)
+
+1. Create an account for Last Game
+   - Click on the **Don't have an account? Create one** box at the bottom of the sign-in page
+   - Make your own account, currently there are no restrictions on username or password, but the email must be valid
+2. Navigating through the menu (First Login)
+   - This task will be broken down into several smaller ones : 
+      - Navigate to the Settings page
+         - See if you can toggle between light and dark mode (Note: only some pages contain this ability, the main game page, the login screen and the create account page 
+         do not)
+         - Press the back button to go back to main menu
+      - Navigate to the Help page
+         - The help page contains a condessed version of this manual where end-users can get help on questions they may have.
+         - Simply go through all the tabs 
+         - Press the back button to go back to the main menu
+
+3. Making your first campaign
+   - On the main menu, simply click the button titled "New Game"
+   - Once there, you should be presented with a campaign creation screen
+   - Fill out the campaign name, the setting, the character's name and description
+   - You'll notice here that you are allocated 27 points to spend, so choose wisely
+      - These points determine the success of certain skill checks that come up during the game
+   - Simply hit the creation button
+
+4. Navigating the campaign menu
+   - On this page, you will find all of your created campaigns with the description of your character's name, setting, and the creation of the campaign
+   - Simply click on one of your campaigns to begin your adventure!
+
+5. Navigating the main game page
+   - Here is what you should find:
+      - Your character with his xp level in the top left
+      - A save and exit button below the character stats
+      - A scroll with an AI in the middle
+      - Your stats on the right
+   - Game loop consists of you choosing between the four prompts the AI gives you 
+   - Simply click one to trigger the loop!
+   - Once you get past each level, simply choose a stat to upgrade, this will make the likelihood the diceroll succeeds higher, which in turn gives more XP!
+   - **Get to level 5 on this character**
+   - Once finished, click the save game and exit button to return to the campaign creation page
+6. Loading up a Saved Campaign
+   - You should be thrown back into the campaign list page, now try to click on the game again
+   - Once booted, you should see your list of campaigns, simply click on one of the campaigns and start up your adventure again
+   - You should see a campaign summary with your characters loaded stats
+   - **Get to level 6 on this character**
+7. More campaign fun!
+   - **Repeat steps 3 - 6 on a new character!**
+8. Exiting the Game / User Authentication
+   - On the main menu page, try to log out by using the quit button on the main menu
+   - On the login page, create a new account (Step 1) and repeat Steps 2-7 once more!
+
+9.
+   - If time still remains, feel free to explore any more parts of the game
+10.
+   - Thank you :)
+
+
+
 ## **Features and Functions**
 
 1. **Character Creation**
