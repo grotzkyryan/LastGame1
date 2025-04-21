@@ -80,10 +80,10 @@ Attendees:
 |------------------------------------------------------------|--------------------|----------|
 | Finalized Stack                                            | Carter, Zane       | Done     |
 | Obtain Gemini 2.0 API Key                                  | Hans               | Done     |
-| Implement Working Gemini 2.0 Integration in Stack          | Eh the Moo Htoo    | Done     |
+| Implement Working Gemini 2.0 Integration in Stack          | Eh the Moo         | Done     |
 | User Authentication                                        | Carter, Zane       | Done     |
-| Implement Prisma as Game Database                          | Zane, Hans         | Done     |
-| Train Gemini 2.0                                           | Eh the Moo Htoo    | Done     |
+| Implement Prisma as Game Database                          | Zane               | Done     |
+| Train Gemini 2.0                                           | Eh the Moo, Hans   | Done     |
 | Explore Feasibility of Partitioning Storage Buckets (Maybe)| Zane               | Tabled   |
 
 ### Front-End Team
