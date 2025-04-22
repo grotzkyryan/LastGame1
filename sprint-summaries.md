@@ -59,28 +59,6 @@ That being said, we were able to get a lot of specifics for the other parts of o
 
 # Sprint 2
 
-### Dates, Times, and Topics
-
-| Date        | Time  | Attendees                      | Topics Covered                                  |
-| ----------- | ----- | ------------------------------ | ----------------------------------------------- |
-| Thu, Feb 20 | 8 P.M | Back-End Team & Front-End Team | Introductory Meeting                            |
-| Wed, Feb 26 | 9 A.M | Back-End Team & Front-End Team | Work Day – Reserved Meeting Room to Collaborate |
-| Sun, Feb 23 | 8 P.M | Back-End Team & Front-End Team | Establish & Finalize Very Basic Prototype       |
-
-Attendees:
-
-- Eh The Moo
-- Ryan
-- Zane
-- Hans
-- Parker
-- Carter
-- Dillon
-
-> **Note**: We faced some scheduling issues toward the end because my MacBook had to be checked in for repair. Despite this, everyone did their best to coordinate times so that no one fell behind.
-
----
-
 ## Task Assignments
 
 ### Back-End Team
@@ -124,87 +102,6 @@ Attendees:
 - The team remained **cooperative, proactive, and not at all lazy**—each member contributed to the final deliverables.
 
 # Sprint 3
-
-## Meeting minutes
-
-### March 5, 2025
-
-Attendees:
-
-- Eh The Moo
-- Ryan
-- Zane
-- Hans
-- Parker
-- Carter
-- Dillon
-
-Topics covered:
-
-- I created a google docs with tasks that I thought would be possible for this sprint.
-- Each team member selected tasks to work on based on their skills and availability.
-
-Meeting length:
-
-- 1.5 hours
-
-### March 17, 2025
-
-Attendees:
-
-- Eh The Moo
-- Ryan
-- Hans
-- Parker
-- Carter
-
-Topics covered:
-
-- Reviewed progress and discussed completed and in-progress tasks.
-- Continued working on assigned tasks and identified any blockers.
-
-Meeting length:
-
-- 1.5 hours
-
-### March 19, 2025
-
-Attendees:
-
-- Eh The Moo
-- Ryan
-- Hans
-- Parker
-- Carter
-
-Topics covered:
-
-- Shared updates on ongoing tasks.
-- Discussed next steps and what to focus on for the final push in Sprint 3 Summary.
-
-Meeting length:
-
-- 1.5 hours
-
-### March 23, 2025
-
-Attendees:
-
-- Eh The Moo
-- Ryan
-- Hans
-- Parker
-- Carter
-
-Topics covered:
-
-- Shared updates on ongoing tasks.
-- Discussed next steps and what to focus on for the final push in Sprint 3 Summary.
-- Discussed what to do for the presentation.
-
-Meeting length:
-
-- 30 minutes
 
 ## Number of hours spent by each team member per task
 
@@ -340,6 +237,33 @@ Meeting length:
 - Setbacks:
   - Late functionality with campaign saving delayed progress on some backend tasks.
   - Debugging and ensuring the AI endpoint handled complex D&D context required more time than anticipated.
+
+# Sprint 4
+
+## **Tasks**
+
+### **Completed Tasks**
+
+- Character Type Creation (Dillon, Ryan, Eh The Moo)
+- Stats Type Creation (Dillon, Ryan, Eh The Moo)
+- Connecting frontend and backend for Character and Stats states (Zane, Carter)
+- Refactored our Campaign Creation page to include stats categories (Ryan, Eh The Moo)
+- Added in dice roll method (Hans, Eh The Moo)
+- Refactored AI to include player stats and dice roll in actions (Hans, Eh The Moo)
+- XP and Player Level were implemented (Ryan, Dillon)
+- XP updated from AI based on success of actions (Ryan, Eh The Moo)
+- All documentation was updated (Parker)
+
+### **Rejected Tasks**
+
+- Determining an ending to the gameplay
+- Factoring in the difficulty to the AI for different gameplay UX
+- Adding in sound or music
+
+All these tasks were subsidiary and not as pressing as the tasks that were completed
+We didn't have the time to fulfill this larger tasks that would need to be broken down
+
+This is the backlog I have for my sprint summary, so you can add it to your final report today
 
 # Sprint 5
 
@@ -485,3 +409,40 @@ These tasks were not chosen for this sprint because the team determined that the
   - Some tasks were deprioritized as their implementation complexity did not justify their impact on the current sprint goals.
 
 ---
+
+# Sprint 6
+
+All in all this was a pretty good sprint. Everyone completed their assigned tasks in the time allotted. A great end to the semester.
+
+## Assigned Tasks
+
+- **Carter**: Review requirements doc and testing doc. Lead the presentation creation. Make sure assigend tasks are being complete. ✅
+
+  - **Time**: 2hrs
+
+- **Zane**: Review User Manual ✅
+
+  - **Time**: 1.75hrs
+
+- **Hans**: Review high level design ✅
+
+  - **Time**: 1.5hrs
+
+- **Ryan**: Review User Manual ✅
+
+  - **Time**: 2.25hrs
+
+- **Dillon**: Review testing doc and high level design ✅
+
+  - **Time**: 1.75hrs
+
+- **Parker**: Review low level design ✅
+
+  - **Time**: 1.75hrs
+
+- **Eh the Moo**: Review low level design ✅
+  - **Time**: 1.75hrs
+
+## Incomplete tasks
+
+_N/A_
