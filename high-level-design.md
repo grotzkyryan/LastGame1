@@ -222,10 +222,6 @@ We have made mockups for the following screens:
 ![main landing menu](./images/main_menu.png "Main landing menu")
 ![gameplay](./images/gameplay.png)
 
-**two possible menus during gameplay**:
-![first Side Menu concept](./images/menu_items_1.png "First Side Menu concept")
-![second Side Menu concept](./images/menu_items_2.png "Second Side Menu concept")
-
 ## Inputs and Outputs
 
 ### Input Sources
