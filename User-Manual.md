@@ -41,7 +41,7 @@ This manual will help you through the steps to make an account and start a game 
 
 2. **Dynamic Campaign Generator**
 
-   - Generate campaigns with any genre, location, and difficulty you can think of.
+   - Generate campaigns with any genre and location you can think of.
    - Infinite storylines powered by AI for unique adventures every time.
 
 3. **AI-Powered Dungeon Master**
@@ -122,7 +122,7 @@ When on the create account screen, enter your desired username, email, password,
 
 ![Main Menu Screen](./screenshots/menu.png)
 
-Once you're logged in you'll be taken to the main menu. Here you can choose to start a new game, load a saved game, or access the settings and help menu.
+Once you're logged in you'll be taken to the main menu. Here you can choose to start a new game, load a saved game, acess the settings and help menu, or quit the game. 
 
 ### New Game
 
@@ -132,7 +132,7 @@ This is where you prompt how you want your campaign to be and create your charac
 
 ![Create Character Screen](./screenshots/character.png)
 
-For your character, you give a name and description. You are also given 27 points. With these points you can allocate them however you want between the different stats. This means that you could spread them evenly between the stats, or you could put all of them into one stat. Go to the [Skill Check](#skill-check) section to learn what the stats do.
+For your character, you need to give it a name and description. You are also given 27 points. With these points you can allocate them however you want between the different stats. This means that you could spread them evenly between the stats, or you could put all of them into one stat. Go to the [Skill Check](#skill-check) section to learn what the stats do.
 
 Once you click the "Create Campaign & Character" button, you will be taken to your list of campaigns with the campaign you just created added to the list.
 
@@ -156,19 +156,19 @@ On the right side of your screen, you will see your character's current stats. T
 
 ![Skill Check](./screenshots/roll.png)
 
-For a skill check, just like rolling a 20 sided die in Dungeons and Dragons, you will get a random number between 1 and 20. This number will be added to the stat that is being checked. The AI will then determine if you pass or fail the check based on the difficulty of the action. If you pass, you will get the full XP listed in the option and given a description of what happens next. If you fail, you will get a partial amount of the XP listed in the option and given a description of what happens next, but it will not be good.
+For a skill check, just like rolling a 20 sided die in Dungeons and Dragons, you will get a random number between 1 and 20. This number will be added to the stat that is being checked. The AI will then determine if you pass or fail the check based on the dice roll and the difficulty of the action. If you pass, you will get the full XP listed in the option and given a description of what happens next. If you fail, you will get half of the XP listed in the option and given a description of what happens next, but it will not be good.
 
 ### Leveling Up
 
 ![Level Up](./screenshots/levelUp.png)
 
-When you level up, you gain an additional point to allocate to one of your stats. As you level up, the amount of experience points needed to level up increases. You can see your current level and progress to the next level on the left side of your screen.
+When you level up, you gain an additional point to allocate to one of your stats. You can see your current level and progress to the next level on the left side of your screen.
 
 ### Settings
 
 ![Settings](./screenshots/settings.png)
 
-Currently the only setting available is Light/Dark mode. Click on which you prefer, light mode will give a white background to the rest of the game, and dark mode will give a black background.
+Currently the only setting available is Light/Dark mode. Click on which you prefer, light mode will give a white background to the rest of the game, and dark mode will give a black background. **Light and dark mode settings won't be saved when quiting the game**.
 
 ### Help
 
@@ -176,7 +176,7 @@ This section functions as a **mini version of the full user manual**, designed s
 
 #### Help Page Images
 
-Below are the images included in the Help section:
+Below are the pages of the Help section:
 
 - ![Help Page 1](./screenshots/helppage1.png)
 - ![Help Page 2](./screenshots/helppage2.png)
