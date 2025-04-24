@@ -195,11 +195,13 @@ This button will sign you out and bring you back to the login screen.
 2. In your terminal, run `$ npm install` in the following directories:
    - `project/finalGame/apps/server`
    - `project/finalGame/apps/client`
-   - `project/finalgame`
-3. In `project/finalgame/apps/server`, run `$ npx prisma generate`
+   - `project/finalGame`
+3. In `project/finalGame/apps/server`, run `$ npx prisma generate`
 4. In `project/finalGame/apps/server`, create a `.env` file that has the same values of `example.env`.
-5. Run `$ npm run dev` in the `project/finalgame` directory to run the client and server concurrently.
-6. Open your browser browser of choice and navigate to `http://localhost:5173` to access the game.
+5. Open two separate terminal windows for this step and navigate to the `project` directory in both windows, then:
+   - In one shell, go to `finalGame/apps/client` and run `$ npm run dev -w client`
+   - In the other shell, go to `finalGame/apps/server` and run `$ npm run dev -w server`
+6. Open your browser of choice and navigate to `http://localhost:5173` to access the game.
 
 ## **Contact Us**
 
